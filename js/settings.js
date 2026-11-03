@@ -72,6 +72,16 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // Open Methodology Modal
+    const modalBtn = document.getElementById('btn-open-methodology-modal');
+    const methModal = document.getElementById('methodologyModal');
+    if (modalBtn && methModal) {
+      modalBtn.addEventListener('click', () => {
+        methModal.style.display = 'flex';
+        if (window.lucide) lucide.createIcons();
+      });
+    }
+
     // Factory Reset
     const resetBtn = document.getElementById('factory-reset-btn');
     if (resetBtn) {
@@ -150,6 +160,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Sample CSV Templates
     const templates = {
+      'master-plants': {
+        filename: 'Abhivanta_SCADA_Master_Plant_Database.csv',
+        content: `Plant_ID,Plant_Name,Type,State,Location,Capacity_MW,Commission_Date,Status,Today_Gen_MWh,Month_Gen_MWh,Year_Gen_MWh,Availability_Percent,PR_Percent,Tariff_INR,Last_Maintenance,Next_Maintenance,Inverters_Count,Inverters_Active,Current_Power_kW,Irradiance_W_m2,Ambient_Temp_C,Module_Temp_C,Grid_Frequency_Hz,Grid_Voltage_kV,Power_Factor
+PLANT-SOL-01,Pavagada Solar Park Unit 4,Solar,Karnataka,Tumakuru District,150,2021-03-15,Operational,785.4,22450.8,268400.0,99.4,82.6,3.25,2026-09-12,2026-11-15,48,48,114200,895,32.4,47.8,50.02,33.2,0.99
+PLANT-SOL-02,Bhadla Solar Complex Phase II,Solar,Rajasthan,Phalodi / Jodhpur,220,2020-08-10,Operational,1195.2,34180.5,408500.0,98.9,84.1,2.85,2026-08-28,2026-11-20,72,71,172600,940,38.2,54.1,49.98,33.0,0.98
+PLANT-WND-03,Muppandal Wind Farm Alpha,Wind,Tamil Nadu,Kanyakumari Pass,85,2019-11-04,Operational,412.0,11850.2,142000.0,97.8,81.2,3.40,2026-09-05,2026-12-01,42,41,64800,0,29.1,31.0,50.04,33.0,0.97
+PLANT-SOL-04,Sakri Solar Energy Park,Solar,Maharashtra,Dhule District,125,2022-01-20,Operational,645.0,18450.0,221000.0,99.1,82.0,3.15,2026-09-18,2026-11-25,40,40,96200,880,31.5,46.2,50.01,33.0,0.99
+PLANT-HYB-05,Jaisalmer Hybrid Eco-Energy,Hybrid,Rajasthan,Pokhran Corridor,180,2023-06-14,Operational,960.5,27450.0,329000.0,99.5,83.5,2.95,2026-09-22,2026-12-10,58,58,142000,915,36.0,51.8,50.03,33.0,0.99
+PLANT-WND-06,Kutch Coastal Wind Project,Wind,Gujarat,Mandvi Coast,110,2021-09-18,Operational,520.4,14890.0,178500.0,98.2,80.8,3.35,2026-08-15,2026-11-10,55,54,82500,0,28.5,30.2,49.99,33.0,0.98
+PLANT-SOL-07,Charanka Solar Field Beta,Solar,Gujarat,Patan District,95,2020-04-12,Operational,490.2,14020.0,168000.0,98.7,81.9,3.10,2026-09-02,2026-11-18,32,32,73500,870,33.0,47.5,50.01,33.0,0.99
+PLANT-HYB-08,Ananthapur Hybrid Power Station,Hybrid,Andhra Pradesh,NP Kunta Belt,140,2022-11-30,Operational,740.0,21150.0,253800.0,99.3,82.4,3.05,2026-09-25,2026-12-05,46,46,108500,890,32.8,48.0,50.02,33.0,0.99
+PLANT-SOL-09,Osmanabad Solar Facility,Solar,Maharashtra,Osmanabad District,75,2021-07-08,Operational,385.5,11020.0,132200.0,98.5,81.0,3.30,2026-08-20,2026-11-15,24,24,57800,860,30.8,45.1,50.00,33.0,0.99
+PLANT-SOL-10,Khavda Phase III Solar Expansion,Solar,Gujarat,Kutch Desert Basin,150,2026-10-01,Operational,812.5,24375.0,24375.0,99.6,83.8,2.75,2026-10-15,2027-01-15,48,48,118500,920,34.5,49.2,50.01,33.0,0.99`
+      },
       'daily-gen': {
         filename: 'Abhivanta_Daily_Generation_Telemetry_Template.csv',
         content: `Date,Plant_ID,Generation_MWh,Irradiance_W_m2,PR_Percent,Module_Temp_C,Ambient_Temp_C
@@ -189,6 +213,24 @@ Block 71 (17:30-17:45),GDAM,12.0,5.70,110.0,110.7
 Block 70 (17:15-17:30),DAM,10.0,5.18,108.0,108.2`
       }
     };
+
+    // Live Database Export Handler
+    const exportLiveCsvBtn = document.getElementById('btn-export-live-csv');
+    if (exportLiveCsvBtn) {
+      exportLiveCsvBtn.addEventListener('click', () => {
+        const csvContent = AbhivantaStorage.exportPlantsCSV();
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Abhivanta_SCADA_Live_Fleet_Database_${Date.now().toString().slice(-4)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        AbhivantaUI.toast('Exported live SCADA fleet database as CSV file.', 'success');
+      });
+    }
 
     // 1. Download Template Handler
     if (downloadTemplateBtn) {

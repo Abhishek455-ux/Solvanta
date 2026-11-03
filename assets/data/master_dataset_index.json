@@ -1,0 +1,83 @@
+{
+  "platform_name": "ABHIVANTA Energy Intelligence SCADA",
+  "version": "3.4.0",
+  "last_updated": "2026-11-01T14:18:19.108078",
+  "founder_executive_director": "Abhishek Singh",
+  "operating_capacity_mw": 1330.0,
+  "total_operating_plants": 10,
+  "data_standards": [
+    "IEC 61724-1 Class A (Performance Ratio & PR Assessment)",
+    "CERC Deviation Settlement Mechanism (DSM) Regulations 2024",
+    "Central Electricity Authority (CEA) CO2 Baseline Database v19",
+    "Indian Energy Exchange (IEX) 96 Time-Block Trading Rules",
+    "RFC 4180 CSV Standard"
+  ],
+  "datasets": [
+    {
+      "id": "plants_master_inventory",
+      "file": "plants_master_inventory.csv",
+      "records": 10,
+      "description": "Full inventory of all 10 solar, wind, and hybrid utility assets."
+    },
+    {
+      "id": "daily_generation_30days",
+      "file": "daily_generation_30days.csv",
+      "records": 30,
+      "description": "30-day historical generation, irradiance, and revenue logs."
+    },
+    {
+      "id": "hourly_diurnal_generation",
+      "file": "hourly_diurnal_generation.csv",
+      "records": 24,
+      "description": "24-hour diurnal generation, solar/wind curve, and temperatures."
+    },
+    {
+      "id": "bess_battery_storage_telemetry",
+      "file": "bess_battery_storage_telemetry.csv",
+      "records": 32,
+      "description": "32-rack LFP battery storage container telemetry and cell delta-V."
+    },
+    {
+      "id": "iex_market_trading_96blocks",
+      "file": "iex_market_trading_96blocks.csv",
+      "records": 96,
+      "description": "96 fifteen-minute blocks of IEX DAM, RTM, and DSM deviation settlements."
+    },
+    {
+      "id": "ci_open_access_banking",
+      "file": "ci_open_access_banking.csv",
+      "records": 6,
+      "description": "15-minute DISCOM banking and captive Open Access savings ledgers."
+    },
+    {
+      "id": "inverter_health_diagnostics",
+      "file": "inverter_health_diagnostics.csv",
+      "records": 8,
+      "description": "Inverter IGBT thermal stress, efficiency, and predictive MTBF."
+    },
+    {
+      "id": "soiling_and_robotic_cleaning",
+      "file": "soiling_and_robotic_cleaning.csv",
+      "records": 4,
+      "description": "Dust soiling ratios, revenue loss, and robotic cleaning triggers."
+    },
+    {
+      "id": "scope2_esg_carbon_credits",
+      "file": "scope2_esg_carbon_credits.csv",
+      "records": 4,
+      "description": "Verified CEA Baseline v19 Scope 2 carbon displacement records."
+    },
+    {
+      "id": "alerts_and_maintenance_logs",
+      "file": "alerts_and_maintenance_logs.csv",
+      "records": 4,
+      "description": "Historical fault alarms, dispatch tickets, and corrective work orders."
+    },
+    {
+      "id": "financial_opex_capex",
+      "file": "financial_opex_capex.csv",
+      "records": 8,
+      "description": "Detailed OpEx breakdown, merchant revenue margins, and EBITDA calculation."
+    }
+  ]
+}

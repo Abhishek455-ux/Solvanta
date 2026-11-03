@@ -336,10 +336,11 @@
                   <i data-lucide="layers" style="width:13px;height:13px;display:inline;"></i> Select Ingestion Telemetry Category
                 </label>
                 <select id="csv-category-select" class="form-select" style="font-weight:600;">
-                  <option value="daily-gen" selected>Daily Generation &amp; Weather Telemetry (MWh, POA, PR, Temp)</option>
+                  <option value="master-plants" selected>Master Plant Inventory &amp; Telemetry Database (All 9 Plants + Expansion)</option>
+                  <option value="daily-gen">Daily Generation &amp; Weather Telemetry (MWh, POA, PR, Temp)</option>
+                  <option value="trading-bids">IEX Power Trading Market &amp; 96-Block DSM Bids (DAM/RTM)</option>
                   <option value="ci-banking">C&amp;I Open Access ABT Meter Settlement (15-Min Export/Banked)</option>
                   <option value="inverter-health">Inverter String Health &amp; Fault Logs (IGBT Temp, DC Voc/Isc)</option>
-                  <option value="trading-bids">IEX Power Trading Market &amp; Bids (96-Block DAM/RTM)</option>
                 </select>
               </div>
 
@@ -354,12 +355,18 @@
                 </select>
               </div>
 
-              <!-- Download Sample Template Button -->
+              <!-- Download Sample & Live Database Buttons -->
               <div class="form-group" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:flex-end;">
-                <button type="button" class="btn btn-outline" id="btn-download-csv-template" style="color:var(--primary-700); border-color:rgba(16,185,129,0.4); font-weight:700;">
-                  <i data-lucide="download"></i>
-                  <span>Download Sample CSV Template</span>
-                </button>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn btn-outline" id="btn-download-csv-template" style="color:var(--primary-700); border-color:rgba(16,185,129,0.4); font-weight:700; flex:1;">
+                    <i data-lucide="download"></i>
+                    <span>Download Template</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btn-export-live-csv" style="font-weight:700; flex:1;" title="Download live SCADA database as CSV file">
+                    <i data-lucide="database"></i>
+                    <span>Export Live DB</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -448,6 +455,305 @@
               </div>
             </div>
 
+          </div>
+        </div>
+
+
+                <!-- Master Dataset Repository & Empirical Data Catalog -->
+        <div class="card" id="dataset-directory" style="margin-top:var(--space-6); border:1px solid rgba(16,185,129,0.35); box-shadow:0 10px 30px rgba(0,0,0,0.06);">
+          <div class="card-header" style="background:linear-gradient(135deg, rgba(16,185,129,0.08), rgba(6,182,212,0.05)); border-bottom:1px solid var(--border-light);">
+            <div>
+              <div class="card-title" style="display:flex; align-items:center; gap:8px;">
+                <i data-lucide="database" style="color:var(--primary-600);"></i>
+                <span>Master SCADA Dataset Directory &amp; Empirical Data Catalog (<code>/dataset/</code>)</span>
+              </div>
+              <div class="card-subtitle">
+                Official single-source-of-truth datasets powering all fleet dashboards, diurnal generation curves, IEX power trading, BESS telemetry, and financial OpEx modeling.
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <a href="assets/data/master_dataset_index.json" download="master_dataset_index.json" class="btn btn-outline btn-sm" style="font-size:11px; font-weight:700;">
+                <i data-lucide="file-code"></i>
+                <span>Download Index (JSON)</span>
+              </a>
+              <button type="button" class="btn btn-emerald btn-sm" id="btn-open-methodology-modal" style="font-size:11px; font-weight:700;">
+                <i data-lucide="book-open"></i>
+                <span>View Engineering Methodology Spec</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-responsive">
+              <table class="data-table" style="font-size:12px;">
+                <thead>
+                  <tr>
+                    <th>Dataset File Name</th>
+                    <th>Domain Scope</th>
+                    <th>Records</th>
+                    <th>Governing Standard</th>
+                    <th>Application Consumer View</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>plants_master_inventory.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">10 assets &bull; 1,330 MW fleet capacity &bull; Inverters &bull; Tariffs</div>
+                    </td>
+                    <td><span class="badge badge-solar"><i data-lucide="sun"></i> Fleet Inventory</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">10 Plants</td>
+                    <td>IEC 61724 Class A</td>
+                    <td><a href="plants.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">plants.html</a> &bull; <a href="dashboard.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">dashboard.html</a></td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/plants_master_inventory.csv" download="plants_master_inventory.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>daily_generation_30days.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">Daily solar/wind MWh &bull; POA Irradiance &bull; PR % &bull; Revenue</div>
+                    </td>
+                    <td><span class="badge badge-info"><i data-lucide="activity"></i> Generation Logs</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">30 Days</td>
+                    <td>CEA / P50 Target</td>
+                    <td><a href="analytics.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">analytics.html</a></td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/daily_generation_30days.csv" download="daily_generation_30days.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>hourly_diurnal_generation.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">24-hour dispatch curve &bull; Irradiance &bull; BESS charge/discharge</div>
+                    </td>
+                    <td><span class="badge badge-success"><i data-lucide="clock"></i> Diurnal SCADA</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">24 Hours</td>
+                    <td>ISRO / Solargis</td>
+                    <td><a href="monitoring.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">monitoring.html</a></td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/hourly_diurnal_generation.csv" download="hourly_diurnal_generation.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>bess_battery_storage_telemetry.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">32-Rack cell delta-V &bull; SoC/SoH % &bull; Liquid coolant temps</div>
+                    </td>
+                    <td><span class="badge badge-warning" style="background:rgba(245,158,11,0.15); color:#d97706;"><i data-lucide="battery-charging"></i> BESS BMS</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">32 Racks</td>
+                    <td>UL 9540A / LFP</td>
+                    <td><a href="monitoring.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">monitoring.html</a> (32-Rack Heatmap)</td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/bess_battery_storage_telemetry.csv" download="bess_battery_storage_telemetry.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>iex_market_trading_96blocks.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">IEX DAM, RTM, G-DAM rates &bull; QCA schedules &bull; DSM deviation %</div>
+                    </td>
+                    <td><span class="badge badge-emerald"><i data-lucide="trending-up"></i> Power Trading</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">96 Blocks</td>
+                    <td>CERC DSM 2024</td>
+                    <td><a href="trading.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">trading.html</a></td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/iex_market_trading_96blocks.csv" download="iex_market_trading_96blocks.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>ci_open_access_banking.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">15-min DISCOM banking &bull; 4.2% wheeling loss &bull; Net bill savings</div>
+                    </td>
+                    <td><span class="badge badge-info"><i data-lucide="layers"></i> C&amp;I Banking</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">6 Intervals</td>
+                    <td>MSEDCL / GUVNL</td>
+                    <td><a href="trading.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">trading.html</a> (Banking Ledger)</td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/ci_open_access_banking.csv" download="ci_open_access_banking.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>inverter_health_diagnostics.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">INV-01 to INV-08 &bull; IGBT thermal stress &bull; DC Voc/Isc &bull; MTBF</div>
+                    </td>
+                    <td><span class="badge badge-danger" style="background:rgba(239,68,68,0.12); color:#dc2626;"><i data-lucide="cpu"></i> Predictive APM</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">8 Units</td>
+                    <td>IEC 62109 / APM</td>
+                    <td><a href="analytics.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">analytics.html</a> (IGBT Health Grid)</td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/inverter_health_diagnostics.csv" download="inverter_health_diagnostics.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>soiling_and_robotic_cleaning.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">Soiling ratio (SR %) &bull; Dust attenuation &bull; Cleaning ROI threshold</div>
+                    </td>
+                    <td><span class="badge badge-success"><i data-lucide="bot"></i> Autonomous O&amp;M</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">4 Blocks</td>
+                    <td>NREL Soiling Index</td>
+                    <td><a href="analytics.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">analytics.html</a> (Soiling Scheduler)</td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/soiling_and_robotic_cleaning.csv" download="soiling_and_robotic_cleaning.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>scope2_esg_carbon_credits.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">CEA grid baseline 0.713 tCO2/MWh &bull; Coal avoided &bull; Hashes</div>
+                    </td>
+                    <td><span class="badge badge-success"><i data-lucide="award"></i> ESG Carbon</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">4 Portfolios</td>
+                    <td>CEA Database v19</td>
+                    <td><a href="trading.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">trading.html</a> (ESG Certificate)</td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/scope2_esg_carbon_credits.csv" download="scope2_esg_carbon_credits.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>alerts_and_maintenance_logs.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">Inverter alerts &bull; Work orders &bull; Severity triage &bull; Tech assignments</div>
+                    </td>
+                    <td><span class="badge badge-warning" style="background:rgba(245,158,11,0.15); color:#d97706;"><i data-lucide="alert-triangle"></i> Field Alarms</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">4 Logs</td>
+                    <td>ISO 55001 Asset Mgt</td>
+                    <td><a href="alerts.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">alerts.html</a> &bull; <a href="maintenance.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">maintenance.html</a></td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/alerts_and_maintenance_logs.csv" download="alerts_and_maintenance_logs.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div style="font-weight:700; color:#0f172a; display:flex; align-items:center; gap:6px;">
+                        <i data-lucide="file-spreadsheet" style="width:14px;height:14px;color:#059669;"></i>
+                        <code>financial_opex_capex.csv</code>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-muted);">O&amp;M cost (₹1.27L/MW/yr) &bull; Wheeling &bull; Merchant spread &bull; EBITDA</div>
+                    </td>
+                    <td><span class="badge badge-emerald"><i data-lucide="indian-rupee"></i> Financial Model</span></td>
+                    <td style="font-family:var(--font-mono); font-weight:700;">8 Vectors</td>
+                    <td>CERC Tariff Guidelines</td>
+                    <td><a href="analytics.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">analytics.html</a> &bull; <a href="presentation.html" style="color:var(--primary-600); text-decoration:none; font-weight:600;">presentation.html</a></td>
+                    <td style="text-align:right;">
+                      <a href="assets/data/financial_opex_capex.csv" download="financial_opex_capex.csv" class="btn btn-ghost btn-sm" title="Download CSV">
+                        <i data-lucide="download"></i> Download
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Methodology & Engineering Standards Modal -->
+        <div id="methodologyModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(2,8,23,0.85); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px;">
+          <div style="background:#ffffff; border-radius:14px; width:100%; max-width:850px; max-height:90vh; display:flex; flex-direction:column; box-shadow:0 25px 60px rgba(0,0,0,0.6); overflow:hidden;">
+            <div style="padding:16px 22px; background:linear-gradient(135deg, #061c12, #04202c); color:#fff; display:flex; justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:34px; height:34px; border-radius:8px; background:rgba(16,185,129,0.25); display:flex; align-items:center; justify-content:center; color:#34d399;">
+                  <i data-lucide="book-open" style="width:18px;height:18px;"></i>
+                </div>
+                <div>
+                  <strong style="font-size:14px; letter-spacing:0.4px;">ABHIVANTA &bull; SCADA DATASET METHODOLOGY SPECIFICATION</strong>
+                  <div style="font-size:10px; color:#94a3b8;">Document Reference: AEI-DS-METHODOLOGY-2026-v4.0 &bull; Abhishek Singh, Founder</div>
+                </div>
+              </div>
+              <button type="button" onclick="document.getElementById('methodologyModal').style.display='none';" style="background:transparent; border:none; color:#cbd5e1; cursor:pointer;">
+                <i data-lucide="x" style="width:20px;height:20px;"></i>
+              </button>
+            </div>
+            <div style="padding:22px; overflow-y:auto; font-size:12px; line-height:1.7; color:#334155;">
+              <h3 style="color:#0f172a; font-size:15px; margin:0 0 8px;">1. Mathematical Formulations &amp; Standards Compliance</h3>
+              <p>The datasets driving the Abhivanta platform adhere strictly to statutory Indian grid regulations and international electrical standards:</p>
+              <ul style="padding-left:20px; margin-bottom:14px;">
+                <li><strong>IEC 61724-1 Class A (Performance Ratio):</strong> <code>PR (%) = (Actual Energy Exported AC / Nameplate DC) / (POA Irradiance / 1000) * 100</code>. Fleet PR benchmark maintained at <strong>81.5% to 84.1%</strong>.</li>
+                <li><strong>CERC DSM Regulations 2024:</strong> Enforces a <strong>&plusmn;10% tolerance band</strong> around declared 15-minute generation schedules. Deviations within the band clear at <strong>&#8377;0.00 penalty</strong>.</li>
+                <li><strong>CEA CO&#8322; Baseline Database v19:</strong> Official Indian grid emission displacement factor of <strong>0.713 tCO&#8322;/MWh</strong> of renewable generation.</li>
+                <li><strong>NOCT Thermal Derating Equation:</strong> <code>T_cell = T_ambient + ((NOCT - 20) / 800) * POA</code> with an n-type TOPCon coefficient of -0.30%/&deg;C above 25&deg;C.</li>
+              </ul>
+
+              <h3 style="color:#0f172a; font-size:15px; margin:16px 0 8px;">2. How the Application Uses, Takes, and Ingests This Data</h3>
+              <p>The application consumes data across <strong>three synchronized pipelines</strong>:</p>
+              <ul style="padding-left:20px; margin-bottom:14px;">
+                <li><strong>Pipeline 1 (Real-Time 100ms Edge Streaming):</strong> Physical pyranometers, central inverters, and battery BMS stream Modbus TCP packets over on-site optical fiber rings into our central cloud message broker.</li>
+                <li><strong>Pipeline 2 (CSV Telemetry Ingestion Hub):</strong> Field operators drag &amp; drop any of the 11 CSV datasets into the uploader above. The client-side RFC 4180 parser validates headers and commits records into <code>AbhivantaStorage</code>, instantly refreshing all analytics graphs and fleet capacity.</li>
+                <li><strong>Pipeline 3 (Automated Closed-Loop Feedback):</strong> The system uses these datasets to dynamically animate the 220kV/33kV Substation SLD, evaluate IGBT thermal stress, and auto-dispatch waterless cleaning crawlers.</li>
+              </ul>
+
+              <h3 style="color:#0f172a; font-size:15px; margin:16px 0 8px;">3. Financial OpEx &amp; Payback Model</h3>
+              <p>Annual operating expenditure is benchmarked at <strong>&#8377;1.27 Lakhs/MW/Year</strong> for preventive O&amp;M, with <strong>&#8377;26.40 Crores/year</strong> generated via IEX evening peak merchant arbitrage (&#8377;6.42/kWh spot vs &#8377;2.80/kWh PPA baseline). Net operating EBITDA margin: <strong>~95.3%</strong> with full project capital payback under <strong>4.5 months</strong>.</p>
+            </div>
+            <div style="padding:14px 22px; background:#f8fafc; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:11px; color:#64748b;">Complete markdown source available at: <code>/dataset/DATASET_SCHEMA_AND_METHODOLOGY.md</code></span>
+              <button type="button" class="btn btn-emerald btn-sm" onclick="document.getElementById('methodologyModal').style.display='none';">
+                Close Specification
+              </button>
+            </div>
           </div>
         </div>
 

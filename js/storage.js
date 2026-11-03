@@ -303,112 +303,69 @@ const AbhivantaStorage = (() => {
       if (!parsed.plants || !Array.isArray(parsed.plants)) {
         throw new Error('Invalid JSON format: Missing "plants" array.');
       }
-      // Save and return
       saveStore(parsed);
-    
-  // ==================== CSV DATA INGESTION ====================
-  function importCSVData(category, rows, mode = 'merge') {
-    const store = getStore();
-    let recordsCount = 0;
-
-    if (category === 'daily-gen') {
-      if (!store.history30Days) store.history30Days = [];
-      
-      rows.forEach(r => {
-        const gen = parseFloat(r.generationMWh || r.actualMWh || r.Generation_MWh || r.generation || 0);
-        const dateStr = r.date || r.Date || new Date().toISOString().split('T')[0];
-        const pr = parseFloat(r.prPercent || r.PR_Percent || r.pr || 82.0);
-        const plantId = r.plantId || r.Plant_ID || 'ALL';
-
-        const existingIdx = store.history30Days.findIndex(h => h.date === dateStr);
-        const entry = {
-          date: dateStr,
-          dayName: new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-          solarMWh: +(gen * 0.75).toFixed(1),
-          windMWh: +(gen * 0.25).toFixed(1),
-          totalMWh: +gen.toFixed(1),
-          prPercent: +pr.toFixed(1),
-          irradiance: parseFloat(r.irradiancePOA || r.Irradiance_W_m2 || 850)
-        };
-
-        if (existingIdx >= 0 && mode === 'merge') {
-          store.history30Days[existingIdx] = { ...store.history30Days[existingIdx], ...entry };
-        } else {
-          store.history30Days.push(entry);
-        }
-
-        if (plantId !== 'ALL' && store.plants) {
-          const targetPlant = store.plants.find(p => p.id === plantId);
-          if (targetPlant) {
-            targetPlant.todayMWh = +gen.toFixed(1);
-            targetPlant.performanceRatio = +pr.toFixed(1);
-          }
-        }
-        recordsCount++;
-      });
-
-      store.history30Days.sort((a, b) => new Date(a.date) - new Date(b.date));
-
-    } else if (category === 'ci-banking') {
-      if (!store.ciBankingLogs) store.ciBankingLogs = [];
-      rows.forEach(r => {
-        store.ciBankingLogs.push({
-          timeBlock: r.timeBlock || r.TimeBlock || 'Block 74',
-          exportKWh: r.exportKWh || r.Export_kWh || '28,500',
-          wheelingLossKWh: r.wheelingLossKWh || r.Wheeling_Loss_kWh || '1,197',
-          netBankedKWh: r.netBankedKWh || r.Net_Banked_kWh || '27,303',
-          captiveDrawalKWh: r.captiveDrawalKWh || r.Captive_Drawal_kWh || '22,000',
-          savingsINR: r.savingsINR || r.Savings_INR || '1,95,000'
-        });
-        recordsCount++;
-      });
-
-    } else if (category === 'inverter-health') {
-      if (!store.inverterAudits) store.inverterAudits = [];
-      rows.forEach(r => {
-        store.inverterAudits.push({
-          inverterId: r.inverterId || r.Inverter_ID || 'INV-01',
-          plantId: r.plantId || r.Plant_ID || 'RAJ-01',
-          igbtTemp: parseFloat(r.igbtTemp || r.IGBT_Temp_C || 60),
-          status: r.status || r.Status || 'Nominal',
-          efficiency: parseFloat(r.efficiency || r.Efficiency_Percent || 98.8),
-          faultCode: r.faultCode || r.Fault_Code || 'NORMAL'
-        });
-        recordsCount++;
-      });
-
-    } else if (category === 'trading-bids') {
-      if (!store.tradingBids) store.tradingBids = [];
-      rows.forEach(r => {
-        store.tradingBids.push({
-          timeBlock: r.timeBlock || r.TimeBlock || 'Block 74',
-          market: r.market || r.Market_Type || 'RTM',
-          bidMW: parseFloat(r.bidMW || r.Bid_MW || 15),
-          priceINR: parseFloat(r.priceINR || r.Clearing_Price_INR || 6.42),
-          declaredMW: parseFloat(r.declaredMW || r.Declared_MW || 112.5),
-          actualMW: parseFloat(r.actualMW || r.Actual_MW || 114.2)
-        });
-        recordsCount++;
-      });
-    }
-
-    saveStore(store);
-    return {
-      success: true,
-      recordsCount: recordsCount,
-      message: `Successfully ingested and synchronized ${recordsCount} records into SCADA storage.`
-    };
-  }
-
-  return { success: true, message: `Successfully restored ${parsed.plants.length} plants and data records.` };
+      return { success: true, message: `Successfully restored ${parsed.plants.length} plants and data records.` };
     } catch (e) {
-    
+      return { success: false, message: e.message || 'JSON parse error.' };
+    }
+  }
+
   // ==================== CSV DATA INGESTION ====================
   function importCSVData(category, rows, mode = 'merge') {
     const store = getStore();
     let recordsCount = 0;
 
-    if (category === 'daily-gen') {
+    // Auto-detect master-plants if columns match
+    if (rows && rows.length > 0 && (rows[0].Plant_ID || rows[0].id) && (rows[0].Capacity_MW || rows[0].capacityMW)) {
+      category = 'master-plants';
+    }
+
+    if (category === 'master-plants') {
+      if (!store.plants) store.plants = [];
+
+      rows.forEach(r => {
+        const id = r.Plant_ID || r.id || r.ID || `PLANT-SOL-${String(store.plants.length + 1).padStart(2, '0')}`;
+        const name = r.Plant_Name || r.name || r.Name || 'Solar Generating Facility';
+        const type = r.Type || r.type || (name.toLowerCase().includes('wind') ? 'Wind' : (name.toLowerCase().includes('hybrid') ? 'Hybrid' : 'Solar'));
+        const state = r.State || r.state || 'Rajasthan';
+        const location = r.Location || r.location || r.District || 'Western Clean Corridor';
+        const capacityMW = parseFloat(r.Capacity_MW || r.capacityMW || 100);
+        const commissionDate = r.Commission_Date || r.commissionDate || '2023-01-01';
+        const status = r.Status || r.status || 'Operational';
+        const todayGenMWh = parseFloat(r.Today_Gen_MWh || r.todayGenMWh || (capacityMW * 5.2).toFixed(1));
+        const monthGenMWh = parseFloat(r.Month_Gen_MWh || r.monthGenMWh || (todayGenMWh * 28).toFixed(1));
+        const yearGenMWh = parseFloat(r.Year_Gen_MWh || r.yearGenMWh || (monthGenMWh * 11.5).toFixed(1));
+        const availability = parseFloat(r.Availability_Percent || r.availability || 99.2);
+        const performanceRatio = parseFloat(r.PR_Percent || r.performanceRatio || 82.5);
+        const tariffINR = parseFloat(r.Tariff_INR || r.tariffINR || 3.10);
+        const lastMaintenance = r.Last_Maintenance || r.lastMaintenance || '2026-09-01';
+        const nextMaintenance = r.Next_Maintenance || r.nextMaintenance || '2026-12-01';
+        const invertersCount = parseInt(r.Inverters_Count || r.invertersCount || Math.ceil(capacityMW / 3.125));
+        const invertersActive = parseInt(r.Inverters_Active || r.invertersActive || invertersCount);
+        const currentPowerKW = parseInt(r.Current_Power_kW || r.currentPowerKW || (capacityMW * 760));
+        const irradiance = parseFloat(r.Irradiance_W_m2 || r.irradiance || 890);
+        const ambientTemp = parseFloat(r.Ambient_Temp_C || r.ambientTemp || 33.0);
+        const moduleTemp = parseFloat(r.Module_Temp_C || r.moduleTemp || 48.5);
+        const gridFrequency = parseFloat(r.Grid_Frequency_Hz || r.gridFrequency || 50.02);
+        const gridVoltage = parseFloat(r.Grid_Voltage_kV || r.gridVoltage || 33.0);
+        const powerFactor = parseFloat(r.Power_Factor || r.powerFactor || 0.99);
+
+        const plantObj = {
+          id, name, type, state, location, capacityMW, commissionDate, status,
+          todayGenMWh, monthGenMWh, yearGenMWh, availability, performanceRatio,
+          tariffINR, lastMaintenance, nextMaintenance, invertersCount, invertersActive,
+          currentPowerKW, irradiance, ambientTemp, moduleTemp, gridFrequency, gridVoltage, powerFactor
+        };
+
+        const existingIdx = store.plants.findIndex(p => p.id === id);
+        if (existingIdx >= 0) {
+          store.plants[existingIdx] = { ...store.plants[existingIdx], ...plantObj };
+        } else {
+          store.plants.push(plantObj);
+        }
+        recordsCount++;
+      });
+    } else if (category === 'daily-gen') {
       if (!store.history30Days) store.history30Days = [];
       
       rows.forEach(r => {
@@ -497,103 +454,31 @@ const AbhivantaStorage = (() => {
     };
   }
 
-  return { success: false, message: e.message || 'JSON parse error.' };
-    }
-  }
-
-
-  // ==================== CSV DATA INGESTION ====================
-  function importCSVData(category, rows, mode = 'merge') {
+  function exportPlantsCSV() {
     const store = getStore();
-    let recordsCount = 0;
+    const plants = store.plants || [];
+    if (plants.length === 0) return '';
 
-    if (category === 'daily-gen') {
-      if (!store.history30Days) store.history30Days = [];
-      
-      rows.forEach(r => {
-        const gen = parseFloat(r.generationMWh || r.actualMWh || r.Generation_MWh || r.generation || 0);
-        const dateStr = r.date || r.Date || new Date().toISOString().split('T')[0];
-        const pr = parseFloat(r.prPercent || r.PR_Percent || r.pr || 82.0);
-        const plantId = r.plantId || r.Plant_ID || 'ALL';
+    const headers = [
+      'Plant_ID', 'Plant_Name', 'Type', 'State', 'Location', 'Capacity_MW',
+      'Commission_Date', 'Status', 'Today_Gen_MWh', 'Month_Gen_MWh', 'Year_Gen_MWh',
+      'Availability_Percent', 'PR_Percent', 'Tariff_INR', 'Last_Maintenance', 'Next_Maintenance',
+      'Inverters_Count', 'Inverters_Active', 'Current_Power_kW', 'Irradiance_W_m2',
+      'Ambient_Temp_C', 'Module_Temp_C', 'Grid_Frequency_Hz', 'Grid_Voltage_kV', 'Power_Factor'
+    ];
 
-        const existingIdx = store.history30Days.findIndex(h => h.date === dateStr);
-        const entry = {
-          date: dateStr,
-          dayName: new Date(dateStr).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-          solarMWh: +(gen * 0.75).toFixed(1),
-          windMWh: +(gen * 0.25).toFixed(1),
-          totalMWh: +gen.toFixed(1),
-          prPercent: +pr.toFixed(1),
-          irradiance: parseFloat(r.irradiancePOA || r.Irradiance_W_m2 || 850)
-        };
-
-        if (existingIdx >= 0 && mode === 'merge') {
-          store.history30Days[existingIdx] = { ...store.history30Days[existingIdx], ...entry };
-        } else {
-          store.history30Days.push(entry);
-        }
-
-        if (plantId !== 'ALL' && store.plants) {
-          const targetPlant = store.plants.find(p => p.id === plantId);
-          if (targetPlant) {
-            targetPlant.todayMWh = +gen.toFixed(1);
-            targetPlant.performanceRatio = +pr.toFixed(1);
-          }
-        }
-        recordsCount++;
-      });
-
-      store.history30Days.sort((a, b) => new Date(a.date) - new Date(b.date));
-
-    } else if (category === 'ci-banking') {
-      if (!store.ciBankingLogs) store.ciBankingLogs = [];
-      rows.forEach(r => {
-        store.ciBankingLogs.push({
-          timeBlock: r.timeBlock || r.TimeBlock || 'Block 74',
-          exportKWh: r.exportKWh || r.Export_kWh || '28,500',
-          wheelingLossKWh: r.wheelingLossKWh || r.Wheeling_Loss_kWh || '1,197',
-          netBankedKWh: r.netBankedKWh || r.Net_Banked_kWh || '27,303',
-          captiveDrawalKWh: r.captiveDrawalKWh || r.Captive_Drawal_kWh || '22,000',
-          savingsINR: r.savingsINR || r.Savings_INR || '1,95,000'
-        });
-        recordsCount++;
-      });
-
-    } else if (category === 'inverter-health') {
-      if (!store.inverterAudits) store.inverterAudits = [];
-      rows.forEach(r => {
-        store.inverterAudits.push({
-          inverterId: r.inverterId || r.Inverter_ID || 'INV-01',
-          plantId: r.plantId || r.Plant_ID || 'RAJ-01',
-          igbtTemp: parseFloat(r.igbtTemp || r.IGBT_Temp_C || 60),
-          status: r.status || r.Status || 'Nominal',
-          efficiency: parseFloat(r.efficiency || r.Efficiency_Percent || 98.8),
-          faultCode: r.faultCode || r.Fault_Code || 'NORMAL'
-        });
-        recordsCount++;
-      });
-
-    } else if (category === 'trading-bids') {
-      if (!store.tradingBids) store.tradingBids = [];
-      rows.forEach(r => {
-        store.tradingBids.push({
-          timeBlock: r.timeBlock || r.TimeBlock || 'Block 74',
-          market: r.market || r.Market_Type || 'RTM',
-          bidMW: parseFloat(r.bidMW || r.Bid_MW || 15),
-          priceINR: parseFloat(r.priceINR || r.Clearing_Price_INR || 6.42),
-          declaredMW: parseFloat(r.declaredMW || r.Declared_MW || 112.5),
-          actualMW: parseFloat(r.actualMW || r.Actual_MW || 114.2)
-        });
-        recordsCount++;
-      });
-    }
-
-    saveStore(store);
-    return {
-      success: true,
-      recordsCount: recordsCount,
-      message: `Successfully ingested and synchronized ${recordsCount} records into SCADA storage.`
-    };
+    const lines = [headers.join(',')];
+    plants.forEach(p => {
+      const row = [
+        p.id, `"${p.name}"`, p.type, `"${p.state}"`, `"${p.location}"`, p.capacityMW,
+        p.commissionDate, p.status, p.todayGenMWh, p.monthGenMWh, p.yearGenMWh,
+        p.availability, p.performanceRatio, p.tariffINR, p.lastMaintenance, p.nextMaintenance,
+        p.invertersCount, p.invertersActive, p.currentPowerKW, p.irradiance,
+        p.ambientTemp, p.moduleTemp, p.gridFrequency, p.gridVoltage, p.powerFactor
+      ];
+      lines.push(row.join(','));
+    });
+    return lines.join('\n');
   }
 
   return {
@@ -623,6 +508,7 @@ const AbhivantaStorage = (() => {
     updateSettings,
     exportJSON,
     importJSON,
-    importCSVData
+    importCSVData,
+    exportPlantsCSV
   };
 })();

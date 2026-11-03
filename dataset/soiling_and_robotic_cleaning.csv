@@ -1,0 +1,5 @@
+Block_Name,Plant_ID,Capacity_MW,Soiling_Ratio_SR_Pct,Daily_Revenue_Loss_INR,Dry_Cleaning_Cost_INR,Net_Daily_ROI_INR,Recommendation,Autonomous_Robots_Dispatched
+Block A (Thar Mega Solar),PLANT-SOL-02,55.0,98.6,340,3200,-2860,Clean (No Action),0
+Block B (Bhadla Phase IV),PLANT-SOL-02,55.0,97.4,820,3200,-2380,Clean (No Action),0
+Block C (Khavda Desert),PLANT-SOL-10,75.0,92.1,4850,4200,18400,Dispatch Waterless Robots,4
+Block D (Solapur EcoPark),PLANT-SOL-04,62.5,98.2,450,3500,-3050,Cleaned 3 Days Ago,0

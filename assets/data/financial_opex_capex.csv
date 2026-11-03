@@ -1,0 +1,9 @@
+Metric_Category,Basis,Monthly_INR_Crores,Annual_INR_Crores,Calculation_Method
+Gross Revenue (PPA Base),"Contracted Long-Term Offtake (1,180 MW @ avg INR 3.12/kWh)",51.45,617.4,MWh_gen * 1000 * Tariff_PPA
+IEX Merchant Arbitrage Upside,RTM & DAM evening peak dispatch (42.5 MW BESS @ INR 6.42/kWh),2.2,26.4,Peak_Export_MWh * (RTM_rate - PPA_rate)
+CERC DSM Penalties Avoided,15-Minute QCA AI schedule within +-10% band,0.15,1.8,Avoided_deviation_rate * MWh_deviation
+OpEx: Preventive & Corrective O&M,"Contracted field engineers, spare parts, tracker lubrication",-1.25,-15.0,INR 1.27 Lakhs / MW / Year (benchmark)
+OpEx: Waterless Robotic Cleaning,Amortized crawler maintenance & dry brush replacements,-0.35,-4.2,Cleaning cost per panel * cycles / month
+OpEx: State DISCOM Wheeling & Banking,4.2% transmission wheeling loss & banking charges,-0.85,-10.2,Wheeling_MWh * state_grid_charge
+OpEx: SCADA Platform & Cloud ENOC,"Abhivanta SCADA licenses, cellular IoT SIMs, telemetry hosting",-0.12,-1.44,Fixed SaaS subscription & edge maintenance
+Net Operational Margin (EBITDA),Gross Revenue + Arbitrage - All OpEx items,51.23,614.76,Sum of revenues - sum of OpEx

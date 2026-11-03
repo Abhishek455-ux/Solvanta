@@ -1,0 +1,5 @@
+Alert_ID,Plant_ID,Timestamp,Severity,Category,Message,Status,Assigned_Lead,Action_Taken
+ALM-2026-9041,PLANT-SOL-01,2026-10-31 14:22:15,High,Inverter IGBT Stress,INV-04 IGBT Junction reaching 92.4C. Filter clogged.,Acknowledged,Abhishek Singh,Work Order #WO-8941 Dispatched to field crew
+ALM-2026-9038,PLANT-SOL-02,2026-10-31 11:45:00,Medium,Soiling Attenuation,Block C Dust buildup crossing threshold (>7.8% loss),Resolved,Field O&M Lead,Ecoppia T4 waterless robotic cleaners dispatched
+ALM-2026-9034,PLANT-WND-03,2026-10-30 08:12:30,Low,Grid Frequency Sync,Transient frequency dip to 49.92 Hz during islanding test,Resolved,Central ENOC SCADA,STATCOM reactive injection synchronized automatically
+ALM-2026-9029,PLANT-SOL-10,2026-10-29 16:30:10,Low,String Pyranometer,Pyranometer S-02 lens cleaning calibration cycle,Resolved,O&M Technician,Cleaned optical lens and verified baseline 920 W/m2
