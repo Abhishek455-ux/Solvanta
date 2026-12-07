@@ -3,43 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ABHIVANTA — Renewable Energy Plant Monitoring & Automated Reporting Platform</title>
-  <meta name="description" content="Centralized enterprise platform to monitor solar and wind plants, track generation performance, triage faults, and automatically generate PDF reports.">
-  <!-- Favicon -->
+  <title>ABHIVANTA Energy — Clean Energy Advisory, Solar EPC &amp; Asset Management</title>
+  <meta name="description" content="Abhivanta Energy provides clean energy solutions including Solar EPC support, Open Access advisory, feasibility assessments, and plant monitoring in Pune, India.">
 
+  <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="assets/images/favicon.png">
-  <!-- Design System & Stylesheets -->
 
+  <!-- Design System & Stylesheets -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/landing.css">
   <link rel="stylesheet" href="css/responsive.css">
-  <!-- Lucide Icons CDN -->
 
+  <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- OpenGraph & Social Sharing Meta Tags -->
-  <meta property="og:site_name" content="ABHIVANTA Energy Intelligence">
+
+  <!-- OpenGraph & SEO Meta Tags -->
+  <meta property="og:site_name" content="ABHIVANTA Energy">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ABHIVANTA — Clean Energy Intelligence, C&I Solar EPC & AI SCADA Platform">
-  <meta property="og:description" content="Next-gen clean energy tech startup. Turnkey C&I Solar & Wind EPC, Green Open Access power procurement (up to 40% tariff savings), and AI SCADA telemetry. Led by Abhishek Singh.">
+  <meta property="og:title" content="ABHIVANTA Energy — Clean Energy Advisory, Solar EPC &amp; Asset Management">
+  <meta property="og:description" content="Practical clean energy solutions for businesses: Solar EPC support, Open Access advisory, feasibility studies, and asset monitoring. Led by Abhishek Singh.">
   <meta property="og:image" content="assets/images/logo.png">
-  <meta property="og:url" content="https://abhivanta-energy.in/index.html">
+  <meta property="og:url" content="https://abhivanta-energy.in/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ABHIVANTA — Clean Energy Intelligence, C&I Solar EPC & AI SCADA Platform">
-  <meta name="twitter:description" content="Next-gen clean energy tech startup. Turnkey C&I Solar & Wind EPC, Green Open Access power procurement (up to 40% tariff savings), and AI SCADA telemetry. Led by Abhishek Singh.">
-  <meta name="twitter:image" content="assets/images/logo.png">
-  <meta name="theme-color" content="#061c12">
+  <meta name="theme-color" content="#ffffff">
+
   <!-- Structured Data: Organization & Founder Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "ABHIVANTA Energy Intelligence",
+    "name": "ABHIVANTA Energy",
     "url": "https://abhivanta-energy.in",
     "logo": "https://abhivanta-energy.in/assets/images/logo.png",
-    "description": "Next-generation clean energy tech startup providing turnkey C&I Solar EPC, BESS energy storage, Power Trading & Open Access advisory, and AI SCADA telemetry.",
+    "description": "Clean energy solutions covering solar project coordination, open access advisory, feasibility studies, battery storage planning, and monitoring support.",
     "founder": {
       "@type": "Person",
       "name": "Abhishek Singh",
@@ -66,1505 +65,833 @@
   </script>
 </head>
 <body class="landing-body">
-  <!-- Navigation Bar -->
 
+  <!-- Clean White Sticky Navigation -->
   <nav class="landing-nav" aria-label="Main Navigation">
     <div class="container landing-nav-inner">
       <a href="index.html" class="brand-logo" style="text-decoration:none;">
-        <img src="assets/images/logo.png" alt="ABHIVANTA Energy Intelligence" class="brand-logo-img-nav">
+        <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="brand-logo-img-nav">
       </a>
+
       <ul class="landing-links" id="landing-nav-menu">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About Us</a></li>
         <li><a href="services.html">Services</a></li>
-        <li><a href="founder.html">Founder's Desk</a></li>
-        <li><a href="#client-investor-hub" style="color:#38bdf8; font-weight:700;"><i data-lucide="briefcase" style="width:13px;height:13px;"></i> Clients &amp; Investors</a></li>
-        <li><a href="ai-assistant.html" class="nav-ai-pill"><i data-lucide="sparkles" style="width:13px;height:13px;"></i> AI Diagnostics</a></li>
-        <li><a href="dashboard.html">SCADA Platform</a></li>
+        <li><a href="guide.html">Guide &amp; FAQ</a></li>
+        <li><a href="founder.html">Leadership</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
+
       <div class="landing-nav-actions">
-        <a href="login.html" class="btn btn-ghost nav-login-btn" style="color:#c8daf1; padding:5px 12px; font-size:13px;">Operator Login</a>
-        <a href="dashboard.html" class="btn btn-primary nav-dashboard-btn" style="padding:6px 14px; font-size:13px;">
+        <a href="login.html" class="btn btn-outline btn-sm nav-login-btn" style="padding:6px 14px; font-size:13px;">Client Login</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm nav-dashboard-btn" style="padding:7px 15px; font-size:13px;">
           <i data-lucide="layout-dashboard"></i>
-          <span>Explore Dashboard</span>
+          <span>Sample Portal</span>
         </a>
         <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu">
           <i data-lucide="menu" id="nav-toggle-icon"></i>
         </button>
       </div>
-
     </div>
 
-    <!-- Mobile Slideout Navigation Drawer -->
-
-        <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
       <ul class="mobile-nav-links">
-        <li><a href="index.html"><i data-lucide="home"></i> Home</a></li>
+        <li><a href="index.html" class="active"><i data-lucide="home"></i> Home</a></li>
         <li><a href="about.html"><i data-lucide="info"></i> About Us</a></li>
-        <li><a href="services.html"><i data-lucide="layers"></i> 8 Service Verticals</a></li>
-        <li><a href="founder.html"><i data-lucide="user"></i> Founder's Desk</a></li>
-        <li><a href="index.html#client-investor-hub" style="color:#38bdf8; font-weight:700;"><i data-lucide="briefcase"></i> Clients &amp; Investors</a></li>
-        <li><a href="ai-assistant.html" style="color:#34d399; font-weight:700;"><i data-lucide="sparkles"></i> AI Diagnostics</a></li>
-        <li><a href="company-profile.html"><i data-lucide="file-text"></i> Company Profile</a></li>
-        <li><a href="presentation.html"><i data-lucide="presentation"></i> Pitch Deck</a></li>
-        <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Live SCADA Platform</a></li>
+        <li><a href="services.html"><i data-lucide="layers"></i> Services &amp; Solutions</a></li>
+        <li><a href="guide.html"><i data-lucide="compass"></i> Guide &amp; FAQ</a></li>
+        <li><a href="founder.html"><i data-lucide="user"></i> Leadership</a></li>
+        <li><a href="#contact"><i data-lucide="phone"></i> Contact Us</a></li>
+        <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Sample Monitoring Portal</a></li>
       </ul>
-      <div class="mobile-nav-actions" style="margin-top:1rem; display:flex; flex-direction:column; gap:0.5rem;">
-        <a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20am%20interested%20in%20connecting%20regarding%20Abhivanta%20Energy" target="_blank" rel="noopener noreferrer" class="btn btn-outline w-full" style="color:#10b981; border-color:rgba(16,185,129,0.5); justify-content:center;">
+      <div class="mobile-nav-actions">
+        <a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20would%20like%20to%20discuss%20clean%20energy%20solutions%20with%20Abhivanta%20Energy" target="_blank" rel="noopener noreferrer" class="btn btn-outline w-full" style="justify-content:center;">
           <i data-lucide="message-circle"></i>
-          <span>WhatsApp Founder (+91 95031 99010)</span>
+          <span>WhatsApp: +91 95031 99010</span>
         </a>
         <a href="dashboard.html" class="btn btn-primary w-full" style="justify-content:center;">
           <i data-lucide="layout-dashboard"></i>
-          <span>Explore SCADA Engine</span>
+          <span>Open Sample Portal</span>
         </a>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-
+  <!-- Hero Section with Clean Background Video -->
   <header class="hero-section">
+    <video
+      id="hero-bg-video"
+      class="hero-video-bg"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="assets/images/abhivanta_solar_park_aerial.jpg"
+      src="assets/videos/abhivanta_showcase_flagship.mp4"
+    ></video>
+    <div class="hero-video-overlay"></div>
 
-    <div class="container hero-content">
-      <div class="hero-pill">
-        <span class="dot"></span>
-        <span>DPIIT-Recognized CleanTech Startup &bull; Pune, Maharashtra</span>
-      </div>
-
-      <h1 class="hero-title">
-        Accelerating Enterprise Decarbonization.<br>
-        <span class="gradient-text">Engineered by Abhivanta.</span>
-      </h1>
-      <p class="hero-desc">
-        Abhivanta is an engineering-driven clean energy tech startup. We deliver turnkey C&amp;I Solar &amp; Wind EPC, Green Open Access power contracts that cut enterprise electricity bills by up to 40%, and proprietary AI SCADA telemetry that eliminates plant generation downtime.
-      </p>
-      <div class="hero-actions">
-        <a href="dashboard.html" class="btn btn-emerald btn-lg">
-          <i data-lucide="gauge"></i>
-          <span>Enter Live SCADA Platform</span>
-        </a>
-        <a href="#client-investor-hub" class="btn btn-outline btn-lg" style="color:#ffffff; border-color:rgba(56,189,248,0.5);">
-          <i data-lucide="briefcase"></i>
-          <span>Clients &amp; Investors Hub</span>
-        </a>
-        <a href="ai-assistant.html" class="btn btn-ghost btn-lg" style="color:#a7f3d0; border:1px solid rgba(16,185,129,0.35);">
-          <i data-lucide="sparkles"></i>
-          <span>Try AI Fault Diagnostic</span>
-        </a>
-      </div>
-
-      <!-- Showcase Frame -->
-
-      <div class="showcase-frame">
-        <div class="showcase-topbar">
-          <div class="showcase-dots">
-            <span></span><span></span><span></span>
-          </div>
-
-          <div class="simulated-data-banner">
+    <div class="container">
+      <div class="hero-split-grid">
+        <div class="hero-text-col">
+          <div class="hero-pill">
             <span class="dot"></span>
-            <span>Simulated Telemetry Engine Active &bull; Fleet Overview</span>
+            <span>Clean Energy Solutions &bull; Pune, Maharashtra</span>
           </div>
 
-          <div style="display:flex; align-items:center; gap:10px;">
-            <div class="showcase-view-switch">
-              <button class="showcase-tab-btn active" id="heroTabVideo" onclick="switchHeroMedia('video')">
-                <i data-lucide="video" style="width:12px;height:12px;"></i>
-                <span>4K Drone Reel</span>
-              </button>
-              <button class="showcase-tab-btn" id="heroTabPhoto" onclick="switchHeroMedia('photo')">
-                <i data-lucide="image" style="width:12px;height:12px;"></i>
-                <span>Hybrid Asset</span>
-              </button>
-            </div>
+          <h1 class="hero-title">
+            Reliable Clean Energy <br>
+            <span class="gradient-text">Solutions for Business.</span>
+          </h1>
 
-            <div style="font-size:11px; color:#64748b; font-family:var(--font-mono);">abhivanta.fleet.scada:v1.0</div>
+          <p class="hero-desc">
+            Abhivanta Energy helps commercial and industrial businesses plan, adopt, and manage solar power, open access procurement, and energy storage solutions&mdash;with clear, straightforward guidance at every stage.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary btn-lg">
+              <i data-lucide="message-square"></i>
+              <span>Request Consultation</span>
+            </a>
+            <a href="services.html" class="btn btn-outline btn-lg hero-btn-outline">
+              <span>Explore Services</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
           </div>
 
+          <div class="hero-trust-strip">
+            <span class="hero-trust-item"><i data-lucide="check-circle-2"></i> Direct Founder Consultation</span>
+            <span class="hero-trust-item"><i data-lucide="check-circle-2"></i> Practical Project Guidance</span>
+            <span class="hero-trust-item"><i data-lucide="check-circle-2"></i> Transparent Communication</span>
+          </div>
+
+          <!-- Minimal Background Video Toggle -->
+          <div class="hero-video-controls" aria-label="Background Video Controls">
+            <button type="button" class="hero-reel-btn" id="hero-video-toggle" onclick="toggleHeroVideo()">
+              <i data-lucide="pause" style="width:12px;height:12px;"></i> Pause Video
+            </button>
+          </div>
         </div>
 
-        <!-- Generated Hybrid Renewable Asset Banner with 4K Drone Video & Photo Toggle -->
-
-        <div class="showcase-banner-img-wrap" id="heroMediaContainer">
-          <video id="heroShowcaseVideo" class="showcase-banner-video" autoplay muted loop playsinline poster="assets/images/abhivanta_solar_park_aerial.jpg" src="assets/videos/abhivanta_showcase_flagship.mp4"></video>
-          <img id="heroShowcasePhoto" src="assets/images/abhivanta_hybrid_sunset_farm.jpg" alt="Abhivanta Hybrid Renewable Facility - Solar PV, Wind Turbines, and BESS Storage" class="showcase-banner-img" style="display:none;">
-          <button class="video-btn" id="heroAudioBtn" onclick="toggleHeroVideoAudio()" title="Toggle Sound" style="position:absolute; top:14px; right:14px; z-index:10; background:rgba(10,25,47,0.8); backdrop-filter:blur(6px); border:1px solid rgba(56,189,248,0.4);">
-            <i data-lucide="volume-x" id="heroAudioIcon" style="width:16px;height:16px;"></i>
-          </button>
-          <div class="showcase-banner-overlay">
-            <div class="banner-badge-group">
-              <span class="badge badge-solar"><i data-lucide="sun"></i> Solar PV 660 MW</span>
-              <span class="badge badge-wind"><i data-lucide="wind"></i> Wind Farm 195 MW</span>
-              <span class="badge badge-success" style="background:rgba(16,185,129,0.9); color:#fff; border:none;">
-                <i data-lucide="battery-charging"></i> BESS Storage 325 MWh
+        <!-- Quick Inquiry Card in Hero -->
+        <div>
+          <div class="hero-lead-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+              <span class="badge badge-success" style="font-size:11px; padding:4px 10px;">
+                Business Inquiry
               </span>
-              <span class="badge badge-info" id="heroStreamStatus" style="background:rgba(2,132,199,0.85); color:#fff; border:none;">
-                <span class="rec-pulse-dot" style="margin-right:4px;"></span> 4K Drone Aerial Stream
-              </span>
+              <span style="font-size:11.5px; color:#64748b; font-weight:600;">Direct Response</span>
             </div>
+            <h2 style="font-size:1.25rem; font-weight:800; color:#0f172a; margin:0 0 4px;">
+              Discuss Your Energy Requirement
+            </h2>
+            <p style="font-size:13px; color:#475569; margin:0 0 14px; line-height:1.45;">
+              Share your basic facility details or power requirement. We will review your inquiry and connect with you to discuss suitable options.
+            </p>
 
-            <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; width:100%;">
-              <div class="banner-location-tag">
-                <i data-lucide="map-pin"></i> Rajasthan &bull; Gujarat &bull; Maharashtra Clean Energy Corridors &bull; Bhadla &bull; Khavda
+            <form id="hero-audit-form" onsubmit="submitHeroLead(event)">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label for="hero-name" style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Your Name *</label>
+                  <input type="text" id="hero-name" class="corp-input" placeholder="e.g. Rajesh Patil" required>
+                </div>
+                <div>
+                  <label for="hero-phone" style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Phone / WhatsApp *</label>
+                  <input type="tel" id="hero-phone" class="corp-input" placeholder="+91 98XXX XXXXX" required>
+                </div>
               </div>
-              <div class="video-brand-watermark" style="display:inline-flex; align-items:center; gap:8px; background:rgba(6,28,18,0.92); border:1px solid rgba(16,185,129,0.5); border-radius:8px; padding:5px 12px; backdrop-filter:blur(8px); box-shadow:0 4px 15px rgba(0,0,0,0.6);">
-                <img src="assets/images/logo_icon.png" alt="Abhivanta Logo" style="height:16px; width:16px; object-fit:contain;">
-                <span style="color:#ffffff; font-weight:800; font-size:11px; letter-spacing:0.5px;">ABHIVANTA &bull; <span style="color:#34d399;">FLEET 4K</span></span>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label for="hero-bill" style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Monthly Bill / Load</label>
+                  <input type="text" id="hero-bill" class="corp-input" placeholder="e.g. Approximate load or bill">
+                </div>
+                <div>
+                  <label for="hero-city" style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">City / Location</label>
+                  <input type="text" id="hero-city" class="corp-input" placeholder="e.g. Pune, Maharashtra">
+                </div>
               </div>
-            </div>
 
+              <div style="margin-bottom:12px;">
+                <label for="hero-service" style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Area of Interest</label>
+                <select id="hero-service" class="corp-select">
+                  <option value="Solar Rooftop & Ground EPC">Solar Rooftop &amp; Ground EPC</option>
+                  <option value="Open Access & Power Procurement">Open Access &amp; Power Procurement</option>
+                  <option value="Feasibility & Site Assessment">Feasibility &amp; Site Assessment</option>
+                  <option value="Asset Management & O&M">Asset Management &amp; O&amp;M</option>
+                  <option value="Battery Storage (BESS) Advisory">Battery Storage (BESS) Advisory</option>
+                </select>
+              </div>
+
+              <button type="submit" id="hero-lead-btn" class="btn btn-primary w-full" style="justify-content:center; padding:11px 16px; font-size:14px;">
+                <i data-lucide="send"></i>
+                <span>Submit Inquiry</span>
+              </button>
+
+              <div id="hero-lead-status" style="display:none; margin-top:10px; padding:10px 12px; border-radius:8px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:12.5px; line-height:1.45;"></div>
+            </form>
           </div>
-
         </div>
-
-        <div class="showcase-preview-body">
-          <div class="showcase-metric-card">
-            <div class="label">Leadership Pedigree</div>
-            <div class="val">1,180+ MW</div>
-            <div class="trend"><i data-lucide="award" style="display:inline;width:12px;height:12px;"></i> Proven Career Track Record</div>
-          </div>
-
-          <div class="showcase-metric-card">
-            <div class="label">Monitored on SCADA</div>
-            <div class="val">120+ MW</div>
-            <div class="trend"><i data-lucide="activity" style="display:inline;width:12px;height:12px;"></i> Active Live Telemetry</div>
-          </div>
-
-          <div class="showcase-metric-card">
-            <div class="label">C&amp;I Open Access Savings</div>
-            <div class="val">25%–40%</div>
-            <div class="trend" style="color:#a7f3d0;"><i data-lucide="trending-down" style="display:inline;width:12px;height:12px;"></i> vs State DISCOM Baseline</div>
-          </div>
-
-          <div class="showcase-metric-card">
-            <div class="label">AI Defect Scans</div>
-            <div class="val">2,500+</div>
-            <div class="trend" style="color:#34d399;"><i data-lucide="sparkles" style="display:inline;width:12px;height:12px;"></i> Vision AI Rooftop Diagnostics</div>
-          </div>
-
-        </div>
-
       </div>
-
     </div>
-
   </header>
 
-  <!-- Leadership Spotlight: Founder & MD Abhishek Singh -->
+  <!-- Core Capability Pillars Strip -->
+  <section class="credentials-section" aria-label="Core Focus Pillars">
+    <div class="container">
+      <div class="credentials-grid">
+        <div class="cred-card">
+          <div class="cred-icon-wrap"><i data-lucide="clipboard-check"></i></div>
+          <div class="cred-title">Feasibility &amp; Design</div>
+          <div class="cred-desc">Site evaluation, electricity bill review, and clear project planning before execution.</div>
+        </div>
+        <div class="cred-card">
+          <div class="cred-icon-wrap"><i data-lucide="sun"></i></div>
+          <div class="cred-title">Solar &amp; Hybrid Solutions</div>
+          <div class="cred-desc">Commercial rooftop and ground-mounted solar coordination tailored to facility needs.</div>
+        </div>
+        <div class="cred-card">
+          <div class="cred-icon-wrap"><i data-lucide="repeat"></i></div>
+          <div class="cred-title">Open Access Advisory</div>
+          <div class="cred-desc">Guidance on captive, group-captive, and third-party renewable power procurement.</div>
+        </div>
+        <div class="cred-card">
+          <div class="cred-icon-wrap"><i data-lucide="activity"></i></div>
+          <div class="cred-title">Asset Management</div>
+          <div class="cred-desc">Generation monitoring, structured reporting, and preventive maintenance support.</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- About / What We Do Section -->
+  <section id="what-we-do" class="corp-section-alt">
+    <div class="container">
+      <div class="grid grid-2 gap-8 items-center">
+        <div>
+          <div style="border-radius:18px; overflow:hidden; border:1px solid #e2e8f0; box-shadow:0 16px 36px rgba(15,23,42,0.08); background:#ffffff;">
+            <img src="assets/images/abhivanta_solar_park_aerial.jpg" alt="Clean Energy Solar Infrastructure" style="width:100%; height:340px; object-fit:cover; display:block;">
+            <div style="padding:18px 22px; border-top:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <div style="color:#0f172a; font-weight:700; font-size:15px;">Integrated Clean Energy Support</div>
+                <div style="color:#64748b; font-size:13px;">From early feasibility and procurement to asset monitoring</div>
+              </div>
+              <a href="services.html" class="btn btn-outline btn-sm">Our Services &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-tag">About Abhivanta Energy</div>
+          <h2 class="section-title" style="text-align:left;">Practical Clean Energy Solutions Built Around Your Needs</h2>
+          <p style="color:#475569; font-size:1rem; line-height:1.7; margin-bottom:1rem;">
+            <strong>Abhivanta Energy</strong> works with commercial and industrial organizations to make clean energy adoption simpler and more reliable. Whether you are evaluating rooftop solar, exploring open access power, or planning energy storage, we focus on clear technical and commercial clarity.
+          </p>
+          <p style="color:#475569; font-size:0.95rem; line-height:1.7; margin-bottom:1.5rem;">
+            Rather than making unrealistic promises, we help you review your actual electricity consumption, evaluate suitable options, coordinate project execution, and track ongoing generation performance.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="about.html" class="btn btn-primary">About Us</a>
+            <a href="guide.html" class="btn btn-secondary">Solutions Guide &amp; FAQ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Business Services -->
+  <section id="services" class="corp-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">Our Services</div>
+        <h2 class="section-title">Integrated Energy Services</h2>
+        <p class="section-desc">
+          Clear, practical support across planning, renewable energy procurement, project execution, and ongoing asset care.
+        </p>
+      </div>
+
+      <div class="services-detail-grid">
+        <!-- Service 1 -->
+        <div class="service-card-pro">
+          <img src="assets/images/service_epc.jpg" alt="Solar EPC and Project Execution" class="service-card-img">
+          <div class="service-card-content">
+            <span class="badge badge-solar" style="align-self:flex-start; margin-bottom:10px;">Solar Solutions</span>
+            <h3 class="service-card-title">Solar EPC &amp; Project Execution</h3>
+            <p style="color:#475569; font-size:14px; line-height:1.6;">
+              Design, equipment guidance, and execution support for commercial rooftops and ground-mounted solar installations.
+            </p>
+            <ul class="service-feature-list">
+              <li><i data-lucide="check"></i> System sizing and engineering coordination</li>
+              <li><i data-lucide="check"></i> Regulatory and utility approval support</li>
+            </ul>
+            <div style="margin-top:auto; padding-top:12px; border-top:1px solid #f1f5f9;">
+              <a href="services.html" style="color:#059669; font-weight:700; font-size:13px;">Learn More &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card-pro">
+          <img src="assets/images/power_trading_market.jpg" alt="Energy Management and Open Access" class="service-card-img">
+          <div class="service-card-content">
+            <span class="badge badge-info" style="align-self:flex-start; margin-bottom:10px;">Energy Management</span>
+            <h3 class="service-card-title">Open Access &amp; Power Procurement</h3>
+            <p style="color:#475569; font-size:14px; line-height:1.6;">
+              Advisory for commercial and industrial consumers evaluating captive, group-captive, and third-party renewable power options.
+            </p>
+            <ul class="service-feature-list">
+              <li><i data-lucide="check"></i> Captive &amp; group-captive structuring guidance</li>
+              <li><i data-lucide="check"></i> Bilateral PPA &amp; power procurement support</li>
+            </ul>
+            <div style="margin-top:auto; padding-top:12px; border-top:1px solid #f1f5f9;">
+              <a href="services.html#open-access" style="color:#059669; font-weight:700; font-size:13px;">Explore Advisory &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card-pro">
+          <img src="assets/images/service_om.jpg" alt="Asset Management and Maintenance" class="service-card-img">
+          <div class="service-card-content">
+            <span class="badge badge-warning" style="align-self:flex-start; margin-bottom:10px;">Asset Care</span>
+            <h3 class="service-card-title">Asset Management &amp; O&amp;M Support</h3>
+            <p style="color:#475569; font-size:14px; line-height:1.6;">
+              Structured operations planning, routine inspection coordination, and performance reviews to help maintain reliable plant output.
+            </p>
+            <ul class="service-feature-list">
+              <li><i data-lucide="check"></i> Preventive inspection &amp; cleaning schedules</li>
+              <li><i data-lucide="check"></i> Generation &amp; downtime tracking</li>
+            </ul>
+            <div style="margin-top:auto; padding-top:12px; border-top:1px solid #f1f5f9;">
+              <a href="services.html" style="color:#059669; font-weight:700; font-size:13px;">View Scope &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card-pro">
+          <img src="assets/images/bess_storage.jpg" alt="Battery Energy Storage Systems" class="service-card-img">
+          <div class="service-card-content">
+            <span class="badge badge-success" style="align-self:flex-start; margin-bottom:10px;">Energy Storage</span>
+            <h3 class="service-card-title">Battery Energy Storage (BESS)</h3>
+            <p style="color:#475569; font-size:14px; line-height:1.6;">
+              Planning and integration guidance for battery storage systems supporting backup power, peak load management, and hybrid setups.
+            </p>
+            <ul class="service-feature-list">
+              <li><i data-lucide="check"></i> Load profile &amp; storage sizing review</li>
+              <li><i data-lucide="check"></i> Solar-plus-storage integration planning</li>
+            </ul>
+            <div style="margin-top:auto; padding-top:12px; border-top:1px solid #f1f5f9;">
+              <a href="services.html" style="color:#059669; font-weight:700; font-size:13px;">Explore Storage &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card-pro">
+          <img src="assets/images/abhivanta_agro_solar_wetlands.jpg" alt="Feasibility Studies and Site Assessment" class="service-card-img">
+          <div class="service-card-content">
+            <span class="badge badge-success" style="align-self:flex-start; margin-bottom:10px;">Feasibility &amp; Design</span>
+            <h3 class="service-card-title">Feasibility &amp; Site Assessment</h3>
+            <p style="color:#475569; font-size:14px; line-height:1.6;">
+              Preliminary technical and commercial assessments based on your electricity bills, site layout, and applicable state policies.
+            </p>
+            <ul class="service-feature-list">
+              <li><i data-lucide="check"></i> Electricity bill &amp; tariff evaluation</li>
+              <li><i data-lucide="check"></i> Site suitability &amp; basic yield review</li>
+            </ul>
+            <div style="margin-top:auto; padding-top:12px; border-top:1px solid #f1f5f9;">
+              <a href="#contact" style="color:#059669; font-weight:700; font-size:13px;">Request Discussion &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card-pro">
+          <img src="assets/images/abhivanta_solar_cells_macro.jpg" alt="Generation Monitoring and Reporting" class="service-card-img">
+          <div class="service-card-content">
+            <span class="badge badge-info" style="align-self:flex-start; margin-bottom:10px;">Monitoring</span>
+            <h3 class="service-card-title">Generation Monitoring &amp; Reporting</h3>
+            <p style="color:#475569; font-size:14px; line-height:1.6;">
+              Clear visibility into plant generation, fault tracking, and structured summary reports for asset owners.
+            </p>
+            <ul class="service-feature-list">
+              <li><i data-lucide="check"></i> Centralized plant performance overview</li>
+              <li><i data-lucide="check"></i> Downloadable summary reports (sample)</li>
+            </ul>
+            <div style="margin-top:auto; padding-top:12px; border-top:1px solid #f1f5f9;">
+              <a href="dashboard.html" style="color:#059669; font-weight:700; font-size:13px;">Preview Sample Portal &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:2.5rem;">
+        <a href="services.html" class="btn btn-outline btn-lg">
+          <span>View All Services</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple 3-Step Client Workflow -->
+  <section class="corp-section-alt">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">How We Work</div>
+        <h2 class="section-title">A Clear, Step-by-Step Process</h2>
+        <p class="section-desc">We keep the process straightforward from your initial question through project planning and ongoing support.</p>
+      </div>
+
+      <div class="workflow-steps">
+        <div class="step-card" style="background:#ffffff;">
+          <div class="step-num">01</div>
+          <h4>Requirement Discussion</h4>
+          <p>We begin by understanding your facility's electricity usage, site constraints, and commercial priorities.</p>
+        </div>
+        <div class="step-card" style="background:#ffffff;">
+          <div class="step-num">02</div>
+          <h4>Feasibility &amp; Planning</h4>
+          <p>We evaluate practical solar, open access, or storage options and outline clear technical and commercial assumptions.</p>
+        </div>
+        <div class="step-card" style="background:#ffffff;">
+          <div class="step-num">03</div>
+          <h4>Execution &amp; Support</h4>
+          <p>We support approvals, vendor and site coordination, and post-commissioning monitoring so your system stays on track.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership / Founder Section -->
   <section class="founder-spotlight-section">
-
     <div class="container">
       <div class="founder-spotlight-card">
         <div class="founder-img-col">
           <div style="display:flex; flex-direction:column; align-items:center;">
             <div class="founder-portrait-frame">
-              <img src="assets/images/founder_abhishek_singh.jpg" alt="Abhishek Singh — Founder & Managing Director, Abhivanta Energy Intelligence">
+              <img src="assets/images/founder_abhishek_singh.jpg" alt="Abhishek Singh — Founder &amp; Managing Director, Abhivanta Energy">
             </div>
-
             <div class="founder-img-badge">
-              <div style="font-weight:700; color:#fff; font-size:1.05rem;">Abhishek Singh</div>
-              <div style="color:#38bdf8; font-size:0.85rem; font-weight:600;">Founder &amp; Managing Director</div>
+              <div style="font-weight:700; color:#0f172a; font-size:1rem;">Abhishek Singh</div>
+              <div style="color:#059669; font-size:0.82rem; font-weight:600;">Founder &amp; Managing Director</div>
             </div>
-
           </div>
-
         </div>
 
         <div class="founder-info-col">
-          <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.4); padding:3px 12px; border-radius:20px; font-size:0.75rem; color:#a7f3d0; font-weight:700; text-transform:uppercase; margin-bottom:0.75rem;">
-            <span class="dot"></span> Founder &amp; Managing Director
-          </div>
-
-          <h2 style="font-size:2.2rem; font-weight:800; color:#ffffff; line-height:1.2; margin-bottom:1rem;">
-            "Architecting the Intelligence Behind India's 500 GW Mission"
+          <div class="section-tag">Leadership</div>
+          <h2 style="font-size:1.85rem; font-weight:800; color:#0f172a; line-height:1.25; margin-bottom:1rem;">
+            Direct Founder Involvement
           </h2>
           <div class="founder-quote-text">
-            "Commissioning solar arrays and wind farms is only half the battle. True energy security requires high-frequency SCADA telemetry, automated robotic maintenance, and battery storage orchestration to eliminate generation leakages."
+            "Adopting clean energy should be clear, well-planned, and free of guesswork from the very first conversation."
           </div>
-
-          <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.6; margin-bottom:1.5rem;">
-            Founded by <strong>Abhishek Singh</strong>, an experienced clean energy technologist with a 1,000+ MW executed engineering pedigree, Abhivanta was built to solve the real operational headaches of Indian renewable assets. We bridge physical heavy electrical engineering with modern, cloud-native AI intelligence.
+          <p style="color:#475569; font-size:0.95rem; line-height:1.68; margin-bottom:1.5rem;">
+            Founded by <strong>Abhishek Singh</strong> in Pune, Maharashtra, Abhivanta Energy focuses on honest advisory, practical engineering coordination, and long-term reliability for commercial and industrial energy users.
           </p>
           <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-            <a href="founder.html" class="btn btn-emerald">
+            <a href="founder.html" class="btn btn-primary">
               <i data-lucide="user"></i>
-              <span>Founder's Desk &amp; Bio</span>
+              <span>Founder's Profile</span>
             </a>
-            <a href="mailto:abhisheksingh060403@gmail.com?subject=Inquiry%20regarding%20Abhivanta%20Energy" class="btn btn-outline" style="color:#38bdf8; border-color:rgba(56,189,248,0.4);">
+            <a href="mailto:abhisheksingh060403@gmail.com?subject=Business%20Inquiry%20-%20Abhivanta%20Energy" class="btn btn-outline">
               <i data-lucide="mail"></i>
-              <span>Email: abhisheksingh060403@gmail.com</span>
+              <span>abhisheksingh060403@gmail.com</span>
             </a>
-            <a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20am%20interested%20in%20connecting%20regarding%20Abhivanta%20Energy" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color:#10b981; border-color:rgba(16,185,129,0.5);">
-              <i data-lucide="message-circle"></i>
-              <span>WhatsApp: +91 95031 99010</span>
-            </a>
-            <a href="presentation.html" class="btn btn-ghost" style="color:#a7f3d0;">
-              <i data-lucide="presentation"></i>
-              <span>Pitch Deck &rarr;</span>
+            <a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20would%20like%20to%20discuss%20a%20clean%20energy%20project" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <i data-lucide="message-circle" style="color:#059669;"></i>
+              <span>+91 95031 99010</span>
             </a>
           </div>
-
         </div>
-
       </div>
-
     </div>
-
   </section>
 
-  <!-- What Abhivanta Does Section -->
-
-  <section id="what-we-do" style="padding:90px 0; background:#0a192f; border-top:1px solid rgba(56,189,248,0.15); border-bottom:1px solid rgba(56,189,248,0.15);">
-
+  <!-- Client Guide & Preparation Feature Highlight -->
+  <section class="corp-section">
     <div class="container">
-      <div class="grid grid-2 gap-8 items-center">
-        <div>
-          <div class="flex items-center gap-3" style="margin-bottom:1rem;">
-            <img src="assets/images/logo_icon.png" alt="Abhivanta Logo" style="height:36px; width:36px; object-fit:contain; background:#ffffff; padding:3px; border-radius:8px; box-shadow:0 0 15px rgba(2,132,199,0.3); border:1px solid rgba(16,185,129,0.4);">
-            <span class="section-tag" style="margin:0; background:rgba(2,132,199,0.15); color:#38bdf8; border:1px solid rgba(56,189,248,0.3);">What Abhivanta Does</span>
-          </div>
+      <div class="section-title-wrap">
+        <div class="section-tag">Client Resources</div>
+        <h2 class="section-title">Not Sure Where to Start?</h2>
+        <p class="section-desc">Use our interactive Solutions Guide to compare clean energy options for your site, prepare basic documents, and review common questions.</p>
+      </div>
 
-          <h2 style="font-size:2.3rem; font-weight:800; color:#fff; line-height:1.25; margin-bottom:1.25rem;">
-            Empowering Clean Energy Assets with Next-Gen Telemetry &amp; Automation
-          </h2>
-          <p style="color:#cbd5e1; font-size:1.02rem; line-height:1.7; margin-bottom:1.25rem;">
-            <strong>ABHIVANTA</strong> is an integrated clean energy technology company providing turnkey engineering, IoT-driven telemetry, and automated asset intelligence for utility-scale Solar PV, Wind Farms, and Battery Energy Storage Systems (BESS).
-          </p>
-          <p style="color:#94a3b8; font-size:0.95rem; line-height:1.7; margin-bottom:1.75rem;">
-            We solve the core challenges faced by renewable independent power producers (IPPs): eliminating generation downtime, preventing clipping losses, orchestrating battery storage dispatch during peak power tariffs, and automating monthly regulatory reporting compliant with CERC/SERC and IEC 61724 standards.
-          </p>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
-            <div style="background:rgba(7,18,36,0.9); border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:1.2rem;">
-              <div style="color:#38bdf8; font-weight:800; font-size:1.6rem; font-family:var(--font-mono);">1,180 MW</div>
-              <div style="color:#e2e8f0; font-size:0.85rem; font-weight:600; margin-top:2px;">Operating Portfolio</div>
-              <div style="color:#94a3b8; font-size:0.75rem;">Solar, Wind &amp; Storage</div>
-            </div>
-
-            <div style="background:rgba(7,18,36,0.9); border:1px solid rgba(56,189,248,0.25); border-radius:12px; padding:1.2rem;">
-              <div style="color:#00d2ff; font-weight:800; font-size:1.6rem; font-family:var(--font-mono);">99.2%</div>
-              <div style="color:#e2e8f0; font-size:0.85rem; font-weight:600; margin-top:2px;">Target Availability</div>
-              <div style="color:#94a3b8; font-size:0.75rem;">Guaranteed by ENOC O&amp;M</div>
-            </div>
-
-          </div>
-
+      <div class="grid grid-3 gap-6">
+        <div class="feature-card">
+          <div class="feature-icon-box"><i data-lucide="compass"></i></div>
+          <h3>Interactive Option Finder</h3>
+          <p>Select your facility type, roof availability, and main goal to see whether rooftop solar, open access, or battery storage fits best as a starting point.</p>
+          <a href="guide.html#option-finder" style="color:#059669; font-weight:700; font-size:13px;">Try Option Finder &rarr;</a>
         </div>
 
-        <div>
-          <div style="border-radius:20px; overflow:hidden; border:1px solid rgba(56,189,248,0.3); box-shadow:0 20px 45px rgba(0,0,0,0.6); position:relative;">
-            <img src="assets/images/abhivanta_mountain_slope_solar.jpg" alt="Abhivanta Mountain Slope Solar Array and Hybrid Assets" style="width:100%; height:auto; display:block;">
-            <div style="position:absolute; top:12px; left:12px;">
-              <span class="badge badge-success" style="background:rgba(10,25,47,0.85); backdrop-filter:blur(6px); border:1px solid rgba(16,185,129,0.4);">
-                <i data-lucide="sun"></i> Mountain Slope Solar &bull; 150 MW
-              </span>
-            </div>
+        <div class="feature-card">
+          <div class="feature-icon-box"><i data-lucide="list-checks"></i></div>
+          <h3>Consultation Checklist</h3>
+          <p>See which basic details—such as recent electricity bills and sanctioned load—help make your initial feasibility discussion clear and productive.</p>
+          <a href="guide.html" style="color:#059669; font-weight:700; font-size:13px;">View Checklist &rarr;</a>
+        </div>
 
-            <div style="background:#0d2342; padding:1.25rem; border-top:1px solid rgba(56,189,248,0.2); display:flex; justify-content:space-between; align-items:center;">
+        <div class="feature-card">
+          <div class="feature-icon-box"><i data-lucide="help-circle"></i></div>
+          <h3>Honest Answers (FAQ)</h3>
+          <p>Read clear explanations on leased roofs, open access vs. rooftop solar, battery storage use cases, and ongoing plant care—with no sales hype.</p>
+          <a href="guide.html#faq" style="color:#059669; font-weight:700; font-size:13px;">Read FAQs &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Business Inquiry & Consultation Form -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">Contact Us</div>
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-desc">Reach out to discuss rooftop solar, open access advisory, feasibility assessments, or asset monitoring for your facility.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3 style="font-size:1.3rem; font-weight:700; color:#0f172a; margin-bottom:8px;">Direct Contact</h3>
+          <p style="color:#64748b; font-size:14px; margin-bottom:20px;">
+            Connect directly with Abhishek Singh to discuss your energy requirements and next steps.
+          </p>
+
+          <div class="contact-detail-row">
+            <div class="contact-detail-icon"><i data-lucide="phone"></i></div>
+            <div>
+              <div style="font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase;">Phone &amp; WhatsApp</div>
+              <a href="tel:+919503199010" style="font-size:15px; font-weight:700; color:#0f172a;">+91 95031 99010</a>
+            </div>
+          </div>
+
+          <div class="contact-detail-row">
+            <div class="contact-detail-icon"><i data-lucide="mail"></i></div>
+            <div>
+              <div style="font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase;">Email</div>
+              <a href="mailto:abhisheksingh060403@gmail.com" style="font-size:15px; font-weight:700; color:#059669;">abhisheksingh060403@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail-row">
+            <div class="contact-detail-icon"><i data-lucide="map-pin"></i></div>
+            <div>
+              <div style="font-size:12px; color:#64748b; font-weight:600; text-transform:uppercase;">Location</div>
+              <div style="font-size:14px; font-weight:600; color:#0f172a;">Pune, Maharashtra 411057, India</div>
+              <div style="font-size:12px; color:#64748b;">Commercial &amp; Industrial Energy Advisory</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3 style="font-size:1.25rem; font-weight:700; color:#0f172a; margin-bottom:16px;">Send a Consultation Request</h3>
+          <form id="business-inquiry-form" onsubmit="submitBusinessInquiry(event)">
+            <div class="grid grid-2 gap-4" style="margin-bottom:14px;">
               <div>
-                <div style="color:#38bdf8; font-weight:700; font-size:0.95rem;">Integrated Clean Energy Fleet</div>
-                <div style="color:#94a3b8; font-size:0.8rem;">Solar Arrays &bull; Wind Turbines &bull; Containerized BESS</div>
+                <label for="inq-name" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Your Name *</label>
+                <input type="text" id="inq-name" class="corp-input" placeholder="e.g. Rajesh Sharma" required>
               </div>
-
-              <a href="about.html" class="btn btn-ghost btn-sm" style="color:#38bdf8;">About Abhivanta &rarr;</a>
+              <div>
+                <label for="inq-company" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Company / Organization</label>
+                <input type="text" id="inq-company" class="corp-input" placeholder="e.g. Precision Auto Components">
+              </div>
             </div>
 
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Abhivanta In Action: 4K Drone & Operations Video Theater -->
-
-  <section id="fleet-video-theater" style="padding:85px 0; background:linear-gradient(180deg, #071224 0%, #0b1a30 50%, #061c12 100%); border-top:1px solid rgba(56,189,248,0.2); border-bottom:1px solid rgba(16,185,129,0.25);">
-
-    <div class="container">
-      <div class="section-title-wrap text-center" style="max-width:820px; margin:0 auto 2.5rem;">
-        <div class="flex items-center justify-center gap-2" style="margin-bottom:0.75rem;">
-          <img src="assets/images/logo_icon.png" alt="Abhivanta" style="height:26px; width:26px; object-fit:contain; background:#ffffff; padding:2px; border-radius:6px; border:1px solid rgba(16,185,129,0.4);">
-          <div class="section-tag" style="background:rgba(16,185,129,0.15); color:#34d399; border:1px solid rgba(16,185,129,0.3); margin:0;">
-            4K Drone Telemetry &bull; Field Operations
-          </div>
-
-        </div>
-
-        <h2 class="section-title" style="font-size:2.4rem;">
-          Abhivanta In Motion: <span class="gradient-text">Fleet Operations Theater</span>
-        </h2>
-        <p class="section-desc">
-          Direct aerial footage and execution logs from our operating utility solar parks, wind corridors, and containerized battery storage facilities across India.
-        </p>
-      </div>
-
-      <!-- Main Video Theater Player Wrap -->
-
-      <div class="abhivanta-video-player-wrap" id="mainTheaterWrap">
-        <video id="theaterVideo" class="abhivanta-video-element" autoplay muted loop playsinline poster="assets/images/abhivanta_solar_park_aerial.jpg" src="assets/videos/abhivanta_showcase_flagship.mp4"></video>
-        <!-- SCADA Drone Telemetry HUD Overlay -->
-
-        <div class="video-hud-overlay" id="theaterHud">
-          <div class="video-hud-top">
-            <div class="video-hud-rec">
-              <span class="rec-pulse-dot"></span>
-              <span>LIVE DRONE REC &bull; 4K UHD</span>
+            <div class="grid grid-2 gap-4" style="margin-bottom:14px;">
+              <div>
+                <label for="inq-phone" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Phone / WhatsApp *</label>
+                <input type="tel" id="inq-phone" class="corp-input" placeholder="+91 98XXX XXXXX" required>
+              </div>
+              <div>
+                <label for="inq-email" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Work Email</label>
+                <input type="email" id="inq-email" class="corp-input" placeholder="name@company.com">
+              </div>
             </div>
 
-            <div class="video-hud-badge">
-              <i data-lucide="satellite" style="width:13px;height:13px;"></i>
-              <span id="theaterVideoTitle">Fleet Reel 01 &bull; Thar Ultra-Mega Solar Park</span>
+            <div class="grid grid-2 gap-4" style="margin-bottom:14px;">
+              <div>
+                <label for="inq-city" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">City / Region</label>
+                <input type="text" id="inq-city" class="corp-input" placeholder="e.g. Pune, Maharashtra">
+              </div>
+              <div>
+                <label for="inq-service" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Area of Interest</label>
+                <select id="inq-service" class="corp-select">
+                  <option value="Solar Rooftop & Ground EPC">Solar Rooftop &amp; Ground EPC</option>
+                  <option value="Open Access & Power Procurement">Open Access &amp; Power Procurement</option>
+                  <option value="Feasibility & Site Assessment">Feasibility &amp; Site Assessment</option>
+                  <option value="Asset Management & O&M">Asset Management &amp; O&amp;M</option>
+                  <option value="Battery Storage (BESS) Advisory">Battery Storage (BESS) Advisory</option>
+                </select>
+              </div>
             </div>
 
-            <div class="video-hud-badge" style="color:#a7f3d0; border-color:rgba(16,185,129,0.4);">
-              <i data-lucide="shield-check" style="width:13px;height:13px;"></i>
-              <span>TELEMETRY ENCRYPTED</span>
+            <div style="margin-bottom:14px;">
+              <label for="inq-bill" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Approximate Electricity Load or Monthly Bill (Optional)</label>
+              <input type="text" id="inq-bill" class="corp-input" placeholder="e.g. Connected load or monthly usage">
             </div>
 
-          </div>
-
-          <div class="video-hud-reticle"></div>
-          <div class="video-hud-bottom">
-            <div class="video-hud-telemetry">
-              <span>ALT: <strong>94.2 M</strong></span>
-              <span>SPD: <strong>16.8 KM/H</strong></span>
-              <span>GPS: <strong>27.5387° N, 71.9126° E</strong></span>
-              <span>BAT: <strong>96%</strong></span>
+            <div style="margin-bottom:16px;">
+              <label for="inq-notes" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Project Details / Message</label>
+              <textarea id="inq-notes" class="corp-textarea" rows="3" placeholder="Share any details about your facility, roof space, or energy goals..."></textarea>
             </div>
 
-            <div style="display:flex; align-items:center; gap:8px; background:rgba(6,28,18,0.92); padding:6px 14px; border-radius:6px; border:1px solid rgba(16,185,129,0.45); backdrop-filter:blur(8px); box-shadow:0 4px 12px rgba(0,0,0,0.5);">
-              <img src="assets/images/logo_icon.png" alt="Abhivanta Logo" style="height:15px; width:15px; object-fit:contain;">
-              <span style="color:#ffffff; font-weight:700; font-size:11px; letter-spacing:0.4px;">ABHIVANTA <span style="color:#34d399;">ENOC 4K</span></span>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Custom Video Controls Bar -->
-
-        <div class="abhivanta-video-controls">
-          <button class="video-btn" id="theaterPlayBtn" onclick="toggleTheaterPlay()" title="Play/Pause">
-            <i data-lucide="pause" id="theaterPlayIcon" style="width:16px;height:16px;"></i>
-          </button>
-          <button class="video-btn" id="theaterMuteBtn" onclick="toggleTheaterAudio()" title="Toggle Sound">
-            <i data-lucide="volume-x" id="theaterMuteIcon" style="width:16px;height:16px;"></i>
-          </button>
-          <div class="video-progress-bar-wrap" id="theaterProgressWrap" onclick="seekTheaterVideo(event)">
-            <div class="video-progress-fill" id="theaterProgressFill"></div>
-          </div>
-
-          <div class="video-time-display">
-            <span id="theaterCurrentTime">00:00</span> / <span id="theaterTotalTime">00:25</span>
-          </div>
-
-          <button class="video-btn" onclick="toggleTheaterFullscreen()" title="Fullscreen">
-            <i data-lucide="maximize" style="width:16px;height:16px;"></i>
-          </button>
-        </div>
-
-      </div>
-
-      <!-- Video Playlist Selector Grid -->
-
-      <div class="video-playlist-grid">
-        <!-- Clip 1 -->
-
-        <div class="video-playlist-card active" onclick="loadTheaterVideo('assets/videos/abhivanta_showcase_flagship.mp4', 'assets/images/abhivanta_solar_park_aerial.jpg', 'Fleet Reel 01 &bull; Thar Ultra-Mega Solar Park (660 MW)', this)">
-          <div class="video-playlist-thumb-wrap">
-            <img src="assets/images/abhivanta_solar_park_aerial.jpg" alt="Thar Solar Park Flyover" class="video-playlist-thumb">
-            <div class="video-playlist-play-icon">
-              <i data-lucide="play" style="width:14px;height:14px;margin-left:2px;"></i>
-            </div>
-
-            <span class="video-playlist-duration">0:25 &bull; 4K</span>
-          </div>
-
-          <div class="video-playlist-meta">
-            <h4>01. Flagship Desert Solar Park</h4>
-            <p>Bhadla tracker rows, inverter skids &amp; robotic cleaning fleet</p>
-          </div>
-
-        </div>
-
-        <!-- Clip 2 -->
-
-        <div class="video-playlist-card" onclick="loadTheaterVideo('assets/videos/abhivanta_epc_field_operations.mp4', 'assets/images/abhivanta_solar_cells_macro.jpg', 'Fleet Reel 02 &bull; Turnkey EPC Assembly &amp; Substation Tie-In', this)">
-          <div class="video-playlist-thumb-wrap">
-            <img src="assets/images/abhivanta_solar_cells_macro.jpg" alt="EPC Field Operations" class="video-playlist-thumb">
-            <div class="video-playlist-play-icon">
-              <i data-lucide="play" style="width:14px;height:14px;margin-left:2px;"></i>
-            </div>
-
-            <span class="video-playlist-duration">0:18 &bull; 4K</span>
-          </div>
-
-          <div class="video-playlist-meta">
-            <h4>02. Turnkey EPC Operations</h4>
-            <p>Module mounting, single-axis drive tests &amp; cable laying</p>
-          </div>
-
-        </div>
-
-        <!-- Clip 3 -->
-
-        <div class="video-playlist-card" onclick="loadTheaterVideo('assets/videos/abhivanta_wind_solar_hybrid.mp4', 'assets/images/abhivanta_cloud_ridge_turbines.jpg', 'Fleet Reel 03 &bull; Western Ghats Hybrid Wind-Solar Corridor', this)">
-          <div class="video-playlist-thumb-wrap">
-            <img src="assets/images/abhivanta_cloud_ridge_turbines.jpg" alt="Hybrid Wind & Solar" class="video-playlist-thumb">
-            <div class="video-playlist-play-icon">
-              <i data-lucide="play" style="width:14px;height:14px;margin-left:2px;"></i>
-            </div>
-
-            <span class="video-playlist-duration">0:15 &bull; 4K</span>
-          </div>
-
-          <div class="video-playlist-meta">
-            <h4>03. Ridge Wind &amp; Solar Hybrid</h4>
-            <p>High-altitude 140m turbines above cloud layer &amp; PV arrays</p>
-          </div>
-
-        </div>
-
-        <!-- Clip 4 -->
-
-        <div class="video-playlist-card" onclick="loadTheaterVideo('assets/videos/abhivanta_bess_substation.mp4', 'assets/images/abhivanta_hybrid_sunset_farm.jpg', 'Fleet Reel 04 &bull; Khavda 325 MWh BESS Substation Interconnect', this)">
-          <div class="video-playlist-thumb-wrap">
-            <img src="assets/images/abhivanta_hybrid_sunset_farm.jpg" alt="BESS Substation Interconnect" class="video-playlist-thumb">
-            <div class="video-playlist-play-icon">
-              <i data-lucide="play" style="width:14px;height:14px;margin-left:2px;"></i>
-            </div>
-
-            <span class="video-playlist-duration">0:15 &bull; 4K</span>
-          </div>
-
-          <div class="video-playlist-meta">
-            <h4>04. Substation &amp; BESS Storage</h4>
-            <p>220kV bay pooling, liquid-cooled battery banks &amp; STATCOM</p>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Services We Provide Section -->
-
-  <section id="services-overview" style="padding:90px 0; background:#0a192f; border-top:1px solid rgba(56,189,248,0.15); border-bottom:1px solid rgba(56,189,248,0.15);">
-
-    <div class="container">
-      <div class="section-title-wrap text-center" style="max-width:760px; margin:0 auto 3rem;">
-        <div class="flex items-center justify-center gap-2" style="margin-bottom:0.75rem;">
-          <img src="assets/images/logo_icon.png" alt="Abhivanta" style="height:26px; width:26px; object-fit:contain; background:#ffffff; padding:2px; border-radius:6px; border:1px solid rgba(16,185,129,0.4);">
-          <div class="section-tag" style="margin:0;">Services We Provide</div>
-        </div>
-
-        <h2 class="section-title">Comprehensive Clean Energy Solutions</h2>
-        <p class="section-desc">From initial site resource assessments and turnkey EPC build to 24/7 ENOC SCADA control and automated compliance reporting.</p>
-      </div>
-
-      <div class="grid grid-3 gap-6">
-        <!-- Service 1 -->
-
-        <div class="service-card-pro">
-          <img src="assets/images/service_epc.jpg" alt="Turnkey Solar EPC Services" class="service-card-img">
-          <div class="service-card-content">
-            <span class="badge badge-solar" style="align-self:flex-start; margin-bottom:0.5rem;"><i data-lucide="sun"></i> Solar PV</span>
-            <h3 class="service-card-title">Turnkey Solar EPC</h3>
-            <p style="color:#94a3b8; font-size:0.88rem; line-height:1.6;">
-              Utility-scale solar plant engineering, single-axis tracker design, pooling substations, and CEIG approvals across high-irradiance deserts.
-            </p>
-            <ul class="service-feature-list">
-              <li><i data-lucide="check"></i> Bifacial TOPCon &amp; HJT modules</li>
-              <li><i data-lucide="check"></i> 220kV/33kV pooling switchyards</li>
-            </ul>
-            <div style="margin-top:auto; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);">
-              <a href="services.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">Learn More &rarr;</a>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Service 2 -->
-
-        <div class="service-card-pro">
-          <img src="assets/images/wind_farm.jpg" alt="Wind Farm Project Development" class="service-card-img">
-          <div class="service-card-content">
-            <span class="badge badge-wind" style="align-self:flex-start; margin-bottom:0.5rem;"><i data-lucide="wind"></i> Wind Power</span>
-            <h3 class="service-card-title">Wind Asset Engineering</h3>
-            <p style="color:#94a3b8; font-size:0.88rem; line-height:1.6;">
-              High-yield wind farm micrositing, LiDAR wind measurements, 140m+ hybrid tower erection, and aerodynamic wake minimization.
-            </p>
-            <ul class="service-feature-list">
-              <li><i data-lucide="check"></i> Direct-drive PMG turbine skids</li>
-              <li><i data-lucide="check"></i> Active aerodynamic pitch controls</li>
-            </ul>
-            <div style="margin-top:auto; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);">
-              <a href="services.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">Learn More &rarr;</a>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Service 3 -->
-
-        <div class="service-card-pro">
-          <img src="assets/images/bess_storage.jpg" alt="Utility BESS Energy Storage Solutions" class="service-card-img">
-          <div class="service-card-content">
-            <span class="badge badge-success" style="align-self:flex-start; margin-bottom:0.5rem;"><i data-lucide="battery-charging"></i> BESS</span>
-            <h3 class="service-card-title">Utility BESS Storage</h3>
-            <p style="color:#94a3b8; font-size:0.88rem; line-height:1.6;">
-              Containerized LFP battery systems for frequency regulation, synthetic inertia, and peak evening power arbitrage into the transmission grid.
-            </p>
-            <ul class="service-feature-list">
-              <li><i data-lucide="check"></i> Grid-forming inverters &amp; liquid cooling</li>
-              <li><i data-lucide="check"></i> 4-hour peak tariff time-shifting</li>
-            </ul>
-            <div style="margin-top:auto; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);">
-              <a href="services.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">Learn More &rarr;</a>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Service 4 -->
-
-        <div class="service-card-pro">
-          <img src="assets/images/enoc_center.jpg" alt="24/7 ENOC SCADA Operations" class="service-card-img">
-          <div class="service-card-content">
-            <span class="badge badge-info" style="align-self:flex-start; margin-bottom:0.5rem;"><i data-lucide="activity"></i> SCADA ENOC</span>
-            <h3 class="service-card-title">24/7 ENOC Telemetry</h3>
-            <p style="color:#94a3b8; font-size:0.88rem; line-height:1.6;">
-              Centralized Energy Network Operation Center supervising string-level inverter currents, grid stability, and automated SLDC dispatch schedules.
-            </p>
-            <ul class="service-feature-list">
-              <li><i data-lucide="check"></i> Sub-second alert triage &amp; dispatch</li>
-              <li><i data-lucide="check"></i> IEC 61850 &amp; Modbus TCP gateways</li>
-            </ul>
-            <div style="margin-top:auto; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);">
-              <a href="dashboard.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">Launch SCADA &rarr;</a>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Service 5 -->
-
-        <div class="service-card-pro">
-          <img src="assets/images/service_om.jpg" alt="Waterless Robotic Cleaning & Preventive O&M" class="service-card-img">
-          <div class="service-card-content">
-            <span class="badge badge-warning" style="align-self:flex-start; margin-bottom:0.5rem;"><i data-lucide="wrench"></i> O&amp;M</span>
-            <h3 class="service-card-title">Robotic Panel Cleaning</h3>
-            <p style="color:#94a3b8; font-size:0.88rem; line-height:1.6;">
-              100% waterless autonomous robotic cleaning fleets preserving millions of liters of water in arid zones while recovering up to 8% soiling losses.
-            </p>
-            <ul class="service-feature-list">
-              <li><i data-lucide="check"></i> Drone infrared thermography scans</li>
-              <li><i data-lucide="check"></i> Condition-based maintenance dispatch</li>
-            </ul>
-            <div style="margin-top:auto; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);">
-              <a href="maintenance.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">View Work Orders &rarr;</a>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Service 6 -->
-
-        <div class="service-card-pro">
-          <img src="assets/images/solar_park.jpg" alt="Automated Generation & ESG Audit Reports" class="service-card-img">
-          <div class="service-card-content">
-            <span class="badge badge-success" style="align-self:flex-start; margin-bottom:0.5rem;"><i data-lucide="file-text"></i> Audit Reports</span>
-            <h3 class="service-card-title">Automated Reporting</h3>
-            <p style="color:#94a3b8; font-size:0.88rem; line-height:1.6;">
-              Instant client-side PDF and Excel generation for daily billing, monthly performance, and CERC compliance without spreadsheet manual labor.
-            </p>
-            <ul class="service-feature-list">
-              <li><i data-lucide="check"></i> IEC 61724 PR &amp; CUF calculations</li>
-              <li><i data-lucide="check"></i> Verified CO₂ offset certificate exports</li>
-            </ul>
-            <div style="margin-top:auto; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.08);">
-              <a href="reports.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">Generate Reports &rarr;</a>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <div style="text-align:center; margin-top:3rem;">
-        <a href="services.html" class="btn btn-emerald btn-lg" style="background:#0284c7; border-color:#38bdf8;">
-          <span>Explore Complete Services &amp; Solutions</span>
-          <i data-lucide="arrow-right"></i>
-        </a>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Abhivanta AI&trade; Renewable Intelligence Suite Section -->
-
-  <section id="ai-features" style="padding:90px 0; background:linear-gradient(180deg, #071224 0%, #0d2342 50%, #071224 100%); border-top:1px solid rgba(56,189,248,0.2); border-bottom:1px solid rgba(56,189,248,0.2);">
-
-    <div class="container">
-      <div class="section-title-wrap text-center" style="max-width:800px; margin:0 auto 3.5rem;">
-        <div class="flex items-center justify-center gap-2" style="margin-bottom:0.75rem;">
-          <span class="hero-pill" style="margin-bottom:0; background:rgba(2,132,199,0.2); border-color:#00d2ff; color:#00d2ff;">
-            <i data-lucide="cpu"></i> AI-Powered Operations
-          </span>
-        </div>
-
-        <h2 class="section-title">Abhivanta AI&trade; Renewable Intelligence Engine</h2>
-        <p class="section-desc">Machine learning telemetry, predictive soiling detection, and autonomous battery storage arbitrage engineered for modern clean energy IPPs.</p>
-      </div>
-
-      <div class="grid grid-3 gap-6">
-        <!-- AI Card 1: Generation & Curtailment Forecast -->
-
-        <div style="background:rgba(10,25,47,0.85); border:1px solid rgba(56,189,248,0.3); border-radius:20px; padding:2rem; box-shadow:0 15px 35px rgba(0,0,0,0.5); transition:transform 0.3s ease;">
-          <div style="width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg, rgba(2,132,199,0.3) 0%, rgba(0,210,255,0.2) 100%); border:1px solid #38bdf8; display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem;">
-            <i data-lucide="trending-up" style="color:#00d2ff; width:26px; height:26px;"></i>
-          </div>
-
-          <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#38bdf8; font-weight:700;">Predictive ML Model</span>
-          <h3 style="color:#ffffff; font-size:1.3rem; font-weight:700; margin:0.4rem 0 0.75rem;">Day-Ahead Generation Forecasting</h3>
-          <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:1.25rem;">
-            Proprietary neural network trained on satellite solar irradiance (DNI/GHI) and LiDAR wind velocities to predict 96 time-block generation schedules with 98.4% forecast accuracy, eliminating DSM penalties.
-          </p>
-          <div style="background:rgba(7,18,36,0.8); border:1px solid rgba(255,255,255,0.06); padding:0.75rem 1rem; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.8rem; color:#cbd5e1;">DSM Penalty Avoidance</span>
-            <span style="font-size:0.85rem; font-weight:700; color:#00d2ff;">98.4% Accuracy</span>
-          </div>
-
-        </div>
-
-        <!-- AI Card 2: Smart Soiling & Drone Vision -->
-
-        <div style="background:rgba(10,25,47,0.85); border:1px solid rgba(56,189,248,0.3); border-radius:20px; padding:2rem; box-shadow:0 15px 35px rgba(0,0,0,0.5); transition:transform 0.3s ease;">
-          <div style="width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg, rgba(2,132,199,0.3) 0%, rgba(0,210,255,0.2) 100%); border:1px solid #38bdf8; display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem;">
-            <i data-lucide="scan" style="color:#00d2ff; width:26px; height:26px;"></i>
-          </div>
-
-          <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#38bdf8; font-weight:700;">Computer Vision AI</span>
-          <h3 style="color:#ffffff; font-size:1.3rem; font-weight:700; margin:0.4rem 0 0.75rem;">AI Soiling Loss &amp; Hotspot Vision</h3>
-          <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:1.25rem;">
-            Real-time loss tracking cross-referencing reference cell pyranometers with string DC outputs. Automatically triggers autonomous waterless robotic cleaners when soiling loss exceeds the 1.8% economic threshold.
-          </p>
-          <div style="background:rgba(7,18,36,0.8); border:1px solid rgba(255,255,255,0.06); padding:0.75rem 1rem; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.8rem; color:#cbd5e1;">Autonomous Dispatch</span>
-            <span style="font-size:0.85rem; font-weight:700; color:#10b981;">Waterless Cleaning</span>
-          </div>
-
-        </div>
-
-        <!-- AI Card 3: Autonomous BESS Arbitrage -->
-
-        <div style="background:rgba(10,25,47,0.85); border:1px solid rgba(56,189,248,0.3); border-radius:20px; padding:2rem; box-shadow:0 15px 35px rgba(0,0,0,0.5); transition:transform 0.3s ease;">
-          <div style="width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg, rgba(2,132,199,0.3) 0%, rgba(0,210,255,0.2) 100%); border:1px solid #38bdf8; display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem;">
-            <i data-lucide="zap" style="color:#00d2ff; width:26px; height:26px;"></i>
-          </div>
-
-          <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:#38bdf8; font-weight:700;">Reinforcement Learning</span>
-          <h3 style="color:#ffffff; font-size:1.3rem; font-weight:700; margin:0.4rem 0 0.75rem;">Autonomous BESS Arbitrage</h3>
-          <p style="color:#94a3b8; font-size:0.9rem; line-height:1.6; margin-bottom:1.25rem;">
-            Dynamic battery dispatch algorithms predicting real-time Indian Energy Exchange (IEX) market clearing prices. Charges during daytime solar glut and discharges during evening peaks to maximize IPP merchant yield.
-          </p>
-          <div style="background:rgba(7,18,36,0.8); border:1px solid rgba(255,255,255,0.06); padding:0.75rem 1rem; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.8rem; color:#cbd5e1;">Peak Merchant Capture</span>
-            <span style="font-size:0.85rem; font-weight:700; color:#38bdf8;">+14.6% Revenue</span>
-          </div>
-
-        </div>
-
-      </div>
-
-      <!-- Live AI Telemetry Diagnostics Interactive Terminal Preview -->
-
-      <div style="margin-top:3rem; background:rgba(7,18,36,0.95); border:1px solid rgba(56,189,248,0.35); border-radius:20px; padding:2rem; box-shadow:0 25px 60px rgba(0,0,0,0.6);">
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:1rem; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
-          <div class="flex items-center gap-3">
-            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#00d2ff; box-shadow:0 0 10px #00d2ff;"></span>
-            <strong style="color:#ffffff; font-size:0.95rem;">Abhivanta AI&trade; Live Telemetry Diagnostic Feed</strong>
-          </div>
-
-          <div style="font-family:var(--font-mono); font-size:12px; color:#38bdf8;">
-            AI Engine: v2.6.4 &bull; Status: OPTIMIZED
-          </div>
-
-        </div>
-
-        <div class="grid grid-3 gap-4" style="font-family:var(--font-mono); font-size:12px;">
-          <div style="background:rgba(13,31,58,0.7); border:1px solid rgba(56,189,248,0.2); padding:1rem; border-radius:10px;">
-            <div style="color:#94a3b8; margin-bottom:4px;">INVERTER DEGRADATION SCORE</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#00d2ff;">0.12% <span style="font-size:11px; color:#10b981;">(NORMAL)</span></div>
-            <div style="color:#64748b; font-size:11px; margin-top:4px;">9/9 Plants In Optimal Band</div>
-          </div>
-
-          <div style="background:rgba(13,31,58,0.7); border:1px solid rgba(56,189,248,0.2); padding:1rem; border-radius:10px;">
-            <div style="color:#94a3b8; margin-bottom:4px;">AI CURTAILMENT RECOVERY</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#38bdf8;">+184.2 MWh</div>
-            <div style="color:#64748b; font-size:11px; margin-top:4px;">Rerouted to Khavda BESS</div>
-          </div>
-
-          <div style="background:rgba(13,31,58,0.7); border:1px solid rgba(56,189,248,0.2); padding:1rem; border-radius:10px;">
-            <div style="color:#94a3b8; margin-bottom:4px;">NEXT AI WORK ORDER</div>
-            <div style="font-size:1.4rem; font-weight:800; color:#10b981;">AUTO-DISPATCH</div>
-            <div style="color:#64748b; font-size:11px; margin-top:4px;">Robotic Cleaning at 22:00 IST</div>
-          </div>
-
-        </div>
-
-        <!-- Interactive AI Copilot & Vision Inspector Callout -->
-
-        <div style="margin-top:2rem; background:linear-gradient(135deg, rgba(6,28,18,0.95) 0%, rgba(13,56,36,0.9) 100%); border:1.5px solid rgba(16,185,129,0.5); border-radius:16px; padding:1.5rem 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.25rem;">
-          <div>
-            <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.4); color:#a7f3d0; padding:2px 10px; border-radius:9999px; font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:6px;">
-              <span class="dot"></span> New Household &amp; Commercial AI Feature
-            </div>
-
-            <h3 style="color:#ffffff; font-size:1.35rem; font-weight:800; margin:0 0 4px;">Rooftop Solar Photo Issue Detector &amp; Customer Copilot</h3>
-            <p style="color:#cbd5e1; font-size:0.92rem; margin:0; max-width:640px;">
-              Upload any photo of your household solar panels or inverter display. Our vision neural network instantly scans for dust soiling, thermal hotspots, micro-cracks, and isolation errors with estimated kWh loss.
-            </p>
-          </div>
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a href="ai-assistant.html" class="btn btn-emerald btn-lg" style="box-shadow:0 0 25px rgba(16,185,129,0.4);">
-              <i data-lucide="camera"></i>
-              <span>Try AI Vision Diagnostics</span>
-            </a>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Mega-Projects Portfolio Showcase -->
-
-  <section id="portfolio" class="projects-showcase-section">
-
-    <div class="container">
-      <div class="section-title-wrap text-center" style="max-width:760px; margin:0 auto 3rem;">
-        <div class="section-tag">Leadership Pedigree</div>
-        <h2 class="section-title">Landmark Clean Energy Deployments</h2>
-        <p class="section-desc">1,180+ MW of utility-scale solar parks, coastal wind corridors, and containerized BESS storage facilities engineered and operated across our leadership's career heritage.</p>
-      </div>
-
-      <div class="grid grid-3 gap-6">
-        <!-- Project 1: Solar -->
-
-        <div class="project-preview-card">
-          <div class="project-img-wrap">
-            <img src="assets/images/abhivanta_solar_park_aerial.jpg" alt="Bhadla & Thar Ultra-Mega Solar Array">
-            <span class="project-tag"><i data-lucide="sun"></i> Solar PV 660 MW</span>
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Thar Ultra-Mega Solar Park</h3>
-            <div class="project-meta">
-              <span><i data-lucide="map-pin"></i> Bhadla, Rajasthan</span>
-              <span>&bull;</span>
-              <span>Commissioned 2024</span>
-            </div>
-
-            <p class="project-desc">
-              Utility tracker field featuring bifacial modules, decentralized inverter skids, and automated robotic dry-cleaning fleets preserving 42 million liters of water annually.
-            </p>
-            <div class="project-stats-grid">
-              <div><strong style="color:#34d399;">83.1%</strong> Annual PR</div>
-              <div><strong style="color:#34d399;">3,420 MWh</strong> Daily Output</div>
-            </div>
-
-            <div style="margin-top:1rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
-              <a href="plants.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">
-                <span>View Telemetry &rarr;</span>
-              </a>
-              <button class="btn btn-ghost btn-sm" style="color:#38bdf8; font-size:11px;" onclick="scrollToVideoTheater('assets/videos/abhivanta_showcase_flagship.mp4', 'assets/images/abhivanta_solar_park_aerial.jpg', 'Fleet Reel 01 &bull; Thar Ultra-Mega Solar Park (660 MW)')">
-                <i data-lucide="play-circle" style="width:14px;height:14px;"></i> 4K Drone
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="submit" id="inq-submit-btn" class="btn btn-primary btn-lg" style="flex:1; min-width:210px;">
+                <i data-lucide="check-circle-2"></i>
+                <span>Submit Inquiry</span>
+              </button>
+              <button type="button" onclick="submitAndWhatsApp(event)" class="btn btn-outline btn-lg">
+                <i data-lucide="message-circle"></i>
+                <span>Save &amp; WhatsApp</span>
+              </button>
+              <button type="button" onclick="sendInquiryEmail()" class="btn btn-secondary btn-lg">
+                <i data-lucide="mail"></i>
+                <span>Email</span>
               </button>
             </div>
-
-          </div>
-
+            <div id="inq-status" style="display:none; margin-top:12px; padding:12px 14px; border-radius:8px; background:#ecfdf5; border:1px solid #a7f3d0; color:#047857; font-size:13px; font-weight:600; line-height:1.5;"></div>
+          </form>
         </div>
-
-        <!-- Project 2: Wind Ridge -->
-
-        <div class="project-preview-card">
-          <div class="project-img-wrap">
-            <img src="assets/images/abhivanta_cloud_ridge_turbines.jpg" alt="Muppandal & Sahyadri Ridge Wind Corridor">
-            <span class="project-tag"><i data-lucide="wind"></i> Wind Farm 195 MW</span>
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Muppandal Pass Wind Corridor</h3>
-            <div class="project-meta">
-              <span><i data-lucide="map-pin"></i> Tamil Nadu &bull; High Pass</span>
-              <span>&bull;</span>
-              <span>120m Hub Height</span>
-            </div>
-
-            <p class="project-desc">
-              Direct-drive wind turbines capturing high seasonal velocity winds, integrated with active pitch controllers and condition-based vibration harmonics monitoring.
-            </p>
-            <div class="project-stats-grid">
-              <div><strong style="color:#34d399;">37.4%</strong> Fleet CUF</div>
-              <div><strong style="color:#34d399;">99.1%</strong> Grid Availability</div>
-            </div>
-
-            <div style="margin-top:1rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
-              <a href="monitoring.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">
-                <span>SCADA Live Stream &rarr;</span>
-              </a>
-              <button class="btn btn-ghost btn-sm" style="color:#38bdf8; font-size:11px;" onclick="scrollToVideoTheater('assets/videos/abhivanta_wind_solar_hybrid.mp4', 'assets/images/abhivanta_cloud_ridge_turbines.jpg', 'Fleet Reel 03 &bull; Western Ghats Hybrid Wind-Solar Corridor')">
-                <i data-lucide="play-circle" style="width:14px;height:14px;"></i> 4K Drone
-              </button>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Project 3: BESS & Hybrid Sunset -->
-
-        <div class="project-preview-card">
-          <div class="project-img-wrap">
-            <img src="assets/images/abhivanta_hybrid_sunset_farm.jpg" alt="Khavda Grid-Forming BESS Storage Facility">
-            <span class="project-tag"><i data-lucide="battery-charging"></i> BESS 325 MWh</span>
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Khavda Hybrid Storage Hub</h3>
-            <div class="project-meta">
-              <span><i data-lucide="map-pin"></i> Kutch, Gujarat</span>
-              <span>&bull;</span>
-              <span>Grid-Forming Inverter</span>
-            </div>
-
-            <p class="project-desc">
-              Lithium iron phosphate (LFP) containerized storage for peak shaving and synthetic inertia, providing 4-hour evening ramp dispatch into the western grid corridor.
-            </p>
-            <div class="project-stats-grid">
-              <div><strong style="color:#34d399;">92.5%</strong> RTE Efficiency</div>
-              <div><strong style="color:#34d399;">4-Hour</strong> Peak Shaving</div>
-            </div>
-
-            <div style="margin-top:1rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
-              <a href="analytics.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">
-                <span>Analyze Yield &rarr;</span>
-              </a>
-              <button class="btn btn-ghost btn-sm" style="color:#38bdf8; font-size:11px;" onclick="scrollToVideoTheater('assets/videos/abhivanta_bess_substation.mp4', 'assets/images/abhivanta_hybrid_sunset_farm.jpg', 'Fleet Reel 04 &bull; Khavda 325 MWh BESS Substation Interconnect')">
-                <i data-lucide="play-circle" style="width:14px;height:14px;"></i> 4K Drone
-              </button>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Project 4: Agro-Solar Wetlands -->
-
-        <div class="project-preview-card">
-          <div class="project-img-wrap">
-            <img src="assets/images/abhivanta_agro_solar_wetlands.jpg" alt="Deccan Agro-Photovoltaic and Wetlands Solar Park">
-            <span class="project-tag"><i data-lucide="leaf"></i> Agro-PV 280 MW</span>
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Deccan Agro-Photovoltaic Basin</h3>
-            <div class="project-meta">
-              <span><i data-lucide="map-pin"></i> Pune &bull; Satara Basin</span>
-              <span>&bull;</span>
-              <span>Eco-Dual Use</span>
-            </div>
-
-            <p class="project-desc">
-              Elevated tracker superstructure allowing agricultural cultivation underneath solar arrays with integrated rainwater retention and zero microclimate disruption.
-            </p>
-            <div class="project-stats-grid">
-              <div><strong style="color:#34d399;">+14%</strong> Crop Microclimate</div>
-              <div><strong style="color:#34d399;">82.6%</strong> Operating PR</div>
-            </div>
-
-            <div style="margin-top:1rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08);">
-              <a href="plants.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">
-                <span>View Plant Telemetry &rarr;</span>
-              </a>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Project 5: Mountain Slope Solar -->
-
-        <div class="project-preview-card">
-          <div class="project-img-wrap">
-            <img src="assets/images/abhivanta_mountain_slope_solar.jpg" alt="Aravalli Mountain Slope Solar Generation Park">
-            <span class="project-tag"><i data-lucide="mountain"></i> Slope Solar 150 MW</span>
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Aravalli Mountain Terrace Array</h3>
-            <div class="project-meta">
-              <span><i data-lucide="map-pin"></i> Rajasthan Ridge</span>
-              <span>&bull;</span>
-              <span>Terrain-Adaptive</span>
-            </div>
-
-            <p class="project-desc">
-              Custom terraced module racking engineered for steep angular terrain, capturing optimum high-altitude sun angles with string-level MPPT optimization.
-            </p>
-            <div class="project-stats-grid">
-              <div><strong style="color:#34d399;">99.4%</strong> String Uptime</div>
-              <div><strong style="color:#34d399;">1,780 kWh/kWp</strong> Annual Yield</div>
-            </div>
-
-            <div style="margin-top:1rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08);">
-              <a href="plants.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">
-                <span>View Plant Telemetry &rarr;</span>
-              </a>
-            </div>
-
-          </div>
-
-        </div>
-
-        <!-- Project 6: Dawn Twin Turbines & Solar -->
-
-        <div class="project-preview-card">
-          <div class="project-img-wrap">
-            <img src="assets/images/abhivanta_dawn_twin_turbines.jpg" alt="Malwa Dawn Hybrid Wind and Solar Park">
-            <span class="project-tag"><i data-lucide="sun-medium"></i> Hybrid 310 MW</span>
-          </div>
-
-          <div class="project-body">
-            <h3 class="project-title">Malwa Dawn Hybrid Corridor</h3>
-            <div class="project-meta">
-              <span><i data-lucide="map-pin"></i> Madhya Pradesh</span>
-              <span>&bull;</span>
-              <span>Co-Located Substation</span>
-            </div>
-
-            <p class="project-desc">
-              Co-located high-yield bifacial solar panels and 3.3 MW wind turbines sharing common 220kV grid transmission bay for steady 24-hour green power export.
-            </p>
-            <div class="project-stats-grid">
-              <div><strong style="color:#34d399;">52.1%</strong> Composite CUF</div>
-              <div><strong style="color:#34d399;">24/7</strong> Base Delivery</div>
-            </div>
-
-            <div style="margin-top:1rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08);">
-              <a href="monitoring.html" class="btn btn-ghost btn-sm" style="color:#34d399; padding-left:0;">
-                <span>SCADA Live Stream &rarr;</span>
-              </a>
-            </div>
-
-          </div>
-
-        </div>
-
       </div>
-
     </div>
-
   </section>
 
-  <!-- Key Capabilities Grid -->
-
-  <section id="features" class="features-section">
-
-    <div class="container">
-      <div class="section-title-wrap">
-        <div class="section-tag">Enterprise Architecture</div>
-        <h2 class="section-title">Built for Renewable Energy Asset Managers</h2>
-        <p class="section-desc">Designed to mimic industrial SCADA and energy management systems with zero backend configuration required.</p>
-      </div>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon-box"><i data-lucide="activity"></i></div>
-          <h3>SCADA-Style Monitoring</h3>
-          <p>Real-time simulated telemetry for solar irradiance (W/m²), module temperatures, grid frequency, AC/DC active power, and inverter trips.</p>
-          <a href="monitoring.html" class="btn btn-ghost btn-sm" style="color:var(--accent-400); padding-left:0;">Open Control Room &rarr;</a>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box"><i data-lucide="bar-chart-3"></i></div>
-          <h3>CUF & PR Analytics</h3>
-          <p>Automatic calculation of Capacity Utilization Factor (CUF %) and Performance Ratio (PR %) according to IEC 61724 standards with target comparisons.</p>
-          <a href="analytics.html" class="btn btn-ghost btn-sm" style="color:var(--accent-400); padding-left:0;">Explore Analytics &rarr;</a>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box"><i data-lucide="file-check-2"></i></div>
-          <h3>Automated PDF Reports</h3>
-          <p>Instant client-side PDF and Excel generation. Create Daily, Monthly, Annual, Plant Health, and Custom portfolio reports with formatted tables and KPIs.</p>
-          <a href="reports.html" class="btn btn-ghost btn-sm" style="color:var(--accent-400); padding-left:0;">Open Report Center &rarr;</a>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box"><i data-lucide="alert-triangle"></i></div>
-          <h3>Fault & Anomaly Triage</h3>
-          <p>Prioritize critical inverter trips, grid frequency anomalies, and thermal over-temperature warnings with full status acknowledge and resolve workflows.</p>
-          <a href="alerts.html" class="btn btn-ghost btn-sm" style="color:var(--accent-400); padding-left:0;">View Alerts &rarr;</a>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box"><i data-lucide="wrench"></i></div>
-          <h3>Preventive Maintenance</h3>
-          <p>Track dry robotic panel cleaning, transformer inspections, and turbine repairs with technician assignment and cost tracking in INR.</p>
-          <a href="maintenance.html" class="btn btn-ghost btn-sm" style="color:var(--accent-400); padding-left:0;">Track Maintenance &rarr;</a>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon-box"><i data-lucide="database"></i></div>
-          <h3>Zero-Server Persistence</h3>
-          <p>Powered by structured localStorage with schema migrations, JSON data export/import, and instant factory reset for seamless enterprise deployments and sandbox testing.</p>
-          <a href="settings.html" class="btn btn-ghost btn-sm" style="color:var(--accent-400); padding-left:0;">System Settings &rarr;</a>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Workflow Section -->
-
-  <section class="workflow-section">
-
-    <div class="container">
-      <div class="section-title-wrap">
-        <div class="section-tag">How Abhivanta Operates</div>
-        <h2 class="section-title">From Telemetry to Executive Action</h2>
-        <p class="section-desc">An automated lifecycle that transforms raw plant readings into actionable operational decisions.</p>
-      </div>
-
-      <div class="workflow-steps">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h4>Plant Simulation Engine</h4>
-          <p>Generates realistic hourly bell-curve solar irradiance and fluctuating wind telemetry for 9 plants across Maharashtra, Gujarat, and Rajasthan.</p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h4>Performance Analytics Engine</h4>
-          <p>Computes technical losses, CUF, PR %, grid compliance, and commercial metrics including INR tariff revenue and CO₂ tonnes avoided.</p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h4>Client-Side PDF Generator</h4>
-          <p>Formats executive-ready reports with jsPDF & AutoTable, attaching observation notes and audit timestamps ready for immediate distribution.</p>
-        </div>
-
-      </div>
-
-      <div class="workflow-visual">
-        <img src="assets/images/solar_park_aerial_1791625957912.jpg" alt="Solar park aerial view showing renewable energy infrastructure" class="workflow-visual-image">
-        <div class="workflow-visual-badge">
-          <span><i data-lucide="sun"></i> Renewable Portfolio Overview</span>
-          <small>9 Plants • 1,180 MW</small>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Renewable Portfolio Visual Section -->
-
-  <section class="renewable-portfolio-section">
-
-    <div class="container">
-      <div class="section-title-wrap">
-        <div class="section-tag">Portfolio Visibility</div>
-        <h2 class="section-title">Wind power and control-room insights from the field</h2>
-      </div>
-
-      <div class="portfolio-visual-grid">
-        <div class="portfolio-visual-card">
-          <div class="portfolio-image-wrap">
-            <img src="assets/images/wind_turbine_farm_1791626005186.jpg" alt="Wind turbine farm for renewable energy generation" class="portfolio-image">
-            <div class="portfolio-image-badge">
-              <span><i data-lucide="wind"></i> Wind Asset Network</span>
-              <small>195 MW</small>
-            </div>
-
-          </div>
-
-          <div class="portfolio-copy">
-            <h3>Wind Fleet Operations</h3>
-            <p>Monitor wake losses, turbine availability, and wind-speed variability across distributed sites to maintain stable output and optimize maintenance planning.</p>
-          </div>
-
-        </div>
-
-        <div class="portfolio-visual-card">
-          <div class="portfolio-image-wrap">
-            <img src="assets/images/enoc_control_center_1791626036126.jpg" alt="Energy control center monitoring renewable energy operations" class="portfolio-image">
-            <div class="portfolio-image-badge">
-              <span><i data-lucide="monitor-smartphone"></i> ENOC Control Center</span>
-              <small>24/7</small>
-            </div>
-
-          </div>
-
-          <div class="portfolio-copy">
-            <h3>Operational Command Desk</h3>
-            <p>Track real-time generation, alarm status, dispatch decisions, and plant health from one centralized operations view designed for rapid response.</p>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- BESS & Hybrid Energy Storage Spotlight Section -->
-
-  <section id="storage" class="features-section" style="background:#0a192f; padding:70px 0; border-top:1px solid rgba(56,189,248,0.15); border-bottom:1px solid rgba(56,189,248,0.15);">
-
-    <div class="container">
-      <div class="spotlight-box">
-        <div style="border-radius:14px; overflow:hidden; position:relative; box-shadow:0 15px 35px rgba(0,0,0,0.5);">
-          <img src="assets/images/bess_storage.jpg" alt="Utility-Scale Battery Energy Storage System (BESS)" style="width:100%; height:100%; object-fit:cover; min-height:280px; display:block;">
-          <div style="position:absolute; bottom:12px; left:12px; right:12px; background:rgba(10,25,47,0.9); backdrop-filter:blur(8px); padding:8px 14px; border-radius:8px; border:1px solid rgba(56,189,248,0.3); display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:12px; font-weight:700; color:#38bdf8; display:flex; align-items:center; gap:6px;">
-              <i data-lucide="battery-charging"></i> Utility BESS Container Array
-            </span>
-            <span style="font-size:11px; color:#cbd5e1; font-family:var(--font-mono);">325 MWh &bull; 4h Duration</span>
-          </div>
-
-        </div>
-
-        <div>
-          <span class="spotlight-badge" style="background:rgba(16,185,129,0.15); color:#34d399; border-color:rgba(16,185,129,0.4);">
-            <i data-lucide="zap"></i> Solar + Wind + BESS Co-Location
-          </span>
-          <h3>Battery Energy Storage (BESS) Intelligence</h3>
-          <p>
-            Abhivanta integrates continuous State of Charge (SoC), C-rate degradation cycles, and peak-shaving dispatch modeling.
-            Store excess mid-day solar generation and discharge during high-tariff evening grid peaks, maximizing plant revenue and grid stability.
-          </p>
-          <div class="report-formats-pill">
-            <span class="format-chip"><i data-lucide="battery-full"></i> SoC Telemetry</span>
-            <span class="format-chip"><i data-lucide="trending-up"></i> Peak Tariff Arbitrage</span>
-            <span class="format-chip"><i data-lucide="shield-check"></i> Cell Thermal Runaway Safety</span>
-          </div>
-
-          <a href="monitoring.html" class="btn btn-emerald">
-            <i data-lucide="activity"></i>
-            <span>Monitor BESS Telemetry &rarr;</span>
-          </a>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Report Center Spotlight -->
-
-  <section id="reports" class="report-spotlight">
-
-    <div class="container">
-      <div class="spotlight-box">
-        <div>
-          <span class="spotlight-badge"><i data-lucide="sparkles"></i> Automated Telemetry Reporting</span>
-          <h3>Regulatory &amp; Executive Reporting Engine</h3>
-          <p>
-            The standout capability of Abhivanta is its fully automated client-side reporting system.
-            Select any plant or date range, preview computed KPI matrices, and download professional PDF or Excel spreadsheets formatted for management review and CERC compliance.
-          </p>
-          <div class="report-formats-pill">
-            <span class="format-chip"><i data-lucide="file-text"></i> PDF Export (jsPDF)</span>
-            <span class="format-chip"><i data-lucide="table"></i> Excel Export (SheetJS)</span>
-            <span class="format-chip"><i data-lucide="database"></i> CSV Export</span>
-            <span class="format-chip"><i data-lucide="history"></i> Report History Log</span>
-          </div>
-
-          <a href="reports.html" class="btn btn-emerald btn-lg">
-            <i data-lucide="download"></i>
-            <span>Test PDF Generator Now</span>
-          </a>
-        </div>
-
-        <div style="background:rgba(5,20,13,0.8); border:1px solid rgba(16,185,129,0.3); border-radius:16px; padding:24px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:12px; margin-bottom:16px;">
-            <span style="font-weight:700; color:#ffffff; font-size:14px;">Available Report Templates</span>
-            <span class="badge badge-success">6 Standards + Custom</span>
-          </div>
-
-          <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; font-size:13px; color:#cbd5e1;">
-            <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="check" style="color:#10b981; width:16px;height:16px;"></i> <strong>BESS System Storage &amp; Arbitrage Report</strong> (New: SoC, RTE &amp; TOD Gain)</li>
-            <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="check" style="color:#10b981; width:16px;height:16px;"></i> <strong>Daily Generation Report</strong> (Hourly curve &amp; peak)</li>
-            <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="check" style="color:#10b981; width:16px;height:16px;"></i> <strong>Monthly Performance Report</strong> (Actual vs Target &amp; Revenue)</li>
-            <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="check" style="color:#10b981; width:16px;height:16px;"></i> <strong>Annual Energy Report</strong> (Yearly CUF &amp; emissions)</li>
-            <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="check" style="color:#10b981; width:16px;height:16px;"></i> <strong>Plant Health &amp; Fault Audit</strong> (Inverter trips &amp; MTBF)</li>
-            <li style="display:flex; align-items:center; gap:8px;"><i data-lucide="check" style="color:#10b981; width:16px;height:16px;"></i> <strong>Multi-Plant Portfolio Summary</strong> (Fleet comparisons)</li>
-          </ul>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Enterprise Operational Scale Section -->
-
-  <section id="credentials" class="credentials-section">
-
-    <div class="container">
-      <div class="credentials-grid">
-        <div class="cred-card">
-          <div class="cred-num">9</div>
-          <div class="cred-label">Operating Plants (Solar, Wind &amp; BESS)</div>
-        </div>
-
-        <div class="cred-card">
-          <div class="cred-num">1,180 MW</div>
-          <div class="cred-label">Total Installed Capacity</div>
-        </div>
-
-        <div class="cred-card">
-          <div class="cred-num">99.2%</div>
-          <div class="cred-label">Guaranteed Plant Availability</div>
-        </div>
-
-        <div class="cred-card">
-          <div class="cred-num">IEC 61724</div>
-          <div class="cred-label">PR &amp; CUF Technical Compliance</div>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Footer -->
-
+  <!-- Clean Light Corporate Footer -->
   <footer class="landing-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <div class="flex items-center gap-3">
-            <img src="assets/images/logo.png" alt="ABHIVANTA Energy Intelligence Logo" class="brand-logo-img-nav" style="height:42px; width:auto; max-width:200px;">
-          </div>
-
+          <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="brand-logo-img-nav" style="height:38px;">
           <p>
             "Powering Decisions. Accelerating Clean Energy."<br>
-            Next-generation clean energy intelligence, utility-scale telemetry, and automated reporting systems.
+            Clean energy advisory, solar EPC support, open access guidance, and asset management.
           </p>
         </div>
 
         <div class="footer-col">
           <h5>Company</h5>
           <ul>
-            <li><a href="about.html">About Abhivanta</a></li>
-            <li><a href="founder.html">Founder's Desk</a></li>
-            <li><a href="services.html">Services &amp; Solutions</a></li>
-            <li><a href="#what-we-do">What We Do</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="guide.html">Guide &amp; FAQ</a></li>
+            <li><a href="founder.html">Leadership</a></li>
+            <li><a href="#contact">Contact Us</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Operations</h5>
+          <h5>Sample Portal</h5>
           <ul>
-            <li><a href="dashboard.html">Fleet Dashboard</a></li>
-            <li><a href="plants.html">Plant Management</a></li>
-            <li><a href="monitoring.html">Live SCADA Control</a></li>
-            <li><a href="reports.html">Report Center</a></li>
+            <li><a href="dashboard.html">Demo Dashboard</a></li>
+            <li><a href="plants.html">Sample Assets</a></li>
+            <li><a href="monitoring.html">Telemetry Preview</a></li>
+            <li><a href="reports.html">Report Preview</a></li>
+            <li><a href="login.html">Client Login</a></li>
           </ul>
         </div>
 
-                <div class="footer-col">
+        <div class="footer-col">
           <h5>Direct Contact</h5>
           <ul>
-            <li style="color:#cbd5e1; font-weight:600;">Abhishek Singh (Founder &amp; MD)</li>
-            <li><a href="mailto:abhisheksingh060403@gmail.com?subject=Inquiry%20regarding%20Abhivanta%20Energy" style="color:#38bdf8; text-decoration:none; font-size:12px;"><i data-lucide="mail" style="width:13px;height:13px;display:inline;"></i> abhisheksingh060403@gmail.com</a></li>
-            <li><a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20am%20interested%20in%20connecting%20regarding%20Abhivanta%20Energy" target="_blank" rel="noopener noreferrer" style="color:#10b981; text-decoration:none; font-size:12px;"><i data-lucide="message-circle" style="width:13px;height:13px;display:inline;"></i> WhatsApp: +91 95031 99010</a></li>
-            <li style="color:#94a3b8; font-size:12px;">Hinjewadi &bull; Baner CleanTech Hub, Pune, India</li>
+            <li style="color:#0f172a; font-weight:700;">Abhishek Singh (Founder &amp; MD)</li>
+            <li><a href="mailto:abhisheksingh060403@gmail.com">abhisheksingh060403@gmail.com</a></li>
+            <li><a href="https://wa.me/919503199010" target="_blank" rel="noopener noreferrer">+91 95031 99010 (WhatsApp)</a></li>
+            <li style="color:#64748b;">Pune, Maharashtra, India</li>
           </ul>
         </div>
-
       </div>
 
       <div class="footer-bottom">
-        <div>
-          &copy; 2026 ABHIVANTA &bull; Led by Abhishek Singh, Founder &amp; Managing Director
-        </div>
-
-        <div style="font-size:11px; color:#64748b;">
-          * Industrial-grade renewable asset monitoring &bull; Headquarters: Pune, Maharashtra, India
-        </div>
-
+        <div>&copy; 2026 ABHIVANTA Energy &bull; All Rights Reserved</div>
+        <div>Clean Energy Advisory &bull; Solar EPC &bull; Asset Management</div>
       </div>
-
     </div>
-
   </footer>
-  <script src="js/utils.js"></script>
-  <script src="js/demo-data.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/components.js"></script>
-  <script src="js/navigation.js"></script>
-  <script src="js/app.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      AbhivantaStorage.initStore();
-      AbhivantaUI.initIcons();
-      const theaterVid = document.getElementById('theaterVideo');
-      if (theaterVid) {
-        theaterVid.addEventListener('timeupdate', () => {
-          const cur = theaterVid.currentTime;
-          const dur = theaterVid.duration || 25;
-          const pct = (cur / dur) * 100;
-          const fill = document.getElementById('theaterProgressFill');
-          if (fill) fill.style.width = pct + '%';
-          const fmt = (t) => {
-            const m = Math.floor(t / 60);
-            const s = Math.floor(t % 60);
-            return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-          };
-          const curElem = document.getElementById('theaterCurrentTime');
-          const totElem = document.getElementById('theaterTotalTime');
-          if (curElem) curElem.innerText = fmt(cur);
-          if (totElem && theaterVid.duration) totElem.innerText = fmt(dur);
-        });
-      }
-    });
-    function switchHeroMedia(type) {
-      const vid = document.getElementById('heroShowcaseVideo');
-      const img = document.getElementById('heroShowcasePhoto');
-      const btnVid = document.getElementById('heroTabVideo');
-      const btnImg = document.getElementById('heroTabPhoto');
-      const streamBadge = document.getElementById('heroStreamStatus');
-      const audioBtn = document.getElementById('heroAudioBtn');
-      if (type === 'video') {
-        if (vid) vid.style.display = 'block';
-        if (img) img.style.display = 'none';
-        if (btnVid) btnVid.classList.add('active');
-        if (btnImg) btnImg.classList.remove('active');
-        if (audioBtn) audioBtn.style.display = 'inline-flex';
-        if (streamBadge) streamBadge.style.display = 'inline-flex';
-        if (vid) vid.play().catch(() => {});
-      } else {
-        if (vid) { vid.style.display = 'none'; vid.pause(); }
-        if (img) img.style.display = 'block';
-        if (btnVid) btnVid.classList.remove('active');
-        if (btnImg) btnImg.classList.add('active');
-        if (audioBtn) audioBtn.style.display = 'none';
-        if (streamBadge) streamBadge.style.display = 'none';
-      }
-    }
-    function toggleHeroVideoAudio() {
-      const vid = document.getElementById('heroShowcaseVideo');
-      const icon = document.getElementById('heroAudioIcon');
-      if (!vid) return;
-      vid.muted = !vid.muted;
-      if (icon) {
-        icon.setAttribute('data-lucide', vid.muted ? 'volume-x' : 'volume-2');
-        if (window.lucide) lucide.createIcons();
-      }
-    }
-    function toggleTheaterPlay() {
-      const vid = document.getElementById('theaterVideo');
-      const icon = document.getElementById('theaterPlayIcon');
-      if (!vid) return;
-      if (vid.paused) {
-        vid.play();
-        if (icon) icon.setAttribute('data-lucide', 'pause');
-      } else {
-        vid.pause();
-        if (icon) icon.setAttribute('data-lucide', 'play');
-      }
-      if (window.lucide) lucide.createIcons();
-    }
-    function toggleTheaterAudio() {
-      const vid = document.getElementById('theaterVideo');
-      const icon = document.getElementById('theaterMuteIcon');
-      if (!vid) return;
-      vid.muted = !vid.muted;
-      if (icon) {
-        icon.setAttribute('data-lucide', vid.muted ? 'volume-x' : 'volume-2');
-        if (window.lucide) lucide.createIcons();
-      }
-    }
-    function toggleTheaterFullscreen() {
-      const wrap = document.getElementById('mainTheaterWrap');
-      if (!wrap) return;
-      if (!document.fullscreenElement) {
-        wrap.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
-      }
-    }
-    function loadTheaterVideo(src, poster, title, cardElem) {
-      const vid = document.getElementById('theaterVideo');
-      const titleElem = document.getElementById('theaterVideoTitle');
-      const playIcon = document.getElementById('theaterPlayIcon');
-      if (vid) {
-        vid.src = src;
-        vid.poster = poster;
-        vid.play().catch(() => {});
-        if (playIcon) {
-          playIcon.setAttribute('data-lucide', 'pause');
-          if (window.lucide) lucide.createIcons();
-        }
-      }
-      if (titleElem) {
-        titleElem.innerHTML = title;
-      }
-      document.querySelectorAll('.video-playlist-card').forEach(c => c.classList.remove('active'));
-      if (cardElem) cardElem.classList.add('active');
-    }
-    function scrollToVideoTheater(src, poster, title) {
-      loadTheaterVideo(src, poster, title, null);
-      const el = document.getElementById('fleet-video-theater');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-    function seekTheaterVideo(e) {
-      const wrap = document.getElementById('theaterProgressWrap');
-      const vid = document.getElementById('theaterVideo');
-      if (!wrap || !vid || !vid.duration) return;
-      const rect = wrap.getBoundingClientRect();
-      const pos = (e.clientX - rect.left) / rect.width;
-      vid.currentTime = pos * vid.duration;
-    }
-  </script>
-  <!-- Floating Quick WhatsApp Connect with Founder Abhishek Singh -->
-  <div id="founder-floating-contact" style="position:fixed; bottom:22px; right:22px; z-index:9999; display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
-    <a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20am%20interested%20in%20connecting%20regarding%20Abhivanta%20Energy" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; gap:9px; background:linear-gradient(135deg, #059669 0%, #10b981 100%); color:#ffffff; padding:10px 18px; border-radius:9999px; font-weight:700; font-size:13px; text-decoration:none; box-shadow:0 10px 25px rgba(16,185,129,0.45); border:1px solid rgba(255,255,255,0.25); transition:transform 0.2s ease, box-shadow 0.2s ease;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 14px 30px rgba(16,185,129,0.7)';" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 10px 25px rgba(16,185,129,0.45)';">
-      <i data-lucide="message-circle" style="width:18px;height:18px;"></i>
-      <span>WhatsApp Abhishek Singh</span>
+
+  <!-- Floating Quick WhatsApp Connect -->
+  <div id="founder-floating-contact" style="position:fixed; bottom:20px; right:20px; z-index:9999;">
+    <a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20am%20interested%20in%20Abhivanta%20Energy%20services" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; gap:8px; background:#059669; color:#ffffff; padding:10px 18px; border-radius:9999px; font-weight:700; font-size:13px; text-decoration:none; box-shadow:0 8px 22px rgba(5,150,105,0.35);">
+      <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
+      <span>Chat on WhatsApp</span>
     </a>
   </div>
 
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/lead-capture.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    function switchHeroVideo(src, btn) {
+      const video = document.getElementById('hero-bg-video');
+      const toggleBtn = document.getElementById('hero-video-toggle');
+      if (!video) return;
+      video.src = src;
+      video.load();
+      video.play().catch(() => {});
+      document.querySelectorAll('.hero-reel-btn').forEach((el) => {
+        if (el.id !== 'hero-video-toggle') el.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+      if (toggleBtn) {
+        toggleBtn.innerHTML = '<i data-lucide="pause" style="width:12px;height:12px;"></i> Pause';
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function toggleHeroVideo() {
+      const video = document.getElementById('hero-bg-video');
+      const toggleBtn = document.getElementById('hero-video-toggle');
+      if (!video || !toggleBtn) return;
+      if (video.paused) {
+        video.play().catch(() => {});
+        toggleBtn.innerHTML = '<i data-lucide="pause" style="width:12px;height:12px;"></i> Pause';
+      } else {
+        video.pause();
+        toggleBtn.innerHTML = '<i data-lucide="play" style="width:12px;height:12px;"></i> Play';
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function submitHeroLead(e) {
+      e.preventDefault();
+      const btn = document.getElementById('hero-lead-btn');
+      const statusEl = document.getElementById('hero-lead-status');
+      btn.disabled = true;
+      btn.textContent = 'Submitting Inquiry...';
+      try {
+        const res = await AbhivantaLeads.submitLead({
+          fullName: document.getElementById('hero-name').value,
+          phone: document.getElementById('hero-phone').value,
+          monthlyBillOrLoad: document.getElementById('hero-bill').value,
+          cityState: document.getElementById('hero-city').value,
+          serviceInterest: document.getElementById('hero-service').value,
+          sourcePage: 'index.html#hero-audit'
+        });
+        statusEl.style.display = 'block';
+        statusEl.style.background = '#ecfdf5';
+        statusEl.style.borderColor = '#a7f3d0';
+        statusEl.style.color = '#065f46';
+        statusEl.innerHTML = `
+          <strong>Inquiry Saved (${res.lead.lead_ref})</strong><br>
+          Thank you! We have received your details and will connect with you shortly.
+          <div style="margin-top:6px;">
+            <a href="${AbhivantaLeads.buildWhatsAppUrl(res.lead)}" target="_blank" rel="noopener noreferrer" style="color:#047857; font-weight:700; text-decoration:underline;">Send a copy on WhatsApp &rarr;</a>
+          </div>
+        `;
+        document.getElementById('hero-audit-form').reset();
+      } catch (err) {
+        statusEl.style.display = 'block';
+        statusEl.style.background = '#fef2f2';
+        statusEl.style.borderColor = '#fecaca';
+        statusEl.style.color = '#991b1b';
+        statusEl.textContent = err.message || 'Could not save inquiry. Please try WhatsApp.';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send"></i><span>Submit Inquiry</span>';
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function readContactFormData() {
+      return {
+        fullName: (document.getElementById('inq-name')?.value || '').trim(),
+        company: (document.getElementById('inq-company')?.value || '').trim(),
+        phone: (document.getElementById('inq-phone')?.value || '').trim(),
+        email: (document.getElementById('inq-email')?.value || '').trim(),
+        cityState: (document.getElementById('inq-city')?.value || '').trim(),
+        serviceInterest: (document.getElementById('inq-service')?.value || '').trim(),
+        monthlyBillOrLoad: (document.getElementById('inq-bill')?.value || '').trim(),
+        message: (document.getElementById('inq-notes')?.value || '').trim(),
+        sourcePage: 'index.html#contact'
+      };
+    }
+
+    async function saveContactLead(openWhatsApp) {
+      const status = document.getElementById('inq-status');
+      const btn = document.getElementById('inq-submit-btn');
+      const data = readContactFormData();
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Saving to Database...';
+      }
+
+      try {
+        const res = await AbhivantaLeads.submitLead(data);
+        const waUrl = AbhivantaLeads.buildWhatsAppUrl(res.lead);
+        if (status) {
+          status.style.display = 'block';
+          status.style.background = '#ecfdf5';
+          status.style.borderColor = '#a7f3d0';
+          status.style.color = '#047857';
+          status.innerHTML = `
+            Inquiry saved (Ref: <strong>${res.lead.lead_ref}</strong>).
+            We will connect with you shortly.
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#065f46; text-decoration:underline; margin-left:6px;">Open WhatsApp &rarr;</a>
+          `;
+        }
+        document.getElementById('business-inquiry-form')?.reset();
+        if (openWhatsApp) {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+      } catch (err) {
+        if (status) {
+          status.style.display = 'block';
+          status.style.background = '#fef2f2';
+          status.style.borderColor = '#fecaca';
+          status.style.color = '#991b1b';
+          status.textContent = err.message || 'Unable to submit inquiry.';
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i data-lucide="check-circle-2"></i><span>Submit Inquiry</span>';
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+    }
+
+    function submitBusinessInquiry(e) {
+      e.preventDefault();
+      saveContactLead(false);
+    }
+
+    function submitAndWhatsApp(e) {
+      e.preventDefault();
+      const form = document.getElementById('business-inquiry-form');
+      if (form && !form.reportValidity()) return;
+      saveContactLead(true);
+    }
+
+    function sendInquiryEmail() {
+      const data = readContactFormData();
+      if (!data.fullName || !data.phone) {
+        alert('Please enter your Name and Phone number before sending.');
+        return;
+      }
+      const subject = 'Clean Energy Consultation Request — ' + data.fullName;
+      const body = [
+        'Hello Abhishek, I would like to discuss a clean energy project with Abhivanta Energy.',
+        '',
+        `Name: ${data.fullName}`,
+        `Company: ${data.company || 'N/A'}`,
+        `Phone: ${data.phone}`,
+        `Email: ${data.email || 'N/A'}`,
+        `Location: ${data.cityState || 'N/A'}`,
+        `Requirement: ${data.serviceInterest}`,
+        `Bill / Load: ${data.monthlyBillOrLoad || 'N/A'}`,
+        `Details: ${data.message || 'Requesting consultation'}`
+      ].join('\n');
+      window.location.href = `mailto:abhisheksingh060403@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+  </script>
 </body>
 </html>

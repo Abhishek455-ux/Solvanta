@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Guide &amp; FAQ — ABHIVANTA Energy</title>
+  <meta name="description" content="Interactive Clean Energy Option Finder, pre-consultation checklist, and practical FAQs for businesses evaluating solar, open access, and battery storage.">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .guide-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .finder-result-box {
+      background: #f8fafc;
+      border: 1px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 24px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .checklist-item:hover {
+      border-color: #10b981;
+      background: #f8fafc;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #059669;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: #10b981;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .faq-trigger i,
+    .faq-trigger svg {
+      width: 18px;
+      height: 18px;
+      color: #059669;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-trigger i,
+    .faq-item.open .faq-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 22px 18px;
+      color: #475569;
+      font-size: 0.93rem;
+      line-height: 1.68;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-body {
+      display: block;
+    }
+  </style>
+
+  <meta property="og:site_name" content="ABHIVANTA Energy">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Client Guide &amp; FAQ — ABHIVANTA Energy">
+  <meta property="og:description" content="Explore which clean energy path fits your facility, prepare for a consultation, and read clear answers to common business questions.">
+  <meta property="og:image" content="assets/images/logo.png">
+  <meta property="og:url" content="https://abhivanta-energy.in/guide.html">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body class="landing-body">
+
+  <!-- Navigation Bar -->
+  <nav class="landing-nav" aria-label="Main Navigation">
+    <div class="container landing-nav-inner">
+      <a href="index.html" class="brand-logo" style="text-decoration:none;">
+        <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="brand-logo-img-nav">
+      </a>
+      <ul class="landing-links" id="landing-nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="guide.html" class="active">Guide &amp; FAQ</a></li>
+        <li><a href="founder.html">Leadership</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <div class="landing-nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm nav-login-btn" style="padding:6px 14px; font-size:13px;">Client Login</a>
+        <a href="dashboard.html" class="btn btn-primary btn-sm nav-dashboard-btn" style="padding:7px 15px; font-size:13px;">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Sample Portal</span>
+        </a>
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu">
+          <i data-lucide="menu" id="nav-toggle-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html"><i data-lucide="home"></i> Home</a></li>
+        <li><a href="about.html"><i data-lucide="info"></i> About Us</a></li>
+        <li><a href="services.html"><i data-lucide="layers"></i> Services &amp; Solutions</a></li>
+        <li><a href="guide.html" class="active"><i data-lucide="compass"></i> Guide &amp; FAQ</a></li>
+        <li><a href="founder.html"><i data-lucide="user"></i> Leadership</a></li>
+        <li><a href="index.html#contact"><i data-lucide="phone"></i> Contact Us</a></li>
+        <li><a href="dashboard.html"><i data-lucide="layout-dashboard"></i> Sample Monitoring Portal</a></li>
+      </ul>
+      <div class="mobile-nav-actions">
+        <a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20am%20interested%20in%20connecting%20regarding%20Abhivanta%20Energy" target="_blank" rel="noopener noreferrer" class="btn btn-outline w-full" style="justify-content:center;">
+          <i data-lucide="message-circle"></i>
+          <span>WhatsApp: +91 95031 99010</span>
+        </a>
+        <a href="dashboard.html" class="btn btn-primary w-full" style="justify-content:center;">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Open Sample Portal</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Banner -->
+  <header class="page-hero-banner">
+    <div class="container page-hero-content">
+      <div class="hero-pill">
+        <span class="dot"></span>
+        <span>Client Solutions Guide &amp; FAQ</span>
+      </div>
+      <h1 class="page-hero-title">
+        Choose the Right Clean Energy Path <br>
+        <span class="gradient-text">With Clear Expectations</span>
+      </h1>
+      <p class="page-hero-subtitle">
+        Use our interactive option finder to see which clean energy model suits your facility, check what details help during an initial discussion, and read straightforward answers to common questions.
+      </p>
+    </div>
+  </header>
+
+  <!-- Interactive Option Finder -->
+  <section class="corp-section" id="option-finder">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">Interactive Option Finder</div>
+        <h2 class="section-title">Which Clean Energy Option Fits Your Facility?</h2>
+        <p class="section-desc">
+          Select your facility situation below to see a practical starting direction before booking a consultation.
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <div class="grid grid-2 gap-8 items-start">
+          <div>
+            <h3 style="font-size:1.2rem; font-weight:700; color:#0f172a; margin-bottom:16px;">1. Tell Us About Your Site</h3>
+
+            <div style="margin-bottom:16px;">
+              <label for="finder-facility" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Facility Type</label>
+              <select id="finder-facility" class="corp-select" onchange="updateOptionFinder()">
+                <option value="factory">Manufacturing Plant / Factory</option>
+                <option value="warehouse">Warehouse / Logistics Facility</option>
+                <option value="commercial">Commercial Building / Office / Campus</option>
+                <option value="existing">Existing Solar Plant Owner</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <label for="finder-space" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Roof or Space Situation</label>
+              <select id="finder-space" class="corp-select" onchange="updateOptionFinder()">
+                <option value="roof">Own Roof or Open Land Available</option>
+                <option value="limited">Limited Roof / Leased Premises</option>
+                <option value="offsite">Prefer Off-Site Renewable Sourcing</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom:8px;">
+              <label for="finder-goal" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">Primary Goal</label>
+              <select id="finder-goal" class="corp-select" onchange="updateOptionFinder()">
+                <option value="daytime">Offset Daytime Grid Electricity Usage</option>
+                <option value="backup">Backup Reliability &amp; Peak Load Support</option>
+                <option value="care">Monitor &amp; Maintain an Existing System</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="finder-result-box">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <span class="badge badge-success" id="finder-badge">Suggested Starting Path</span>
+              </div>
+              <h3 id="finder-title" style="font-size:1.3rem; font-weight:800; color:#0f172a; margin-bottom:8px;">
+                On-Site Rooftop or Captive Solar Assessment
+              </h3>
+              <p id="finder-reason" style="color:#475569; font-size:0.93rem; line-height:1.6; margin-bottom:14px;">
+                With available roof or land space and daytime electricity usage, an on-site solar installation is usually the most direct option to evaluate first.
+              </p>
+              <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:12px 14px; margin-bottom:16px;">
+                <div style="font-size:12px; font-weight:700; color:#0f172a; text-transform:uppercase; margin-bottom:6px;">What We Review Together</div>
+                <ul id="finder-factors" style="margin:0; padding-left:18px; color:#334155; font-size:0.88rem; line-height:1.6;">
+                  <li>Recent electricity bills and daytime consumption pattern</li>
+                  <li>Unshaded roof condition, structure, and interconnection point</li>
+                  <li>Applicable utility net-metering or captive guidelines</li>
+                </ul>
+              </div>
+            </div>
+
+            <button type="button" onclick="openFinderInquiry()" class="btn btn-primary w-full" style="justify-content:center;">
+              <i data-lucide="message-square"></i>
+              <span>Discuss This Option With Us</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Consultation Readiness Checklist -->
+  <section class="corp-section-alt">
+    <div class="container">
+      <div class="grid grid-2 gap-8 items-center">
+        <div>
+          <div class="section-tag">Consultation Preparation</div>
+          <h2 class="section-title" style="text-align:left;">What Helps During an Initial Review</h2>
+          <p style="color:#475569; font-size:0.96rem; line-height:1.7; margin-bottom:1rem;">
+            You do not need technical drawings to start a conversation. Having a few basic details ready simply helps make our first discussion more productive and realistic.
+          </p>
+          <p style="color:#475569; font-size:0.92rem; line-height:1.7; margin-bottom:1.5rem;">
+            Tick off what you currently have handy—even a single monthly electricity bill is enough to begin.
+          </p>
+          <div id="checklist-summary" style="background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; border-radius:12px; padding:14px 16px; font-size:0.9rem; font-weight:600;">
+            0 of 4 items checked &mdash; Ready whenever you want to reach out.
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-check" onchange="updateChecklistSummary()">
+            <div>
+              <div style="font-weight:700; color:#0f172a; font-size:0.95rem;">Recent Electricity Bills</div>
+              <div style="color:#64748b; font-size:0.84rem;">Shows monthly unit consumption, tariff category, and billing structure.</div>
+            </div>
+          </label>
+
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-check" onchange="updateChecklistSummary()">
+            <div>
+              <div style="font-weight:700; color:#0f172a; font-size:0.95rem;">Sanctioned Load / Contract Demand</div>
+              <div style="color:#64748b; font-size:0.84rem;">Helps determine eligible solar sizing or open access eligibility.</div>
+            </div>
+          </label>
+
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-check" onchange="updateChecklistSummary()">
+            <div>
+              <div style="font-weight:700; color:#0f172a; font-size:0.95rem;">Roof / Site Location Details</div>
+              <div style="color:#64748b; font-size:0.84rem;">Approximate unshaded roof area, roof type (RCC/tin shed), or city/MIDC location.</div>
+            </div>
+          </label>
+
+          <label class="checklist-item">
+            <input type="checkbox" class="prep-check" onchange="updateChecklistSummary()">
+            <div>
+              <div style="font-weight:700; color:#0f172a; font-size:0.95rem;">Facility Operating Schedule</div>
+              <div style="color:#64748b; font-size:0.84rem;">Daytime shift timings and weekly off-days help align generation with demand.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions -->
+  <section class="corp-section" id="faq">
+    <div class="container">
+      <div class="section-title-wrap">
+        <div class="section-tag">Common Questions</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-desc">Clear, straightforward answers to questions commercial and industrial clients commonly ask before starting a project.</p>
+      </div>
+
+      <div style="max-width:860px; margin:0 auto; display:flex; flex-direction:column; gap:14px;">
+        <div class="faq-item open">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>How do I know whether Rooftop Solar or Open Access is better for my facility?</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="faq-body">
+            It depends primarily on your unshaded roof area, sanctioned load, electricity tariff structure, and state utility rules. Facilities with suitable roof space often start by evaluating on-site solar, while larger power consumers with limited roof space typically explore captive, group-captive, or third-party open access options. We help review both sides based on your actual bills.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>What if our factory or warehouse roof is leased or partially shaded?</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="faq-body">
+            If your roof is leased, heavily shaded, or structurally unsuitable for solar mounting, you can still explore off-site open access procurement (depending on your connected load and state policy) or evaluate whether a partial rooftop system paired with landowner consent makes practical sense.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>Do we need a large technical team to manage a solar plant after installation?</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="faq-body">
+            No. Once commissioned, solar installations mainly require scheduled module cleaning, periodic electrical inspections, and prompt attention to inverter alerts. We support planning for routine O&amp;M schedules and structured generation tracking so you do not have to manage day-to-day technical follow-ups alone.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>When does Battery Energy Storage (BESS) make sense for a commercial facility?</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="faq-body">
+            Battery storage is worth evaluating when a facility faces frequent power interruptions, relies heavily on diesel backup, or experiences high evening/peak-hour electricity tariffs. During an assessment, we review your backup duration needs and load curve before recommending whether storage is commercially practical.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>Why does the Sample Portal show simulated plant numbers?</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="faq-body">
+            The Sample Monitoring Portal is an interactive demonstration showing how generation charts, alert logs, and summary reports can be organized for plant owners. All figures shown inside the sample portal are clearly marked as simulated reference data for walkthrough purposes.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>How do we start a discussion with Abhivanta Energy?</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="faq-body">
+            Simply share your name, phone number, city, and a brief note on your electricity usage through our contact form, email (<a href="mailto:abhisheksingh060403@gmail.com">abhisheksingh060403@gmail.com</a>), or WhatsApp (+91 95031 99010). Founder Abhishek Singh will connect directly to discuss your requirements.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Light Corporate Footer -->
+  <footer class="landing-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="brand-logo-img-nav" style="height:38px;">
+          <p>
+            "Powering Decisions. Accelerating Clean Energy."<br>
+            Clean energy advisory, solar EPC support, open access guidance, and asset management.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="guide.html" class="active">Guide &amp; FAQ</a></li>
+            <li><a href="founder.html">Leadership</a></li>
+            <li><a href="index.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Sample Portal</h5>
+          <ul>
+            <li><a href="dashboard.html">Demo Dashboard</a></li>
+            <li><a href="plants.html">Sample Assets</a></li>
+            <li><a href="monitoring.html">Telemetry Preview</a></li>
+            <li><a href="reports.html">Report Preview</a></li>
+            <li><a href="login.html">Client Login</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Direct Contact</h5>
+          <ul>
+            <li style="color:#0f172a; font-weight:700;">Abhishek Singh (Founder &amp; MD)</li>
+            <li><a href="mailto:abhisheksingh060403@gmail.com">abhisheksingh060403@gmail.com</a></li>
+            <li><a href="https://wa.me/919503199010" target="_blank" rel="noopener noreferrer">+91 95031 99010 (WhatsApp)</a></li>
+            <li style="color:#64748b;">Pune, Maharashtra, India</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 ABHIVANTA Energy &bull; All Rights Reserved</div>
+        <div>Clean Energy Advisory &bull; Solar EPC &bull; Asset Management</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick WhatsApp Connect -->
+  <div id="founder-floating-contact" style="position:fixed; bottom:20px; right:20px; z-index:9999;">
+    <a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20am%20interested%20in%20Abhivanta%20Energy%20services" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; gap:8px; background:#059669; color:#ffffff; padding:10px 18px; border-radius:9999px; font-weight:700; font-size:13px; text-decoration:none; box-shadow:0 8px 22px rgba(5,150,105,0.35);">
+      <i data-lucide="message-circle" style="width:17px;height:17px;"></i>
+      <span>Chat on WhatsApp</span>
+    </a>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/lead-capture.js"></script>
+  <script>
+    function updateOptionFinder() {
+      const facility = document.getElementById('finder-facility')?.value;
+      const space = document.getElementById('finder-space')?.value;
+      const goal = document.getElementById('finder-goal')?.value;
+
+      const badge = document.getElementById('finder-badge');
+      const title = document.getElementById('finder-title');
+      const reason = document.getElementById('finder-reason');
+      const factors = document.getElementById('finder-factors');
+
+      let rec = {
+        badge: 'Suggested Starting Path',
+        title: 'On-Site Rooftop or Captive Solar Assessment',
+        reason: 'With available roof or land space and daytime electricity usage, an on-site solar installation is usually the most direct option to evaluate first.',
+        service: 'Solar Rooftop & Ground EPC',
+        items: [
+          'Recent electricity bills and daytime consumption pattern',
+          'Unshaded roof condition, structure, and interconnection point',
+          'Applicable utility net-metering or captive guidelines'
+        ]
+      };
+
+      if (facility === 'existing' || goal === 'care') {
+        rec = {
+          badge: 'Asset Support Path',
+          title: 'Plant Monitoring & Preventive O&M Review',
+          reason: 'For an existing solar installation, structured preventive maintenance, periodic inspection checklists, and generation tracking help protect steady output.',
+          service: 'Asset Management & O&M',
+          items: [
+            'Current plant capacity, inverter brand, and commissioning details',
+            'Existing generation logs and recurring fault or cleaning issues',
+            'Monitoring visibility and reporting preferences'
+          ]
+        };
+      } else if (goal === 'backup') {
+        rec = {
+          badge: 'Storage & Backup Path',
+          title: 'Solar + Battery Energy Storage (BESS) Evaluation',
+          reason: 'When backup reliability or peak-hour load shifting is a priority alongside clean power, evaluating battery storage sizing with solar makes practical sense.',
+          service: 'Battery Storage (BESS) Advisory',
+          items: [
+            'Critical load requirement and desired backup duration',
+            'Existing DG usage or peak-hour electricity tariff structure',
+            'Available space for solar array and battery enclosure'
+          ]
+        };
+      } else if (space === 'limited' || space === 'offsite') {
+        rec = {
+          badge: 'Off-Site Sourcing Path',
+          title: 'Open Access & Group-Captive Power Advisory',
+          reason: 'When roof space is limited or premises are leased, evaluating off-site renewable procurement via group-captive or third-party PPA routes can be a practical alternative.',
+          service: 'Open Access & Power Procurement',
+          items: [
+            'Sanctioned contract demand and monthly energy consumption',
+            'State utility (DISCOM) open access eligibility and charges',
+            'Preferred procurement tenure and commercial structure'
+          ]
+        };
+      }
+
+      if (badge) badge.textContent = rec.badge;
+      if (title) title.textContent = rec.title;
+      if (reason) reason.textContent = rec.reason;
+      if (factors) {
+        factors.innerHTML = rec.items.map(item => `<li>${item}</li>`).join('');
+      }
+      window.__selectedFinderService = rec.service;
+      window.__selectedFinderTitle = rec.title;
+    }
+
+    function openFinderInquiry() {
+      const fSel = document.getElementById('finder-facility');
+      const sSel = document.getElementById('finder-space');
+      const gSel = document.getElementById('finder-goal');
+      const note = [
+        `Option Finder Selection: ${window.__selectedFinderTitle || 'Clean Energy Assessment'}`,
+        `Facility: ${fSel ? fSel.options[fSel.selectedIndex].text : ''}`,
+        `Space: ${sSel ? sSel.options[sSel.selectedIndex].text : ''}`,
+        `Goal: ${gSel ? gSel.options[gSel.selectedIndex].text : ''}`
+      ].join(' | ');
+      AbhivantaLeads.openAuditModal(window.__selectedFinderService || 'Solar Rooftop & Ground EPC', note);
+    }
+
+    function updateChecklistSummary() {
+      const checks = document.querySelectorAll('.prep-check');
+      const checkedCount = Array.from(checks).filter(c => c.checked).length;
+      const summary = document.getElementById('checklist-summary');
+      if (!summary) return;
+      if (checkedCount === 0) {
+        summary.textContent = '0 of 4 items checked — Ready whenever you want to reach out.';
+      } else if (checkedCount < 4) {
+        summary.textContent = `${checkedCount} of 4 items ready — That is already plenty to start a useful conversation.`;
+      } else {
+        summary.textContent = 'All 4 items ready — You are well prepared for a thorough feasibility discussion.';
+      }
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      item.classList.toggle('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+      updateOptionFinder();
+    });
+  </script>
+</body>
+</html>

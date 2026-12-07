@@ -29,16 +29,16 @@
 
     <!-- Enterprise Quick-Access Banner -->
     <div class="auth-demo-banner">
-      <h4><i data-lucide="sparkles"></i> SCADA Enterprise Demo Mode</h4>
-      <p>Instant evaluator bypass with pre-loaded enterprise plant dataset &amp; real-time telemetry.</p>
+      <h4><i data-lucide="sparkles"></i> Interactive SCADA Demo Sandbox</h4>
+      <p>Explore our working SCADA monitoring, analytics &amp; automated PDF/Excel reporting platform with simulated multi-plant telemetry.</p>
       <a href="dashboard.html" class="btn btn-emerald w-full" id="demo-quick-btn">
         <i data-lucide="play-circle"></i>
-        <span>Enter Enterprise Dashboard (Instant Access)</span>
+        <span>Enter SCADA Sandbox (Instant Access)</span>
       </a>
     </div>
 
     <div class="auth-divider">
-      <span>Or Sign In with Operator Credentials</span>
+      <span>Or Sign In with Client / Operator Credentials</span>
     </div>
 
     <!-- Standard Login Form -->
@@ -47,7 +47,7 @@
         <label class="form-label" for="login-email">Operator Email Address</label>
         <div class="input-icon-group">
           <i data-lucide="mail"></i>
-          <input type="email" id="login-email" class="form-control" placeholder="operator@abhivanta.energy" value="aditya.lead@abhivanta.energy" required>
+          <input type="email" id="login-email" class="form-control" placeholder="demo@abhivanta-energy.in" value="demo@abhivanta-energy.in" required>
         </div>
       </div>
 
@@ -55,7 +55,7 @@
         <label class="form-label" for="login-password">System Password</label>
         <div class="input-icon-group">
           <i data-lucide="lock"></i>
-          <input type="password" id="login-password" class="form-control" placeholder="Enter password" value="abhivanta2026" required>
+          <input type="password" id="login-password" class="form-control" placeholder="Enter password" required>
           <button type="button" class="password-toggle-btn" id="toggle-pw-btn" aria-label="Toggle password visibility">
             <i data-lucide="eye" id="eye-icon"></i>
           </button>
@@ -63,11 +63,11 @@
       </div>
 
       <div class="flex items-center justify-between" style="margin-bottom: var(--space-5);">
-        <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#cbd5e1; cursor:pointer;">
+        <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#475569; cursor:pointer;">
           <input type="checkbox" checked style="accent-color:var(--primary-500);">
           <span>Remember session</span>
         </label>
-        <a href="#" onclick="handleForgot(event)" style="font-size:12px; color:var(--accent-400);">Forgot access key?</a>
+        <a href="#" onclick="handleForgot(event)" style="font-size:12px; color:#059669; font-weight:600;">Forgot access key?</a>
       </div>
 
       <button type="submit" class="btn btn-primary w-full btn-lg">
@@ -78,7 +78,7 @@
 
     <div class="auth-footer-note">
       <p>
-        <strong>Enterprise Notice:</strong> Abhivanta operates high-frequency SCADA intelligence streams with secure token authorization and multi-tier role-based access control.
+        <strong>Platform Note:</strong> Prospective clients can test live SCADA charts, alerts, and automated PDF/Excel reports in sandbox mode. Founder? <a href="leads.html" style="color:var(--primary-600); font-weight:700;">Open Leads CRM &rarr;</a>
       </p>
       <div style="margin-top:8px;">
         <a href="index.html" style="color:var(--primary-600); font-weight:600;">&larr; Return to Public Landing Page</a>
@@ -130,14 +130,7 @@
         title: 'Operator Credential Recovery',
         bodyHtml: `
           <p style="font-size:13px; color:#334155; line-height:1.5;">
-            In demonstration mode, default credentials are pre-configured:
-          </p>
-          <div style="background:#f1f5f9; padding:12px; border-radius:8px; margin:12px 0; font-family:var(--font-mono); font-size:12px;">
-            <strong>Email:</strong> aditya.lead@abhivanta.energy<br>
-            <strong>Password:</strong> abhivanta2026
-          </div>
-          <p style="font-size:12px; color:#64748b;">
-            Click "Enter Demo Dashboard" on the login screen for single-click bypass.
+            Operator accounts must be provisioned by your site administrator. Use the SCADA sandbox for public exploration.
           </p>
         `,
         footerButtons: [

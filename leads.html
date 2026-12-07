@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Founder Lead CRM &amp; Database — ABHIVANTA Energy</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .crm-shell {
+      padding-top: 90px;
+      padding-bottom: 64px;
+      background: #f8fafc;
+      min-height: 100vh;
+    }
+    .crm-gate-card {
+      max-width: 430px;
+      margin: 60px auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    .crm-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .crm-kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .crm-kpi-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: #0f172a;
+      line-height: 1.1;
+    }
+    .crm-kpi-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .crm-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+    .crm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .crm-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    .crm-table td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+      color: #334155;
+    }
+    .crm-table tr:hover td {
+      background: #f8fafc;
+    }
+    .status-select {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    @media (max-width: 1024px) {
+      .crm-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body class="landing-body">
+
+  <nav class="landing-nav" aria-label="Main Navigation">
+    <div class="container landing-nav-inner">
+      <a href="index.html" class="brand-logo" style="text-decoration:none;">
+        <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="brand-logo-img-nav">
+      </a>
+      <ul class="landing-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="dashboard.html">SCADA Sandbox</a></li>
+        <li><a href="leads.html" class="active">Lead CRM</a></li>
+      </ul>
+      <div class="landing-nav-actions">
+        <span id="db-mode-pill" class="badge badge-info" style="font-size:11px; padding:5px 10px;">Checking DB...</span>
+        <button id="crm-logout-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="logoutCrm()">Lock CRM</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="crm-shell">
+    <div class="container">
+
+      <!-- Founder Passcode Gate -->
+      <div id="crm-gate" class="crm-gate-card">
+        <div style="display:inline-flex; align-items:center; gap:6px; background:#ecfdf5; border:1px solid #a7f3d0; color:#047857; padding:4px 10px; border-radius:9999px; font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:10px;">
+          Separate Lead Database
+        </div>
+        <h1 style="font-size:1.5rem; font-weight:800; color:#0f172a; margin:0 0 6px;">Founder Lead CRM</h1>
+        <p style="font-size:13.5px; color:#475569; margin:0 0 18px; line-height:1.5;">
+          Enter the admin key configured on the lead server to view, update, and export client inquiries.
+        </p>
+        <form onsubmit="unlockCrm(event)">
+          <div style="margin-bottom:14px;">
+            <label for="crm-passcode" style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:5px;">Server Admin Key</label>
+            <input type="password" id="crm-passcode" class="corp-input" placeholder="Enter server admin key" required>
+          </div>
+          <div id="crm-gate-error" style="display:none; margin-bottom:12px; padding:10px; border-radius:8px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:12.5px;"></div>
+          <button type="submit" class="btn btn-primary w-full" style="justify-content:center;">
+            <i data-lucide="unlock"></i>
+            <span>Open Lead Database</span>
+          </button>
+        </form>
+        <p style="font-size:11.5px; color:#64748b; margin:14px 0 0; line-height:1.5;">
+          CRM access requires the Node.js lead service with <code>ABHIVANTA_ADMIN_KEY</code> set in the server environment.
+        </p>
+      </div>
+
+      <!-- CRM Workspace -->
+      <div id="crm-workspace" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:20px;">
+          <div>
+            <div class="section-tag" style="margin-bottom:6px;">Lead Pipeline &amp; Separate DB</div>
+            <h1 style="font-size:1.85rem; font-weight:800; color:#0f172a; margin:0;">Client Inquiries &amp; Site Audit Leads</h1>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="AbhivantaLeads.openAuditModal('C&I Rooftop / Ground Solar EPC')">
+              <i data-lucide="plus"></i>
+              <span>Log Manual Lead</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportLeadsCsv()">
+              <i data-lucide="download"></i>
+              <span>Export CSV</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadLeads()">
+              <i data-lucide="refresh-cw"></i>
+              <span>Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="crm-kpi-grid">
+          <div class="crm-kpi-card">
+            <div class="crm-kpi-val" id="kpi-lead-total">0</div>
+            <div class="crm-kpi-lbl">Total Leads</div>
+          </div>
+          <div class="crm-kpi-card">
+            <div class="crm-kpi-val" id="kpi-lead-new" style="color:#059669;">0</div>
+            <div class="crm-kpi-lbl">New Inquiries</div>
+          </div>
+          <div class="crm-kpi-card">
+            <div class="crm-kpi-val" id="kpi-lead-audit" style="color:#0284c7;">0</div>
+            <div class="crm-kpi-lbl">Audits Scheduled</div>
+          </div>
+          <div class="crm-kpi-card">
+            <div class="crm-kpi-val" id="kpi-lead-proposal" style="color:#d97706;">0</div>
+            <div class="crm-kpi-lbl">Proposals Sent</div>
+          </div>
+          <div class="crm-kpi-card">
+            <div class="crm-kpi-val" id="kpi-lead-won" style="color:#16a34a;">0</div>
+            <div class="crm-kpi-lbl">Clients Won</div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="crm-card" style="margin-bottom:18px;">
+          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1;">
+              <input type="text" id="crm-search" class="corp-input" style="max-width:320px;" placeholder="Search name, company, phone, city, ref..." oninput="loadLeads()">
+              <select id="crm-status-filter" class="corp-select" style="max-width:200px;" onchange="loadLeads()">
+                <option value="ALL">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Audit Scheduled">Audit Scheduled</option>
+                <option value="Proposal Sent">Proposal Sent</option>
+                <option value="Won">Won</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+            <div style="font-size:12px; color:#64748b;" id="crm-storage-info">
+              Database ready.
+            </div>
+          </div>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="crm-card" style="overflow-x:auto; margin-bottom:20px;">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Ref &amp; Date</th>
+                <th>Contact</th>
+                <th>Company &amp; Location</th>
+                <th>Requirement &amp; Load/Bill</th>
+                <th>Notes &amp; Source</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="crm-table-body">
+              <tr><td colspan="7" style="text-align:center; padding:28px; color:#64748b;">Loading leads...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Optional Static Webhook & Funnel Architecture Box -->
+        <div class="crm-card">
+          <h3 style="font-size:1.05rem; font-weight:700; color:#0f172a; margin:0 0 8px;">
+            Lead Generation Funnel &amp; Database Backup Settings
+          </h3>
+          <p style="font-size:13px; color:#475569; margin:0 0 12px; line-height:1.55;">
+            Every form across the website (Hero Audit Card, Contact Form, Services Tariff Calculator, and Audit Modal) posts directly to <code>/api/leads</code> and stores rows in the separate SQLite database <code>database/abhivanta_leads.db</code>. If you also deploy statically (e.g. GitHub Pages), leads save to browser IndexedDB and can optionally forward to a webhook URL (Google Apps Script, Formspree, or Web3Forms):
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <input type="url" id="crm-webhook-input" class="corp-input" style="max-width:460px;" placeholder="Optional Webhook URL (e.g. https://formspree.io/f/...)">
+            <button type="button" class="btn btn-outline btn-sm" onclick="saveWebhook()">Save Webhook URL</button>
+            <span id="crm-webhook-msg" style="font-size:12px; color:#059669; font-weight:600;"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/lead-capture.js"></script>
+  <script>
+    let activeAdminKey = sessionStorage.getItem('ABHIVANTA_CRM_KEY') || '';
+    let serverAvailable = false;
+
+    async function checkBackend() {
+      const pill = document.getElementById('db-mode-pill');
+      if (window.location.protocol === 'file:') {
+        serverAvailable = false;
+        pill.textContent = 'Lead API Unavailable';
+        return false;
+      }
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          serverAvailable = true;
+          pill.textContent = `SQLite DB Connected (${data.leadCount} leads)`;
+          pill.className = 'badge badge-success';
+          return true;
+        }
+      } catch {
+        // fallback
+      }
+      serverAvailable = false;
+      pill.textContent = 'Lead API Unavailable';
+      return false;
+    }
+
+    async function unlockCrm(e) {
+      e.preventDefault();
+      const key = (document.getElementById('crm-passcode').value || '').trim();
+      const errEl = document.getElementById('crm-gate-error');
+      errEl.style.display = 'none';
+
+      await checkBackend();
+      if (!serverAvailable) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'The lead API is unavailable. CRM access requires the Node.js lead service.';
+        return;
+      }
+
+      const res = await fetch('/api/leads', {
+        headers: { 'x-admin-key': key }
+      });
+      if (!res.ok) {
+        errEl.style.display = 'block';
+        errEl.textContent = res.status === 401
+          ? 'Invalid server admin key. Please try again.'
+          : 'Unable to verify the server admin key.';
+        return;
+      }
+
+      activeAdminKey = key;
+      sessionStorage.setItem('ABHIVANTA_CRM_KEY', key);
+      showWorkspace();
+    }
+
+    function logoutCrm() {
+      activeAdminKey = '';
+      sessionStorage.removeItem('ABHIVANTA_CRM_KEY');
+      document.getElementById('crm-workspace').style.display = 'none';
+      document.getElementById('crm-gate').style.display = 'block';
+      document.getElementById('crm-logout-btn').style.display = 'none';
+    }
+
+    async function showWorkspace() {
+      document.getElementById('crm-gate').style.display = 'none';
+      document.getElementById('crm-workspace').style.display = 'block';
+      document.getElementById('crm-logout-btn').style.display = 'inline-flex';
+      document.getElementById('crm-webhook-input').value = AbhivantaLeads.getWebhookUrl();
+      await loadLeads();
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadLeads() {
+      const q = (document.getElementById('crm-search')?.value || '').trim();
+      const status = document.getElementById('crm-status-filter')?.value || 'ALL';
+      const tbody = document.getElementById('crm-table-body');
+      const infoEl = document.getElementById('crm-storage-info');
+
+      if (!serverAvailable) {
+        infoEl.textContent = 'CRM is unavailable because the lead API is not connected.';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:32px; color:#64748b;">Connect the Node.js lead service to access CRM data.</td></tr>';
+        return;
+      }
+
+      const params = new URLSearchParams();
+      if (status !== 'ALL') params.set('status', status);
+      if (q) params.set('q', q);
+      const res = await fetch('/api/leads?' + params.toString(), {
+        headers: { 'x-admin-key': activeAdminKey }
+      });
+      if (res.status === 401) {
+        logoutCrm();
+        return;
+      }
+      const data = await res.json();
+      const leads = data.leads || [];
+      const summary = data.summary || { total: 0, new: 0, auditScheduled: 0, proposalSent: 0, won: 0 };
+      infoEl.textContent = 'Stored in separate SQLite DB: database/abhivanta_leads.db';
+
+      document.getElementById('kpi-lead-total').textContent = summary.total || 0;
+      document.getElementById('kpi-lead-new').textContent = summary.new || 0;
+      document.getElementById('kpi-lead-audit').textContent = summary.auditScheduled || 0;
+      document.getElementById('kpi-lead-proposal').textContent = summary.proposalSent || 0;
+      document.getElementById('kpi-lead-won').textContent = summary.won || 0;
+
+      if (!leads.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:32px; color:#64748b;">No leads match your current filter yet. Submit any audit/contact form on the site to see leads appear here immediately.</td></tr>';
+        return;
+      }
+
+      const statuses = ['New', 'Contacted', 'Audit Scheduled', 'Proposal Sent', 'Won', 'Archived'];
+      tbody.innerHTML = leads.map((lead) => {
+        const keyId = serverAvailable ? lead.id : `'${esc(lead.lead_ref)}'`;
+        const dateStr = new Date(lead.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+        const waHref = AbhivantaLeads.buildWhatsAppUrl(lead);
+        return `
+          <tr>
+            <td>
+              <div style="font-family:var(--font-mono); font-weight:700; color:#059669; font-size:12px;">${esc(lead.lead_ref)}</div>
+              <div style="font-size:11.5px; color:#64748b; margin-top:2px;">${esc(dateStr)}</div>
+            </td>
+            <td>
+              <div style="font-weight:700; color:#0f172a;">${esc(lead.full_name)}</div>
+              <div style="font-size:12px; color:#059669; font-weight:600;">${esc(lead.phone)}</div>
+              ${lead.email ? `<div style="font-size:11.5px; color:#475569;">${esc(lead.email)}</div>` : ''}
+            </td>
+            <td>
+              <div style="font-weight:600; color:#0f172a;">${esc(lead.company || '—')}</div>
+              <div style="font-size:12px; color:#64748b;">${esc(lead.city_state || '—')}</div>
+            </td>
+            <td>
+              <div style="font-weight:600; color:#0f172a;">${esc(lead.service_interest)}</div>
+              <div style="font-size:12px; color:#0284c7; font-weight:600;">${esc(lead.monthly_bill_or_load || 'Load not specified')}</div>
+            </td>
+            <td style="max-width:240px;">
+              <div style="font-size:12px; color:#334155;">${esc(lead.message || '—')}</div>
+              ${lead.internal_notes ? `<div style="margin-top:4px; padding:4px 7px; background:#fefce8; border:1px solid #fde047; border-radius:6px; font-size:11.5px; color:#854d0e;">Note: ${esc(lead.internal_notes)}</div>` : ''}
+              <div style="font-size:11px; color:#94a3b8; margin-top:3px;">Source: ${esc(lead.source_page)}</div>
+            </td>
+            <td>
+              <select class="status-select" onchange="updateLeadStatus(${keyId}, this.value)">
+                ${statuses.map(s => `<option value="${s}" ${lead.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11.5px;">WhatsApp</a>
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 8px; font-size:11.5px;" onclick="editLeadNote(${keyId}, '${esc(lead.internal_notes || '')}')">Note</button>
+                <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px; font-size:11.5px; color:#dc2626;" onclick="removeLead(${keyId})">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function updateLeadStatus(idOrRef, newStatus) {
+      await fetch(`/api/leads/${idOrRef}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': activeAdminKey },
+        body: JSON.stringify({ status: newStatus })
+      });
+      await loadLeads();
+    }
+
+    async function editLeadNote(idOrRef, currentNote) {
+      const note = prompt('Add/Update internal founder follow-up note:', currentNote);
+      if (note === null) return;
+      await fetch(`/api/leads/${idOrRef}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': activeAdminKey },
+        body: JSON.stringify({ internalNotes: note })
+      });
+      await loadLeads();
+    }
+
+    async function removeLead(idOrRef) {
+      if (!confirm('Delete this lead record permanently?')) return;
+      await fetch(`/api/leads/${idOrRef}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-key': activeAdminKey }
+      });
+      await loadLeads();
+    }
+
+    async function exportLeadsCsv() {
+      if (serverAvailable) {
+        const res = await fetch('/api/leads/export.csv', {
+          headers: { 'x-admin-key': activeAdminKey }
+        });
+        if (!res.ok) {
+          alert('Unable to export leads. Please sign in again.');
+          if (res.status === 401) logoutCrm();
+          return;
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `abhivanta_leads_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        return;
+      }
+      alert('CRM export requires the Node.js lead service.');
+    }
+
+    function saveWebhook() {
+      const url = document.getElementById('crm-webhook-input').value;
+      AbhivantaLeads.setWebhookUrl(url);
+      const msg = document.getElementById('crm-webhook-msg');
+      msg.textContent = url.trim() ? 'Webhook URL saved!' : 'Webhook cleared.';
+      setTimeout(() => { msg.textContent = ''; }, 3000);
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.lucide) window.lucide.createIcons();
+      await checkBackend();
+      if (activeAdminKey) {
+        try {
+          if (serverAvailable) {
+            const res = await fetch('/api/leads', { headers: { 'x-admin-key': activeAdminKey } });
+            if (res.ok) await showWorkspace();
+          }
+        } catch {
+          // stay on login gate
+        }
+      }
+    });
+  </script>
+</body>
+</html>

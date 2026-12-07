@@ -1,0 +1,8 @@
+*.zip
+scratch/
+.DS_Store
+Thumbs.db
+COLLEGE_REPORT_CONTEXT_PROMPT_FOR_CHATGPT.md
+database/*.db
+database/*.db-wal
+database/*.db-shm

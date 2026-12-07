@@ -1,0 +1,13 @@
+{
+  "name": "abhivanta-energy-web",
+  "version": "1.0.0",
+  "description": "ABHIVANTA Energy startup website, SCADA demo platform, and separate SQLite lead capture server.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run_tests.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
