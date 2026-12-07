@@ -22,6 +22,7 @@ const PUBLIC_PAGES = [
   'index.html',
   'about.html',
   'services.html',
+  'demo.html',
   'guide.html',
   'founder.html',
   'presentation.html',
@@ -105,7 +106,7 @@ async function runTests() {
         'leads.html',
         'Open Leads CRM'
       ];
-      for (const page of ['index.html', 'about.html', 'services.html', 'guide.html', 'founder.html', 'presentation.html', 'login.html']) {
+      for (const page of ['index.html', 'about.html', 'services.html', 'demo.html', 'guide.html', 'founder.html', 'presentation.html', 'login.html']) {
         const content = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
         for (const pattern of forbiddenPatterns) {
           assert.ok(!content.includes(pattern), `${page} should not contain '${pattern}'`);

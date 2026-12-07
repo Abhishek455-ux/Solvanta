@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Demo Preview (Read-Only) — ABHIVANTA Energy</title>
+  <meta name="description" content="Read-only preview of the Abhivanta Energy monitoring portal layout. Approved client access is required to manage plants, upload data, or download reports.">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .demo-shell {
+      padding-top: 86px;
+      padding-bottom: 64px;
+      background: #f8fafc;
+      min-height: 100vh;
+    }
+
+    .demo-notice-bar {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .demo-tabs-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 8px;
+    }
+
+    .demo-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .demo-tab-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .demo-tab-btn.active {
+      background: #059669;
+      color: #ffffff;
+    }
+
+    .demo-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .demo-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .demo-kpi {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .demo-kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .demo-kpi-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: #0f172a;
+    }
+
+    .demo-kpi-sub {
+      font-size: 12px;
+      color: #059669;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .demo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .demo-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .demo-table td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+      vertical-align: middle;
+    }
+
+    .locked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .locked-pill:hover {
+      border-color: #059669;
+      color: #059669;
+      background: #ecfdf5;
+    }
+
+    @media (max-width: 960px) {
+      .demo-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .demo-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="landing-body">
+
+  <!-- Clean Sticky Navigation -->
+  <nav class="landing-nav" aria-label="Main Navigation">
+    <div class="container landing-nav-inner">
+      <a href="index.html" class="brand-logo" style="text-decoration:none;">
+        <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="brand-logo-img-nav">
+      </a>
+
+      <ul class="landing-links" id="landing-nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="demo.html" class="active">System Demo</a></li>
+        <li><a href="guide.html">Guide &amp; FAQ</a></li>
+        <li><a href="founder.html">Leadership</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+
+      <div class="landing-nav-actions">
+        <a href="register.html" class="btn btn-outline btn-sm nav-login-btn" style="padding:6px 14px; font-size:13px;">Create Account</a>
+        <a href="login.html" class="btn btn-primary btn-sm nav-dashboard-btn" style="padding:7px 15px; font-size:13px;">
+          <i data-lucide="log-in"></i>
+          <span>Client Login</span>
+        </a>
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu">
+          <i data-lucide="menu" id="nav-toggle-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="index.html"><i data-lucide="home"></i> Home</a></li>
+        <li><a href="about.html"><i data-lucide="info"></i> About Us</a></li>
+        <li><a href="services.html"><i data-lucide="layers"></i> Services &amp; Solutions</a></li>
+        <li><a href="demo.html" class="active"><i data-lucide="monitor"></i> System Demo</a></li>
+        <li><a href="guide.html"><i data-lucide="compass"></i> Guide &amp; FAQ</a></li>
+        <li><a href="founder.html"><i data-lucide="user"></i> Leadership</a></li>
+        <li><a href="index.html#contact"><i data-lucide="phone"></i> Contact Us</a></li>
+        <li><a href="register.html"><i data-lucide="user-plus"></i> Create Client Account</a></li>
+      </ul>
+      <div class="mobile-nav-actions">
+        <a href="https://wa.me/919503199010?text=Hi%20Abhishek%2C%20I%20would%20like%20to%20discuss%20clean%20energy%20solutions%20with%20Abhivanta%20Energy" target="_blank" rel="noopener noreferrer" class="btn btn-outline w-full" style="justify-content:center;">
+          <i data-lucide="message-circle"></i>
+          <span>WhatsApp: +91 95031 99010</span>
+        </a>
+        <a href="login.html" class="btn btn-primary w-full" style="justify-content:center;">
+          <i data-lucide="log-in"></i>
+          <span>Client Portal Login</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="demo-shell">
+    <div class="container">
+
+      <!-- Read-Only Preview Notice -->
+      <div class="demo-notice-bar">
+        <div style="display:flex; align-items:flex-start; gap:12px; max-width:740px;">
+          <div style="width:38px; height:38px; border-radius:10px; background:#fef3c7; border:1px solid #fcd34d; color:#b45309; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <i data-lucide="eye" style="width:18px; height:18px;"></i>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#92400e; letter-spacing:0.04em;">
+              Read-Only System Demo Preview (Simulated Sample Data)
+            </div>
+            <p style="margin:3px 0 0; font-size:13px; color:#78350f; line-height:1.5;">
+              You can explore the system layout below. Adding your own plant data, uploading CSV files, or exporting reports is restricted until you create an account, submit payment proof, and receive approval.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="register.html" class="btn btn-primary btn-sm">
+            <i data-lucide="user-plus"></i>
+            <span>Request Access</span>
+          </a>
+          <a href="login.html" class="btn btn-outline btn-sm">
+            <i data-lucide="log-in"></i>
+            <span>Client Login</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- View-Only Tabs -->
+      <div class="demo-tabs-bar" role="tablist">
+        <button type="button" class="demo-tab-btn active" onclick="switchDemoTab('overview', this)">
+          <i data-lucide="layout-dashboard" style="width:15px;height:15px;"></i>
+          <span>Overview Layout</span>
+        </button>
+        <button type="button" class="demo-tab-btn" onclick="switchDemoTab('assets', this)">
+          <i data-lucide="cpu" style="width:15px;height:15px;"></i>
+          <span>Plant List Preview</span>
+        </button>
+        <button type="button" class="demo-tab-btn" onclick="switchDemoTab('alerts', this)">
+          <i data-lucide="bell" style="width:15px;height:15px;"></i>
+          <span>Alerts &amp; Maintenance</span>
+        </button>
+        <button type="button" class="demo-tab-btn" onclick="switchDemoTab('reports', this)">
+          <i data-lucide="file-text" style="width:15px;height:15px;"></i>
+          <span>Report Preview</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: Overview Layout -->
+      <section id="demo-tab-overview">
+        <div class="demo-kpi-grid">
+          <div class="demo-kpi">
+            <div class="demo-kpi-label">Sample Facilities</div>
+            <div class="demo-kpi-val">4 Sites</div>
+            <div class="demo-kpi-sub">Simulated Reference Layout</div>
+          </div>
+          <div class="demo-kpi">
+            <div class="demo-kpi-label">Sample Day Output</div>
+            <div class="demo-kpi-val">4,820 kWh</div>
+            <div class="demo-kpi-sub">Illustrative Daily Curve</div>
+          </div>
+          <div class="demo-kpi">
+            <div class="demo-kpi-label">Sample Monthly Total</div>
+            <div class="demo-kpi-val">138.4 MWh</div>
+            <div class="demo-kpi-sub">Demo Period Summary</div>
+          </div>
+          <div class="demo-kpi">
+            <div class="demo-kpi-label">Workspace Access</div>
+            <div class="demo-kpi-val" style="color:#d97706;">View Only</div>
+            <div class="demo-kpi-sub">Approval Required to Edit</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 gap-6">
+          <div class="demo-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap;">
+              <div>
+                <h2 style="font-size:1.05rem; font-weight:700; color:#0f172a; margin:0;">Sample Hourly Solar Curve</h2>
+                <div style="font-size:12px; color:#64748b;">Simulated reference profile (6:00 AM – 6:00 PM)</div>
+              </div>
+              <button type="button" class="locked-pill" onclick="promptAccessRequired('Exporting or customizing chart data')">
+                <i data-lucide="lock" style="width:13px;height:13px;"></i>
+                <span>Export Locked</span>
+              </button>
+            </div>
+            <div style="height:260px;">
+              <canvas id="demoHourlyChart"></canvas>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap;">
+              <div>
+                <h2 style="font-size:1.05rem; font-weight:700; color:#0f172a; margin:0;">Sample Weekly Generation Summary</h2>
+                <div style="font-size:12px; color:#64748b;">Illustrative daily kWh comparison</div>
+              </div>
+              <button type="button" class="locked-pill" onclick="promptAccessRequired('Uploading your own facility telemetry CSV')">
+                <i data-lucide="lock" style="width:13px;height:13px;"></i>
+                <span>Upload CSV Locked</span>
+              </button>
+            </div>
+            <div style="height:260px;">
+              <canvas id="demoWeeklyChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Plant List Preview -->
+      <section id="demo-tab-assets" style="display:none;">
+        <div class="demo-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <div>
+              <h2 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0;">Sample Plant Directory (Read-Only)</h2>
+              <div style="font-size:12.5px; color:#64748b;">Example layout showing how site capacities and statuses are organized.</div>
+            </div>
+            <button type="button" class="locked-pill" onclick="promptAccessRequired('Adding or managing your own plant sites')">
+              <i data-lucide="lock" style="width:13px;height:13px;"></i>
+              <span>+ Add Plant (Locked)</span>
+            </button>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="demo-table">
+              <thead>
+                <tr>
+                  <th>Sample Site ID</th>
+                  <th>Facility Name (Sample)</th>
+                  <th>System Type</th>
+                  <th>Sample Size</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-weight:700; color:#059669;">SAMPLE-01</td>
+                  <td><strong>Industrial Rooftop Example A</strong><br><span style="font-size:11.5px; color:#64748b;">Simulated Reference Site</span></td>
+                  <td>Rooftop Solar</td>
+                  <td>500 kWp</td>
+                  <td><span class="badge badge-success">Normal</span></td>
+                  <td><button type="button" class="locked-pill" onclick="promptAccessRequired('Editing site configuration')"><i data-lucide="lock" style="width:12px;height:12px;"></i> Locked</button></td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-weight:700; color:#059669;">SAMPLE-02</td>
+                  <td><strong>Warehouse Shed Array B</strong><br><span style="font-size:11.5px; color:#64748b;">Simulated Reference Site</span></td>
+                  <td>Rooftop Solar</td>
+                  <td>350 kWp</td>
+                  <td><span class="badge badge-success">Normal</span></td>
+                  <td><button type="button" class="locked-pill" onclick="promptAccessRequired('Editing site configuration')"><i data-lucide="lock" style="width:12px;height:12px;"></i> Locked</button></td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-weight:700; color:#059669;">SAMPLE-03</td>
+                  <td><strong>Commercial Campus Hybrid C</strong><br><span style="font-size:11.5px; color:#64748b;">Simulated Reference Site</span></td>
+                  <td>Solar + Storage</td>
+                  <td>250 kWp</td>
+                  <td><span class="badge badge-warning">Attention</span></td>
+                  <td><button type="button" class="locked-pill" onclick="promptAccessRequired('Editing site configuration')"><i data-lucide="lock" style="width:12px;height:12px;"></i> Locked</button></td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-weight:700; color:#059669;">SAMPLE-04</td>
+                  <td><strong>Ground Captive Example D</strong><br><span style="font-size:11.5px; color:#64748b;">Simulated Reference Site</span></td>
+                  <td>Ground Solar</td>
+                  <td>1,000 kWp</td>
+                  <td><span class="badge badge-success">Normal</span></td>
+                  <td><button type="button" class="locked-pill" onclick="promptAccessRequired('Editing site configuration')"><i data-lucide="lock" style="width:12px;height:12px;"></i> Locked</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Alerts & Maintenance Preview -->
+      <section id="demo-tab-alerts" style="display:none;">
+        <div class="grid grid-2 gap-6">
+          <div class="demo-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h2 style="font-size:1.1rem; font-weight:700; color:#0f172a; margin:0;">Sample Alert Log (Read-Only)</h2>
+              <button type="button" class="locked-pill" onclick="promptAccessRequired('Acknowledging or resolving plant alerts')"><i data-lucide="lock" style="width:12px;height:12px;"></i> Actions Locked</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="padding:12px 14px; border:1px solid #fde68a; background:#fffbeb; border-radius:10px;">
+                <div style="font-weight:700; color:#92400e; font-size:13px;">SAMPLE-03 &bull; Inverter Communication Delay</div>
+                <div style="font-size:12px; color:#78350f; margin-top:3px;">Example alert entry illustrating how connectivity notices appear in the portal.</div>
+              </div>
+              <div style="padding:12px 14px; border:1px solid #e2e8f0; background:#f8fafc; border-radius:10px;">
+                <div style="font-weight:700; color:#0f172a; font-size:13px;">SAMPLE-02 &bull; Scheduled Cleaning Reminder</div>
+                <div style="font-size:12px; color:#475569; margin-top:3px;">Example preventive maintenance reminder for module cleaning review.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h2 style="font-size:1.1rem; font-weight:700; color:#0f172a; margin:0;">Sample Maintenance Schedule (Read-Only)</h2>
+              <button type="button" class="locked-pill" onclick="promptAccessRequired('Creating or updating maintenance tasks')"><i data-lucide="lock" style="width:12px;height:12px;"></i> + Task Locked</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="padding:12px 14px; border:1px solid #e2e8f0; background:#f8fafc; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div style="font-weight:700; color:#0f172a; font-size:13px;">Periodic Inverter &amp; Junction Box Check</div>
+                  <div style="font-size:12px; color:#64748b;">Sample scheduled task entry</div>
+                </div>
+                <span class="badge badge-info">Planned</span>
+              </div>
+              <div style="padding:12px 14px; border:1px solid #e2e8f0; background:#f8fafc; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div style="font-weight:700; color:#0f172a; font-size:13px;">Module Cleaning Cycle</div>
+                  <div style="font-size:12px; color:#64748b;">Sample routine cleaning log</div>
+                </div>
+                <span class="badge badge-success">Completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Report Layout Preview -->
+      <section id="demo-tab-reports" style="display:none;">
+        <div class="demo-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+            <div>
+              <h2 style="font-size:1.15rem; font-weight:700; color:#0f172a; margin:0;">Monthly Generation Report Preview (Read-Only)</h2>
+              <div style="font-size:12.5px; color:#64748b;">Preview of how monthly summary tables are formatted for approved clients.</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="locked-pill" onclick="promptAccessRequired('Downloading PDF reports')"><i data-lucide="lock" style="width:12px;height:12px;"></i> Download PDF (Locked)</button>
+              <button type="button" class="locked-pill" onclick="promptAccessRequired('Exporting Excel workbooks')"><i data-lucide="lock" style="width:12px;height:12px;"></i> Export Excel (Locked)</button>
+            </div>
+          </div>
+
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:20px;">
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #cbd5e1; padding-bottom:12px; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <div style="font-weight:800; color:#0f172a; font-size:15px;">ABHIVANTA Energy &mdash; Sample Generation Summary</div>
+                <div style="font-size:12px; color:#64748b;">Illustrative Format Preview &bull; Not Real Client Data</div>
+              </div>
+              <span class="badge badge-warning">Preview Only</span>
+            </div>
+            <p style="font-size:13px; color:#475569; line-height:1.6; margin:0;">
+              Approved clients can generate downloadable PDF and spreadsheet summaries for their own registered facilities inside the authenticated portal.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Access CTA -->
+      <div class="demo-card" style="margin-top:24px; text-align:center; padding:28px;">
+        <h2 style="font-size:1.35rem; font-weight:800; color:#0f172a; margin:0 0 8px;">Want Access to Your Own Client Workspace?</h2>
+        <p style="color:#475569; font-size:0.93rem; max-width:600px; margin:0 auto 18px; line-height:1.6;">
+          Create an account and upload your payment proof or client reference. Once verified and approved, you can sign in to use the full portal.
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a href="register.html" class="btn btn-primary">
+            <i data-lucide="user-plus"></i>
+            <span>Create Account &amp; Submit Payment Proof</span>
+          </a>
+          <a href="login.html" class="btn btn-outline">
+            <i data-lucide="log-in"></i>
+            <span>Already Approved? Sign In</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Clean Light Corporate Footer -->
+  <footer class="landing-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="brand-logo-img-nav" style="height:38px;">
+          <p>
+            "Powering Decisions. Accelerating Clean Energy."<br>
+            Clean energy advisory, solar EPC support, open access guidance, and asset management.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="demo.html" class="active">System Demo</a></li>
+            <li><a href="guide.html">Guide &amp; FAQ</a></li>
+            <li><a href="founder.html">Leadership</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Client Portal</h5>
+          <ul>
+            <li><a href="login.html">Client Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="dashboard.html">Portal Dashboard</a></li>
+            <li><a href="reports.html">Reports</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Direct Contact</h5>
+          <ul>
+            <li style="color:#0f172a; font-weight:700;">Abhishek Singh (Founder &amp; MD)</li>
+            <li><a href="mailto:abhisheksingh060403@gmail.com">abhisheksingh060403@gmail.com</a></li>
+            <li><a href="https://wa.me/919503199010" target="_blank" rel="noopener noreferrer">+91 95031 99010 (WhatsApp)</a></li>
+            <li style="color:#64748b;">Pune, Maharashtra, India</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 ABHIVANTA Energy &bull; All Rights Reserved</div>
+        <div>Clean Energy Advisory &bull; Solar EPC &bull; Asset Management</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/navigation.js"></script>
+  <script>
+    function switchDemoTab(tabId, btn) {
+      ['overview', 'assets', 'alerts', 'reports'].forEach((id) => {
+        const el = document.getElementById('demo-tab-' + id);
+        if (el) el.style.display = id === tabId ? 'block' : 'none';
+      });
+      document.querySelectorAll('.demo-tab-btn').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function promptAccessRequired(actionName) {
+      if (window.AbhivantaUI && AbhivantaUI.modal) {
+        AbhivantaUI.modal({
+          title: 'Permission Required',
+          bodyHtml: `
+            <p style="font-size:13.5px; color:#334155; line-height:1.6;">
+              <strong>${actionName}</strong> is only available to approved client accounts. This demo tab is read-only.
+            </p>
+            <p style="font-size:13px; color:#475569; line-height:1.6; margin-top:8px;">
+              Create an account and submit your payment proof to request portal access, or sign in if your account is already approved.
+            </p>
+          `,
+          footerButtons: [
+            { text: 'Create Account', className: 'btn btn-outline', onClick: (close) => { close(); window.location.href = 'register.html'; } },
+            { text: 'Client Login', className: 'btn btn-primary', onClick: (close) => { close(); window.location.href = 'login.html'; } }
+          ]
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      if (window.Chart) {
+        const hourlyCtx = document.getElementById('demoHourlyChart');
+        if (hourlyCtx) {
+          new Chart(hourlyCtx, {
+            type: 'line',
+            data: {
+              labels: ['06:00', '08:00', '10:00', '12:00', '14:00', '16:00', '18:00'],
+              datasets: [{
+                label: 'Sample Output (kW)',
+                data: [45, 290, 560, 740, 685, 390, 60],
+                borderColor: '#059669',
+                backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                borderWidth: 2.5,
+                tension: 0.35,
+                fill: true
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
+              }
+            }
+          });
+        }
+
+        const weeklyCtx = document.getElementById('demoWeeklyChart');
+        if (weeklyCtx) {
+          new Chart(weeklyCtx, {
+            type: 'bar',
+            data: {
+              labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+              datasets: [{
+                label: 'Sample Daily kWh',
+                data: [4650, 4820, 4410, 4910, 4780, 4590, 4720],
+                backgroundColor: '#10b981',
+                borderRadius: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
+              }
+            }
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
