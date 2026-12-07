@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Client Portal Login — ABHIVANTA Energy</title>
-  <meta name="description" content="Sign in to the Abhivanta Energy portal or preview the sample plant monitoring dashboard.">
+  <meta name="description" content="Sign in with your verified Abhivanta Energy client account or create an account with payment proof for portal access.">
 
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -38,18 +38,18 @@
       <div class="auth-visual-content">
         <div class="auth-visual-pill">
           <span class="dot"></span>
-          <span>Abhivanta Energy Portal</span>
+          <span>Authorized Client Access</span>
         </div>
         <h1 class="auth-visual-title">
-          Clean Energy Monitoring &amp; Reporting Preview
+          Abhivanta Energy Client Portal
         </h1>
         <p class="auth-visual-desc">
-          Sign in with your client credentials or open our sample portal to preview how plant generation, status summaries, and reports are structured.
+          Portal access is restricted to verified clients with an approved account. Sign in using your registered email address and password.
         </p>
         <ul class="auth-visual-list">
-          <li><i data-lucide="check-circle-2"></i> Sample generation &amp; status overview</li>
-          <li><i data-lucide="check-circle-2"></i> Structured asset &amp; maintenance layout</li>
-          <li><i data-lucide="check-circle-2"></i> Downloadable summary report preview</li>
+          <li><i data-lucide="shield-check"></i> Verified email and password authentication</li>
+          <li><i data-lucide="file-check-2"></i> Access enabled after payment &amp; client verification</li>
+          <li><i data-lucide="lock"></i> Unapproved or unauthorized access is blocked</li>
         </ul>
       </div>
 
@@ -64,62 +64,66 @@
         <a href="index.html" class="auth-brand-logo">
           <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="auth-brand-logo-img">
         </a>
-        <h2 class="auth-title">Client Portal</h2>
-        <p class="auth-subtitle">Sign in to your account or preview the sample portal</p>
+        <h2 class="auth-title">Client Sign In</h2>
+        <p class="auth-subtitle">Enter your approved account email and password to continue</p>
       </div>
 
-      <!-- Sample Portal Quick Access -->
       <div class="auth-demo-banner">
-        <h4><i data-lucide="layout-dashboard"></i> Sample Monitoring Portal</h4>
-        <p>Preview our sample dashboard layout with simulated reference data to see how generation and reports are organized.</p>
-        <a href="dashboard.html" class="btn btn-primary w-full" id="demo-quick-btn">
-          <i data-lucide="arrow-right-circle"></i>
-          <span>Open Sample Portal</span>
-        </a>
+        <h4><i data-lucide="shield-check"></i> Restricted Access</h4>
+        <p style="margin-bottom:0;">
+          Only approved clients with verified account details and payment proof can sign in to the portal.
+        </p>
       </div>
 
-      <div class="auth-divider">
-        <span>Or Sign In With Account</span>
-      </div>
-
-      <!-- Standard Login Form -->
+      <!-- Standard Verified Login Form -->
       <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
         <div class="form-group">
-          <label class="form-label" for="login-email">Email Address</label>
+          <label class="form-label" for="login-email">Registered Email Address *</label>
           <div class="input-icon-group">
             <i data-lucide="mail"></i>
-            <input type="email" id="login-email" class="form-control" placeholder="name@company.com" required>
+            <input type="email" id="login-email" class="form-control" placeholder="name@company.com" autocomplete="email" required>
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="login-password">Password</label>
+          <label class="form-label" for="login-password">Password *</label>
           <div class="input-icon-group">
             <i data-lucide="lock"></i>
-            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
             <button type="button" class="password-toggle-btn" id="toggle-pw-btn" aria-label="Toggle password visibility">
               <i data-lucide="eye" id="eye-icon"></i>
             </button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between" style="margin-bottom: var(--space-5);">
+        <div class="flex items-center justify-between" style="margin-bottom: var(--space-4);">
           <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#475569; cursor:pointer;">
-            <input type="checkbox" style="accent-color:#059669;">
-            <span>Remember me</span>
+            <input type="checkbox" id="login-remember" style="accent-color:#059669;">
+            <span>Keep me signed in</span>
           </label>
-          <a href="#" onclick="handleForgot(event)" style="font-size:12.5px; color:#059669; font-weight:600;">Need access?</a>
+          <a href="#" onclick="handleForgot(event)" style="font-size:12.5px; color:#059669; font-weight:600;">Access Help?</a>
         </div>
 
-        <button type="submit" class="btn btn-primary w-full btn-lg">
+        <button type="submit" id="login-submit-btn" class="btn btn-primary w-full btn-lg">
           <i data-lucide="log-in"></i>
-          <span>Sign In to Portal</span>
+          <span>Verify &amp; Sign In</span>
         </button>
+
+        <div id="login-status" class="auth-status-box" role="alert"></div>
       </form>
+
+      <div class="auth-divider">
+        <span>New Client or Need Portal Access?</span>
+      </div>
+
+      <a href="register.html" class="btn btn-outline w-full" style="justify-content:center; padding:10px 16px;">
+        <i data-lucide="user-plus"></i>
+        <span>Create Account &amp; Submit Payment Proof</span>
+      </a>
 
       <div class="auth-footer-note">
         <p style="margin-bottom:8px;">
-          Have a project question or want to discuss clean energy options?
+          Have a general clean energy inquiry?
           <a href="index.html#contact" style="color:#059669; font-weight:700;">Contact Us &rarr;</a>
         </p>
         <div>
@@ -130,14 +134,44 @@
   </div>
 
   <script src="js/utils.js"></script>
-  <script src="js/demo-data.js"></script>
-  <script src="js/storage.js"></script>
   <script src="js/components.js"></script>
-  <script src="js/app.js"></script>
   <script>
+    const SESSION_KEY = 'ABHIVANTA_CLIENT_SESSION';
+
+    function showLoginStatus(type, htmlText) {
+      const box = document.getElementById('login-status');
+      if (!box) return;
+      box.className = 'auth-status-box ' + type;
+      box.innerHTML = htmlText;
+    }
+
+    async function checkExistingSession() {
+      let raw = null;
+      try {
+        raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+      } catch {}
+      if (!raw) return;
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.token) return;
+        const res = await fetch('/api/auth/session', {
+          headers: { Authorization: `Bearer ${parsed.token}` }
+        });
+        if (res.ok) {
+          window.location.replace('dashboard.html');
+        } else {
+          sessionStorage.removeItem(SESSION_KEY);
+          localStorage.removeItem(SESSION_KEY);
+        }
+      } catch {
+        // Ignore if backend is offline
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      AbhivantaStorage.initStore();
-      AbhivantaUI.initIcons();
+      if (window.lucide) window.lucide.createIcons();
+      checkExistingSession();
 
       const pwInput = document.getElementById('login-password');
       const toggleBtn = document.getElementById('toggle-pw-btn');
@@ -148,37 +182,94 @@
           const isPassword = pwInput.type === 'password';
           pwInput.type = isPassword ? 'text' : 'password';
           eyeIcon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
-          AbhivantaUI.initIcons();
+          if (window.lucide) window.lucide.createIcons();
         });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('reason') === 'auth') {
+        showLoginStatus('pending', 'Please sign in with an approved client account to access the portal.');
       }
     });
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const email = document.getElementById('login-email').value.trim();
-      if (!email) {
-        AbhivantaUI.toast('Please enter a valid email address', 'warning');
+      const password = document.getElementById('login-password').value;
+      const remember = Boolean(document.getElementById('login-remember')?.checked);
+      const btn = document.getElementById('login-submit-btn');
+
+      if (!email || !password) {
+        showLoginStatus('error', 'Please enter both your email address and password.');
         return;
       }
-      AbhivantaUI.toast('Opening sample monitoring portal...', 'success');
-      setTimeout(() => {
-        window.location.href = 'dashboard.html';
-      }, 600);
+
+      btn.disabled = true;
+      btn.textContent = 'Verifying Account...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          throw new Error('Authentication server is not reachable on this static host. Portal access requires the Abhivanta backend server and an approved client account.');
+        }
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          const type = data.code === 'PENDING_VERIFICATION' ? 'pending' : 'error';
+          showLoginStatus(type, data.error || 'Access denied. Please verify your credentials.');
+          return;
+        }
+
+        const sessionPayload = JSON.stringify({
+          token: data.token,
+          expiresAt: data.expiresAt,
+          user: data.user
+        });
+        sessionStorage.setItem(SESSION_KEY, sessionPayload);
+        if (remember) {
+          localStorage.setItem(SESSION_KEY, sessionPayload);
+        } else {
+          localStorage.removeItem(SESSION_KEY);
+        }
+
+        showLoginStatus('success', 'Credentials verified. Redirecting to your portal...');
+        setTimeout(() => {
+          window.location.replace('dashboard.html');
+        }, 450);
+      } catch (err) {
+        showLoginStatus('error', err.message || 'Unable to verify account right now.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="log-in"></i><span>Verify &amp; Sign In</span>';
+        if (window.lucide) window.lucide.createIcons();
+      }
     }
 
     function handleForgot(e) {
       e.preventDefault();
-      AbhivantaUI.modal({
-        title: 'Portal Access Support',
-        bodyHtml: `
-          <p style="font-size:13px; color:#334155; line-height:1.6;">
-            Client login accounts are provided directly when setting up a portal workspace. To preview the dashboard layout right now, click <strong>Open Sample Portal</strong> or contact us.
-          </p>
-        `,
-        footerButtons: [
-          { text: 'Close', className: 'btn btn-primary', onClick: (close) => close() }
-        ]
-      });
+      if (window.AbhivantaUI) {
+        AbhivantaUI.modal({
+          title: 'Account & Access Help',
+          bodyHtml: `
+            <p style="font-size:13px; color:#334155; line-height:1.6;">
+              If you have not created an account yet, submit your details and payment proof on the <strong>Create Account</strong> page. Accounts already submitted remain restricted until verification is completed.
+            </p>
+            <p style="font-size:13px; color:#334155; line-height:1.6; margin-top:8px;">
+              For password resets or status checks, contact Abhishek Singh at <strong>abhisheksingh060403@gmail.com</strong> or <strong>+91 95031 99010</strong>.
+            </p>
+          `,
+          footerButtons: [
+            { text: 'Create Account', className: 'btn btn-outline', onClick: (close) => { close(); window.location.href = 'register.html'; } },
+            { text: 'Close', className: 'btn btn-primary', onClick: (close) => close() }
+          ]
+        });
+      }
     }
   </script>
 </body>

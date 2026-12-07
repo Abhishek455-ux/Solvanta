@@ -26,6 +26,7 @@ const PUBLIC_PAGES = [
   'founder.html',
   'presentation.html',
   'login.html',
+  'register.html',
   'leads.html'
 ];
 
@@ -237,6 +238,130 @@ async function runTests() {
         headers: { 'x-admin-key': 'test-secret-key' }
       });
       assert.equal(delRes.status, 200);
+    });
+
+    await test('All portal pages enforce auth-guard.js and login has no bypass or leads link', async () => {
+      for (const page of SCADA_PAGES) {
+        const html = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
+        assert.ok(html.includes('js/auth-guard.js'), `${page} must include js/auth-guard.js`);
+      }
+      const loginHtml = fs.readFileSync(path.join(ROOT_DIR, 'login.html'), 'utf8');
+      assert.ok(!loginHtml.includes('Open Sample Portal'), 'login.html must not expose sample portal bypass');
+      assert.ok(!loginHtml.includes('leads.html'), 'login.html must not expose leads.html');
+      assert.ok(loginHtml.includes('register.html'), 'login.html must link to register.html');
+    });
+
+    await test('Client Registration, Payment Proof, Verification Restriction, Approval, and Login Session Flow', async () => {
+      const samplePngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+      const proofDataUrl = `data:image/png;base64,${samplePngBase64}`;
+
+      // Register client with payment proof
+      const regRes = await fetch(`${baseUrl}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: 'Rohan Kulkarni',
+          company: 'Kulkarni Forgings Pvt Ltd',
+          email: 'rohan@kulkarniforgings.in',
+          phone: '+91 98220 44556',
+          cityState: 'Pune, Maharashtra',
+          clientType: 'New Access Request',
+          paymentMethod: 'UPI / GPay / PhonePe',
+          paymentReference: 'UTR9988776655',
+          paymentAmount: '₹5,000',
+          paymentDate: '2026-12-08',
+          proofDataUrl,
+          proofFilename: 'upi_receipt.png',
+          password: 'clientPassword123'
+        })
+      });
+      assert.equal(regRes.status, 201);
+      const regData = await regRes.json();
+      assert.equal(regData.ok, true);
+      assert.equal(regData.account.status, 'Pending Verification');
+      assert.equal(regData.account.has_proof, true);
+      const accountId = regData.account.id;
+      const accountRef = regData.account.account_ref;
+
+      // Login must be blocked while Pending Verification
+      const pendingLoginRes = await fetch(`${baseUrl}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 'rohan@kulkarniforgings.in', password: 'clientPassword123' })
+      });
+      assert.equal(pendingLoginRes.status, 403);
+
+      // Login with wrong password must fail with 401
+      const wrongLoginRes = await fetch(`${baseUrl}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 'rohan@kulkarniforgings.in', password: 'wrongpassword' })
+      });
+      assert.equal(wrongLoginRes.status, 401);
+
+      // Static fetch of uploaded proof must be blocked with 403
+      const staticProofRes = await fetch(`${baseUrl}/database/proofs/${accountRef}.png`);
+      assert.equal(staticProofRes.status, 403);
+
+      // Unauthenticated admin accounts list must return 401
+      const unauthAdminRes = await fetch(`${baseUrl}/api/admin/accounts`);
+      assert.equal(unauthAdminRes.status, 401);
+
+      // Admin can view payment proof
+      const proofAdminRes = await fetch(`${baseUrl}/api/admin/accounts/${accountId}/proof`, {
+        headers: { 'x-admin-key': 'test-secret-key' }
+      });
+      assert.equal(proofAdminRes.status, 200);
+      assert.equal(proofAdminRes.headers.get('content-type'), 'image/png');
+
+      // Admin approves account
+      const approveRes = await fetch(`${baseUrl}/api/admin/accounts/${accountId}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': 'test-secret-key'
+        },
+        body: JSON.stringify({ status: 'Approved', adminNotes: 'Payment verified' })
+      });
+      assert.equal(approveRes.status, 200);
+      const approved = await approveRes.json();
+      assert.equal(approved.account.status, 'Approved');
+
+      // Approved client can now log in
+      const loginRes = await fetch(`${baseUrl}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: 'rohan@kulkarniforgings.in', password: 'clientPassword123' })
+      });
+      assert.equal(loginRes.status, 200);
+      const loginData = await loginRes.json();
+      assert.ok(loginData.token);
+      assert.equal(loginData.user.email, 'rohan@kulkarniforgings.in');
+
+      // Session verification passes
+      const sessionRes = await fetch(`${baseUrl}/api/auth/session`, {
+        headers: { Authorization: `Bearer ${loginData.token}` }
+      });
+      assert.equal(sessionRes.status, 200);
+
+      // Logout invalidates session
+      const logoutRes = await fetch(`${baseUrl}/api/auth/logout`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${loginData.token}` }
+      });
+      assert.equal(logoutRes.status, 200);
+
+      const postLogoutSessionRes = await fetch(`${baseUrl}/api/auth/session`, {
+        headers: { Authorization: `Bearer ${loginData.token}` }
+      });
+      assert.equal(postLogoutSessionRes.status, 401);
+
+      // Cleanup account
+      const delAccRes = await fetch(`${baseUrl}/api/admin/accounts/${accountId}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-key': 'test-secret-key' }
+      });
+      assert.equal(delAccRes.status, 200);
     });
 
     console.log(`\nALL ${passed} TESTS PASSED SUCCESSFULLY.`);

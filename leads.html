@@ -115,8 +115,8 @@
       <ul class="landing-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="services.html">Services</a></li>
-        <li><a href="dashboard.html">SCADA Sandbox</a></li>
-        <li><a href="leads.html" class="active">Lead CRM</a></li>
+        <li><a href="login.html">Client Login</a></li>
+        <li><a href="leads.html" class="active">Founder Console</a></li>
       </ul>
       <div class="landing-nav-actions">
         <span id="db-mode-pill" class="badge badge-info" style="font-size:11px; padding:5px 10px;">Checking DB...</span>
@@ -155,6 +155,19 @@
 
       <!-- CRM Workspace -->
       <div id="crm-workspace" style="display:none;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+          <button type="button" id="tab-btn-leads" class="btn btn-primary btn-sm" onclick="switchConsoleTab('leads')">
+            <i data-lucide="users"></i>
+            <span>Leads &amp; Inquiries</span>
+          </button>
+          <button type="button" id="tab-btn-accounts" class="btn btn-outline btn-sm" onclick="switchConsoleTab('accounts')">
+            <i data-lucide="shield-check"></i>
+            <span>Client Accounts &amp; Payment Proofs</span>
+            <span id="pending-accounts-badge" class="badge badge-warning" style="margin-left:4px; font-size:10px; display:none;">0</span>
+          </button>
+        </div>
+
+        <div id="console-tab-leads">
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:20px;">
           <div>
             <div class="section-tag" style="margin-bottom:6px;">Lead Pipeline &amp; Separate DB</div>
@@ -255,6 +268,68 @@
             <span id="crm-webhook-msg" style="font-size:12px; color:#059669; font-weight:600;"></span>
           </div>
         </div>
+        </div>
+
+        <!-- Client Portal Accounts & Payment Proof Verification Tab -->
+        <div id="console-tab-accounts" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:20px;">
+            <div>
+              <div class="section-tag" style="margin-bottom:6px;">Portal Access Control</div>
+              <h2 style="font-size:1.75rem; font-weight:800; color:#0f172a; margin:0;">Client Accounts &amp; Payment Verification</h2>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <select id="acc-status-filter" class="corp-select" style="max-width:210px;" onchange="loadAccounts()">
+                <option value="ALL">All Accounts</option>
+                <option value="Pending Verification">Pending Verification</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadAccounts()">
+                <i data-lucide="refresh-cw"></i>
+                <span>Refresh</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="crm-kpi-grid" style="grid-template-columns:repeat(4, 1fr);">
+            <div class="crm-kpi-card">
+              <div class="crm-kpi-val" id="kpi-acc-total">0</div>
+              <div class="crm-kpi-lbl">Total Accounts</div>
+            </div>
+            <div class="crm-kpi-card">
+              <div class="crm-kpi-val" id="kpi-acc-pending" style="color:#d97706;">0</div>
+              <div class="crm-kpi-lbl">Pending Verification</div>
+            </div>
+            <div class="crm-kpi-card">
+              <div class="crm-kpi-val" id="kpi-acc-approved" style="color:#059669;">0</div>
+              <div class="crm-kpi-lbl">Approved Clients</div>
+            </div>
+            <div class="crm-kpi-card">
+              <div class="crm-kpi-val" id="kpi-acc-rejected" style="color:#dc2626;">0</div>
+              <div class="crm-kpi-lbl">Rejected / Inactive</div>
+            </div>
+          </div>
+
+          <div class="crm-card" style="overflow-x:auto;">
+            <table class="crm-table">
+              <thead>
+                <tr>
+                  <th>Ref &amp; Date</th>
+                  <th>Client &amp; Company</th>
+                  <th>Email &amp; Phone</th>
+                  <th>Payment Details</th>
+                  <th>Payment Proof</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="accounts-table-body">
+                <tr><td colspan="7" style="text-align:center; padding:28px; color:#64748b;">Loading client accounts...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -333,7 +408,26 @@
       document.getElementById('crm-workspace').style.display = 'block';
       document.getElementById('crm-logout-btn').style.display = 'inline-flex';
       document.getElementById('crm-webhook-input').value = AbhivantaLeads.getWebhookUrl();
-      await loadLeads();
+      await Promise.all([loadLeads(), loadAccounts()]);
+    }
+
+    function switchConsoleTab(tab) {
+      const leadsDiv = document.getElementById('console-tab-leads');
+      const accDiv = document.getElementById('console-tab-accounts');
+      const btnLeads = document.getElementById('tab-btn-leads');
+      const btnAcc = document.getElementById('tab-btn-accounts');
+      if (tab === 'accounts') {
+        leadsDiv.style.display = 'none';
+        accDiv.style.display = 'block';
+        btnLeads.className = 'btn btn-outline btn-sm';
+        btnAcc.className = 'btn btn-primary btn-sm';
+        loadAccounts();
+      } else {
+        accDiv.style.display = 'none';
+        leadsDiv.style.display = 'block';
+        btnAcc.className = 'btn btn-outline btn-sm';
+        btnLeads.className = 'btn btn-primary btn-sm';
+      }
     }
 
     function esc(str) {
@@ -485,6 +579,122 @@
       const msg = document.getElementById('crm-webhook-msg');
       msg.textContent = url.trim() ? 'Webhook URL saved!' : 'Webhook cleared.';
       setTimeout(() => { msg.textContent = ''; }, 3000);
+    }
+
+    async function loadAccounts() {
+      const tbody = document.getElementById('accounts-table-body');
+      const status = document.getElementById('acc-status-filter')?.value || 'ALL';
+      if (!serverAvailable || !tbody) return;
+
+      const params = new URLSearchParams();
+      if (status !== 'ALL') params.set('status', status);
+      const res = await fetch('/api/admin/accounts?' + params.toString(), {
+        headers: { 'x-admin-key': activeAdminKey }
+      });
+      if (res.status === 401) {
+        logoutCrm();
+        return;
+      }
+      const data = await res.json();
+      const s = data.summary || {};
+      document.getElementById('kpi-acc-total').textContent = s.total || 0;
+      document.getElementById('kpi-acc-pending').textContent = s.pending || 0;
+      document.getElementById('kpi-acc-approved').textContent = s.approved || 0;
+      document.getElementById('kpi-acc-rejected').textContent = s.rejected || 0;
+
+      const badge = document.getElementById('pending-accounts-badge');
+      if (badge) {
+        if ((s.pending || 0) > 0) {
+          badge.textContent = `${s.pending} pending`;
+          badge.style.display = 'inline-flex';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+
+      const rows = data.accounts || [];
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:32px; color:#64748b;">No client account requests found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((acc) => {
+        const created = acc.created_at ? new Date(acc.created_at).toLocaleString('en-IN') : '';
+        const statuses = ['Pending Verification', 'Approved', 'Rejected', 'Suspended'];
+        const options = statuses.map(st => `<option value="${st}" ${acc.status === st ? 'selected' : ''}>${st}</option>`).join('');
+        return `
+          <tr>
+            <td>
+              <div style="font-family:var(--font-mono); font-weight:700; color:#059669; font-size:12px;">${esc(acc.account_ref)}</div>
+              <div style="font-size:11px; color:#64748b; margin-top:2px;">${esc(created)}</div>
+              <div style="font-size:10.5px; color:#475569; margin-top:3px;">${esc(acc.client_type)}</div>
+            </td>
+            <td>
+              <div style="font-weight:700; color:#0f172a;">${esc(acc.full_name)}</div>
+              <div style="font-size:12px; color:#475569;">${esc(acc.company || '—')}</div>
+              <div style="font-size:11.5px; color:#64748b;">${esc(acc.city_state || '')}</div>
+            </td>
+            <td>
+              <div style="font-size:12px; color:#059669; font-weight:600;">${esc(acc.email)}</div>
+              <div style="font-size:12px; color:#0f172a; margin-top:2px;">${esc(acc.phone)}</div>
+            </td>
+            <td>
+              <div style="font-weight:600; color:#0f172a; font-size:12px;">${esc(acc.payment_method || '—')}</div>
+              <div style="font-size:12px; color:#334155;">Ref: <strong>${esc(acc.payment_reference || '—')}</strong></div>
+              <div style="font-size:11.5px; color:#64748b;">${esc(acc.payment_amount || '')} ${acc.payment_date ? '• ' + esc(acc.payment_date) : ''}</div>
+              ${acc.notes ? `<div style="font-size:11px; color:#64748b; margin-top:3px;">Note: ${esc(acc.notes)}</div>` : ''}
+            </td>
+            <td>
+              ${acc.has_proof
+                ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 10px; font-size:11.5px;" onclick="viewAccountProof(${acc.id})">View Proof</button>
+                   <div style="font-size:11px; color:#64748b; margin-top:3px; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(acc.proof_filename || '')}</div>`
+                : '<span style="color:#94a3b8; font-size:12px;">No file</span>'}
+            </td>
+            <td>
+              <select class="status-select" onchange="updateAccountStatus(${acc.id}, this.value)">${options}</select>
+              ${acc.admin_notes ? `<div style="font-size:11px; color:#047857; margin-top:4px;">${esc(acc.admin_notes)}</div>` : ''}
+            </td>
+            <td>
+              <div style="display:flex; flex-direction:column; gap:5px;">
+                ${acc.status !== 'Approved' ? `<button type="button" class="btn btn-primary btn-sm" style="padding:4px 8px; font-size:11.5px;" onclick="updateAccountStatus(${acc.id}, 'Approved')">Approve</button>` : ''}
+                ${acc.status !== 'Rejected' ? `<button type="button" class="btn btn-secondary btn-sm" style="padding:4px 8px; font-size:11.5px;" onclick="updateAccountStatus(${acc.id}, 'Rejected')">Reject</button>` : ''}
+                <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px; font-size:11.5px; color:#dc2626;" onclick="removeAccount(${acc.id})">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function viewAccountProof(id) {
+      const res = await fetch(`/api/admin/accounts/${id}/proof`, {
+        headers: { 'x-admin-key': activeAdminKey }
+      });
+      if (!res.ok) {
+        alert('Unable to load payment proof.');
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    async function updateAccountStatus(id, newStatus) {
+      await fetch(`/api/admin/accounts/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': activeAdminKey },
+        body: JSON.stringify({ status: newStatus })
+      });
+      await loadAccounts();
+    }
+
+    async function removeAccount(id) {
+      if (!confirm('Delete this client account and its payment proof permanently?')) return;
+      await fetch(`/api/admin/accounts/${id}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-key': activeAdminKey }
+      });
+      await loadAccounts();
     }
 
     document.addEventListener('DOMContentLoaded', async () => {

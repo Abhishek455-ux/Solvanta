@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Client Account — ABHIVANTA Energy</title>
+  <meta name="description" content="Submit your account details and payment proof to request verified access to the Abhivanta Energy Client Portal.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="auth-page">
+
+  <div class="auth-shell auth-shell-wide">
+    <!-- Left Visual Panel -->
+    <div class="auth-visual-panel">
+      <video
+        class="auth-visual-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="assets/images/service_epc.jpg"
+        src="assets/videos/abhivanta_epc_field_operations.mp4"
+      ></video>
+      <div class="auth-visual-overlay"></div>
+
+      <div class="auth-visual-content">
+        <div class="auth-visual-pill">
+          <span class="dot"></span>
+          <span>Account &amp; Payment Verification</span>
+        </div>
+        <h1 class="auth-visual-title">
+          Request Client Portal Access
+        </h1>
+        <p class="auth-visual-desc">
+          Complete your account details and attach your payment proof or client reference. Access is enabled only after verification.
+        </p>
+        <ul class="auth-visual-list">
+          <li><i data-lucide="user-check"></i> Submit your contact and company information</li>
+          <li><i data-lucide="receipt"></i> Upload UPI, bank transfer, or client payment proof</li>
+          <li><i data-lucide="shield-check"></i> Account activates once verified by Abhivanta Energy</li>
+        </ul>
+      </div>
+
+      <div class="auth-visual-footer">
+        Need help? Contact +91 95031 99010 &bull; abhisheksingh060403@gmail.com
+      </div>
+    </div>
+
+    <!-- Right Registration Card -->
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="index.html" class="auth-brand-logo">
+          <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="auth-brand-logo-img">
+        </a>
+        <h2 class="auth-title">Create Client Account</h2>
+        <p class="auth-subtitle">Provide your account information and payment proof for verification</p>
+      </div>
+
+      <form id="register-form" class="auth-form" onsubmit="handleRegister(event)">
+        <div class="auth-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name *</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="e.g. Rajesh Patil" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-company">Company / Organization</label>
+            <input type="text" id="reg-company" class="form-control" placeholder="e.g. Precision Auto Components">
+          </div>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address *</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="name@company.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">Phone / WhatsApp *</label>
+            <input type="tel" id="reg-phone" class="form-control" placeholder="+91 98XXX XXXXX" required>
+          </div>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-city">City / State</label>
+            <input type="text" id="reg-city" class="form-control" placeholder="e.g. Pune, Maharashtra">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-client-type">Account Category *</label>
+            <select id="reg-client-type" class="form-control" required>
+              <option value="New Access Request">New Portal Access Request</option>
+              <option value="Existing Abhivanta Client">Existing Abhivanta Client</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-payment-method">Payment Method *</label>
+            <select id="reg-payment-method" class="form-control" required>
+              <option value="UPI / GPay / PhonePe">UPI / GPay / PhonePe</option>
+              <option value="NEFT / RTGS / IMPS">NEFT / RTGS / IMPS</option>
+              <option value="Bank Transfer / Cheque">Bank Transfer / Cheque</option>
+              <option value="Client Invoice / Agreement Ref">Client Invoice / Agreement Ref</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-payment-ref">Transaction / UTR / Client Ref *</label>
+            <input type="text" id="reg-payment-ref" class="form-control" placeholder="e.g. UTR4298104431" required>
+          </div>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-payment-amount">Amount Paid (INR)</label>
+            <input type="text" id="reg-payment-amount" class="form-control" placeholder="e.g. ₹5,000">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-payment-date">Payment Date</label>
+            <input type="date" id="reg-payment-date" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-proof-file">Upload Payment Proof (Image or PDF, max 3.5 MB) *</label>
+          <label for="reg-proof-file" class="proof-upload-box" style="display:block;">
+            <input type="file" id="reg-proof-file" accept=".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf" style="display:none;" onchange="handleProofFileChange(event)">
+            <div style="display:flex; align-items:center; justify-content:center; gap:8px; color:#0f172a; font-weight:600; font-size:13px;">
+              <i data-lucide="upload-cloud" style="width:18px; height:18px; color:#059669;"></i>
+              <span id="proof-file-label">Click to select payment screenshot, receipt, or PDF</span>
+            </div>
+            <div id="proof-file-meta" style="font-size:11.5px; color:#64748b; margin-top:4px;">Accepted formats: PNG, JPG, WebP, PDF</div>
+            <img id="proof-preview-img" alt="Payment proof preview" style="display:none; max-height:110px; margin:10px auto 0; border-radius:8px; border:1px solid #cbd5e1;">
+          </label>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Create Password (min 6 chars) *</label>
+            <div class="input-icon-group">
+              <i data-lucide="lock"></i>
+              <input type="password" id="reg-password" class="form-control" placeholder="Create password" minlength="6" autocomplete="new-password" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Confirm Password *</label>
+            <div class="input-icon-group">
+              <i data-lucide="lock"></i>
+              <input type="password" id="reg-confirm" class="form-control" placeholder="Repeat password" minlength="6" autocomplete="new-password" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-notes">Additional Notes (Optional)</label>
+          <input type="text" id="reg-notes" class="form-control" placeholder="Mention plant location or agreement details if applicable">
+        </div>
+
+        <button type="submit" id="register-submit-btn" class="btn btn-primary w-full btn-lg">
+          <i data-lucide="user-plus"></i>
+          <span>Submit Account &amp; Payment Proof</span>
+        </button>
+
+        <div id="register-status" class="auth-status-box" role="alert"></div>
+      </form>
+
+      <div class="auth-footer-note">
+        <p style="margin-bottom:8px;">
+          Already have an approved account?
+          <a href="login.html" style="color:#059669; font-weight:700;">Sign In &rarr;</a>
+        </p>
+        <div>
+          <a href="index.html" style="color:#475569; font-weight:600;">&larr; Return to Home</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    let selectedProofDataUrl = '';
+    let selectedProofFilename = '';
+
+    function showRegisterStatus(type, htmlText) {
+      const box = document.getElementById('register-status');
+      if (!box) return;
+      box.className = 'auth-status-box ' + type;
+      box.innerHTML = htmlText;
+    }
+
+    function handleProofFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      const labelEl = document.getElementById('proof-file-label');
+      const metaEl = document.getElementById('proof-file-meta');
+      const previewEl = document.getElementById('proof-preview-img');
+
+      selectedProofDataUrl = '';
+      selectedProofFilename = '';
+      if (previewEl) previewEl.style.display = 'none';
+
+      if (!file) {
+        if (labelEl) labelEl.textContent = 'Click to select payment screenshot, receipt, or PDF';
+        if (metaEl) metaEl.textContent = 'Accepted formats: PNG, JPG, WebP, PDF';
+        return;
+      }
+
+      if (file.size > 3.5 * 1024 * 1024) {
+        showRegisterStatus('error', 'Payment proof file is too large. Please select a file under 3.5 MB.');
+        event.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        selectedProofDataUrl = String(reader.result || '');
+        selectedProofFilename = file.name;
+        if (labelEl) labelEl.textContent = file.name;
+        if (metaEl) metaEl.textContent = `${Math.round(file.size / 1024)} KB selected`;
+        if (previewEl && file.type.startsWith('image/')) {
+          previewEl.src = selectedProofDataUrl;
+          previewEl.style.display = 'block';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function savePendingLocalFallback(record) {
+      if (!window.indexedDB) return;
+      return new Promise((resolve) => {
+        const req = window.indexedDB.open('AbhivantaPendingAccountsDB', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('pending_accounts')) {
+            db.createObjectStore('pending_accounts', { keyPath: 'email' });
+          }
+        };
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction('pending_accounts', 'readwrite');
+          tx.objectStore('pending_accounts').put(record);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        };
+        req.onerror = () => resolve(false);
+      });
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const fullName = document.getElementById('reg-name').value.trim();
+      const company = document.getElementById('reg-company').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const cityState = document.getElementById('reg-city').value.trim();
+      const clientType = document.getElementById('reg-client-type').value;
+      const paymentMethod = document.getElementById('reg-payment-method').value;
+      const paymentReference = document.getElementById('reg-payment-ref').value.trim();
+      const paymentAmount = document.getElementById('reg-payment-amount').value.trim();
+      const paymentDate = document.getElementById('reg-payment-date').value;
+      const notes = document.getElementById('reg-notes').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+      const btn = document.getElementById('register-submit-btn');
+
+      if (password !== confirm) {
+        showRegisterStatus('error', 'Passwords do not match. Please re-enter carefully.');
+        return;
+      }
+      if (!selectedProofDataUrl) {
+        showRegisterStatus('error', 'Please upload your payment proof image or PDF before submitting.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting Account Request...';
+
+      const payload = {
+        fullName,
+        company,
+        email,
+        phone,
+        cityState,
+        clientType,
+        paymentMethod,
+        paymentReference,
+        paymentAmount,
+        paymentDate,
+        proofDataUrl: selectedProofDataUrl,
+        proofFilename: selectedProofFilename,
+        notes,
+        password
+      };
+
+      const waText = [
+        'Hello Abhishek, I submitted a client account request with payment proof on Abhivanta Energy.',
+        `Name: ${fullName}`,
+        `Company: ${company || 'N/A'}`,
+        `Email: ${email}`,
+        `Phone: ${phone}`,
+        `Type: ${clientType}`,
+        `Payment Method: ${paymentMethod}`,
+        `Reference / UTR: ${paymentReference}`,
+        `Amount: ${paymentAmount || 'N/A'}`
+      ].join('\n');
+      const waUrl = `https://wa.me/919503199010?text=${encodeURIComponent(waText)}`;
+
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          await savePendingLocalFallback({
+            email,
+            fullName,
+            company,
+            phone,
+            cityState,
+            clientType,
+            paymentMethod,
+            paymentReference,
+            paymentAmount,
+            paymentDate,
+            proofFilename: selectedProofFilename,
+            status: 'Pending Verification',
+            createdAt: new Date().toISOString()
+          });
+          showRegisterStatus(
+            'pending',
+            `<strong>Request Recorded (Pending Verification)</strong><br>
+            Because this static host does not run the live verification server, please share your payment proof on WhatsApp or email so your account can be verified and activated.<br>
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#065f46; font-weight:700; text-decoration:underline; display:inline-block; margin-top:6px;">Send Payment Proof on WhatsApp &rarr;</a>`
+          );
+          document.getElementById('register-form').reset();
+          selectedProofDataUrl = '';
+          selectedProofFilename = '';
+          document.getElementById('proof-preview-img').style.display = 'none';
+          document.getElementById('proof-file-label').textContent = 'Click to select payment screenshot, receipt, or PDF';
+          return;
+        }
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showRegisterStatus('error', data.error || 'Could not submit account request.');
+          return;
+        }
+
+        showRegisterStatus(
+          'success',
+          `<strong>Account Request Submitted (${data.account.account_ref})</strong><br>
+          Status: <strong>Pending Verification</strong>. Your account and payment proof have been received. Portal access will be unlocked once verified.<br>
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#047857; font-weight:700; text-decoration:underline; display:inline-block; margin-top:6px;">Notify via WhatsApp for faster verification &rarr;</a>`
+        );
+        document.getElementById('register-form').reset();
+        selectedProofDataUrl = '';
+        selectedProofFilename = '';
+        document.getElementById('proof-preview-img').style.display = 'none';
+        document.getElementById('proof-file-label').textContent = 'Click to select payment screenshot, receipt, or PDF';
+      } catch (err) {
+        showRegisterStatus('error', err.message || 'Unable to submit registration right now.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="user-plus"></i><span>Submit Account &amp; Payment Proof</span>';
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
