@@ -22,7 +22,6 @@ const PUBLIC_PAGES = [
   'index.html',
   'about.html',
   'services.html',
-  'demo.html',
   'guide.html',
   'founder.html',
   'presentation.html',
@@ -106,7 +105,7 @@ async function runTests() {
         'leads.html',
         'Open Leads CRM'
       ];
-      for (const page of ['index.html', 'about.html', 'services.html', 'demo.html', 'guide.html', 'founder.html', 'presentation.html', 'login.html']) {
+      for (const page of ['index.html', 'about.html', 'services.html', 'guide.html', 'founder.html', 'presentation.html', 'login.html']) {
         const content = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
         for (const pattern of forbiddenPatterns) {
           assert.ok(!content.includes(pattern), `${page} should not contain '${pattern}'`);
@@ -241,14 +240,18 @@ async function runTests() {
       assert.equal(delRes.status, 200);
     });
 
-    await test('All portal pages enforce auth-guard.js and login has no bypass or leads link', async () => {
+    await test('All portal pages enforce auth-guard.js with read-only demo support and no bypass/leads link', async () => {
       for (const page of SCADA_PAGES) {
         const html = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
         assert.ok(html.includes('js/auth-guard.js'), `${page} must include js/auth-guard.js`);
       }
+      const guardJs = fs.readFileSync(path.join(ROOT_DIR, 'js', 'auth-guard.js'), 'utf8');
+      assert.ok(guardJs.includes('applyReadOnlyDemoMode'), 'auth-guard.js must enforce read-only demo mode');
+      assert.ok(guardJs.includes('/api/auth/session'), 'auth-guard.js must verify server session');
       const loginHtml = fs.readFileSync(path.join(ROOT_DIR, 'login.html'), 'utf8');
-      assert.ok(!loginHtml.includes('Open Sample Portal'), 'login.html must not expose sample portal bypass');
+      assert.ok(!loginHtml.includes('Open Sample Portal'), 'login.html must not expose unrestricted sample portal bypass');
       assert.ok(!loginHtml.includes('leads.html'), 'login.html must not expose leads.html');
+      assert.ok(loginHtml.includes('dashboard.html?mode=demo'), 'login.html must link to read-only SCADA demo');
       assert.ok(loginHtml.includes('register.html'), 'login.html must link to register.html');
     });
 
