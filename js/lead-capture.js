@@ -228,12 +228,12 @@ const AbhivantaLeads = (() => {
       `Location: ${lead.city_state || 'N/A'}`,
       `Service: ${lead.service_interest}`,
       `Load / Bill: ${lead.monthly_bill_or_load || 'N/A'}`,
-      `Notes: ${lead.message || 'Requesting free 48-hr site & tariff audit'}`
+      `Notes: ${lead.message || 'Requesting consultation'}`
     ].join('\n');
     return `https://wa.me/919503199010?text=${encodeURIComponent(text)}`;
   }
 
-  function openAuditModal(defaultService = 'C&I Rooftop / Ground Solar EPC', prefillNotes = '') {
+  function openAuditModal(defaultService = 'Solar Rooftop & Ground EPC', prefillNotes = '') {
     const existing = document.getElementById('abhivanta-audit-modal');
     if (existing) existing.remove();
 
@@ -244,11 +244,11 @@ const AbhivantaLeads = (() => {
       <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:20px; max-width:520px; width:100%; padding:28px; box-shadow:0 24px 60px rgba(15,23,42,0.28); position:relative; max-height:92vh; overflow-y:auto;">
         <button type="button" id="audit-modal-close" aria-label="Close modal" style="position:absolute; top:16px; right:16px; width:34px; height:34px; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; color:#334155; cursor:pointer; font-size:18px; font-weight:700;">&times;</button>
         <div style="display:inline-flex; align-items:center; gap:6px; background:#ecfdf5; border:1px solid #a7f3d0; color:#047857; padding:4px 10px; border-radius:9999px; font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:10px;">
-          Free 48-Hour Site &amp; Tariff Audit
+          Consultation Request
         </div>
-        <h3 style="margin:0 0 6px; font-size:1.35rem; font-weight:800; color:#0f172a;">Book a Consultation with Our Founder</h3>
+        <h3 style="margin:0 0 6px; font-size:1.35rem; font-weight:800; color:#0f172a;">Discuss Your Requirement</h3>
         <p style="margin:0 0 18px; font-size:13.5px; color:#475569; line-height:1.5;">
-          Share your site or electricity load details. Your request is logged directly in our inquiry system for a 48-hour ROI &amp; technical review.
+          Share your basic facility or electricity load details. We will review your inquiry and connect with you directly.
         </p>
         <form id="modal-lead-form">
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
@@ -264,7 +264,7 @@ const AbhivantaLeads = (() => {
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
             <div>
               <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Company / Facility</label>
-              <input type="text" id="m-lead-company" class="corp-input" placeholder="e.g. Chakan Auto Works">
+              <input type="text" id="m-lead-company" class="corp-input" placeholder="e.g. Precision Auto Components">
             </div>
             <div>
               <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">City / State</label>
@@ -273,27 +273,27 @@ const AbhivantaLeads = (() => {
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
             <div>
-              <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Service Required</label>
+              <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Area of Interest</label>
               <select id="m-lead-service" class="corp-select">
-                <option value="C&I Rooftop / Ground Solar EPC">C&amp;I Rooftop / Ground Solar EPC</option>
-                <option value="Green Open Access Power Procurement">Green Open Access Procurement</option>
-                <option value="Solar Plant O&M & Cleaning">Solar Plant O&amp;M &amp; Cleaning</option>
-                <option value="BESS Battery Storage">BESS Battery Storage</option>
-                <option value="SCADA Monitoring Retrofit">SCADA Monitoring Retrofit</option>
+                <option value="Solar Rooftop & Ground EPC">Solar Rooftop &amp; Ground EPC</option>
+                <option value="Open Access & Power Procurement">Open Access &amp; Power Procurement</option>
+                <option value="Feasibility & Site Assessment">Feasibility &amp; Site Assessment</option>
+                <option value="Asset Management & O&M">Asset Management &amp; O&amp;M</option>
+                <option value="Battery Storage (BESS) Advisory">Battery Storage (BESS) Advisory</option>
               </select>
             </div>
             <div>
-              <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Monthly Bill or Load</label>
-              <input type="text" id="m-lead-bill" class="corp-input" placeholder="e.g. ₹4.5L/mo or 250 kW">
+              <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Monthly Bill or Load (Optional)</label>
+              <input type="text" id="m-lead-bill" class="corp-input" placeholder="e.g. Approximate load or bill">
             </div>
           </div>
           <div style="margin-bottom:14px;">
             <label style="display:block; font-size:12px; font-weight:600; color:#334155; margin-bottom:4px;">Project Notes</label>
-            <textarea id="m-lead-notes" class="corp-textarea" rows="2" placeholder="Roof area, DISCOM name, or timeline..."></textarea>
+            <textarea id="m-lead-notes" class="corp-textarea" rows="2" placeholder="Share roof details, utility name, or questions..."></textarea>
           </div>
           <div id="m-lead-feedback" style="display:none; margin-bottom:12px; padding:12px; border-radius:10px; font-size:13px;"></div>
           <button type="submit" id="m-lead-submit" class="btn btn-primary w-full" style="justify-content:center; padding:12px 18px; font-size:14px;">
-            Submit Audit Request
+            Submit Inquiry
           </button>
         </form>
       </div>
@@ -323,7 +323,7 @@ const AbhivantaLeads = (() => {
       const btn = document.getElementById('m-lead-submit');
       const fb = document.getElementById('m-lead-feedback');
       btn.disabled = true;
-      btn.textContent = 'Saving Request...';
+      btn.textContent = 'Submitting Inquiry...';
       try {
         const res = await submitLead({
           fullName: document.getElementById('m-lead-name').value,
@@ -340,8 +340,8 @@ const AbhivantaLeads = (() => {
         fb.style.border = '1px solid #a7f3d0';
         fb.style.color = '#065f46';
         fb.innerHTML = `
-          <strong>Request Saved (${res.lead.lead_ref})</strong><br>
-          Thank you, ${res.lead.full_name}. Abhishek Singh will reach out within 24–48 hours.
+          <strong>Inquiry Saved (${res.lead.lead_ref})</strong><br>
+          Thank you, ${res.lead.full_name}. We have received your details and will connect with you shortly.
           <div style="margin-top:8px;">
             <a href="${buildWhatsAppUrl(res.lead)}" target="_blank" rel="noopener noreferrer" style="color:#047857; font-weight:700; text-decoration:underline;">Also send details on WhatsApp &rarr;</a>
           </div>
@@ -352,10 +352,10 @@ const AbhivantaLeads = (() => {
         fb.style.background = '#fef2f2';
         fb.style.border = '1px solid #fecaca';
         fb.style.color = '#991b1b';
-        fb.textContent = err.message || 'Unable to save request.';
+        fb.textContent = err.message || 'Unable to save inquiry.';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Submit Audit Request';
+        btn.textContent = 'Submit Inquiry';
       }
     });
   }

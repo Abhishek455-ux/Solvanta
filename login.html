@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Operator Login — ABHIVANTA</title>
+  <title>Client Portal Login — ABHIVANTA Energy</title>
+  <meta name="description" content="Sign in to the Abhivanta Energy portal or preview the sample plant monitoring dashboard.">
+
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="assets/images/favicon.png">
@@ -18,70 +20,111 @@
 </head>
 <body class="auth-page">
 
-  <div class="auth-card">
-    <div class="auth-header">
-      <a href="index.html" class="auth-brand-logo">
-        <img src="assets/images/logo.png" alt="ABHIVANTA Energy Intelligence" class="auth-brand-logo-img">
-      </a>
-      <h2 class="auth-title">Operator Access</h2>
-      <p class="auth-subtitle">Renewable Plant Telemetry &amp; Reporting Portal</p>
-    </div>
+  <div class="auth-shell">
+    <!-- Left Visual Panel -->
+    <div class="auth-visual-panel">
+      <video
+        class="auth-visual-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="assets/images/abhivanta_solar_park_aerial.jpg"
+        src="assets/videos/abhivanta_solar_aerial_flyover.mp4"
+      ></video>
+      <div class="auth-visual-overlay"></div>
 
-    <!-- Enterprise Quick-Access Banner -->
-    <div class="auth-demo-banner">
-      <h4><i data-lucide="sparkles"></i> Interactive SCADA Demo Sandbox</h4>
-      <p>Explore our working SCADA monitoring, analytics &amp; automated PDF/Excel reporting platform with simulated multi-plant telemetry.</p>
-      <a href="dashboard.html" class="btn btn-emerald w-full" id="demo-quick-btn">
-        <i data-lucide="play-circle"></i>
-        <span>Enter SCADA Sandbox (Instant Access)</span>
-      </a>
-    </div>
-
-    <div class="auth-divider">
-      <span>Or Sign In with Client / Operator Credentials</span>
-    </div>
-
-    <!-- Standard Login Form -->
-    <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
-      <div class="form-group">
-        <label class="form-label" for="login-email">Operator Email Address</label>
-        <div class="input-icon-group">
-          <i data-lucide="mail"></i>
-          <input type="email" id="login-email" class="form-control" placeholder="demo@abhivanta-energy.in" value="demo@abhivanta-energy.in" required>
+      <div class="auth-visual-content">
+        <div class="auth-visual-pill">
+          <span class="dot"></span>
+          <span>Abhivanta Energy Portal</span>
         </div>
+        <h1 class="auth-visual-title">
+          Clean Energy Monitoring &amp; Reporting Preview
+        </h1>
+        <p class="auth-visual-desc">
+          Sign in with your client credentials or open our sample portal to preview how plant generation, status summaries, and reports are structured.
+        </p>
+        <ul class="auth-visual-list">
+          <li><i data-lucide="check-circle-2"></i> Sample generation &amp; status overview</li>
+          <li><i data-lucide="check-circle-2"></i> Structured asset &amp; maintenance layout</li>
+          <li><i data-lucide="check-circle-2"></i> Downloadable summary report preview</li>
+        </ul>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="login-password">System Password</label>
-        <div class="input-icon-group">
-          <i data-lucide="lock"></i>
-          <input type="password" id="login-password" class="form-control" placeholder="Enter password" required>
-          <button type="button" class="password-toggle-btn" id="toggle-pw-btn" aria-label="Toggle password visibility">
-            <i data-lucide="eye" id="eye-icon"></i>
-          </button>
+      <div class="auth-visual-footer">
+        ABHIVANTA Energy &bull; Pune, Maharashtra, India
+      </div>
+    </div>
+
+    <!-- Right Sign-In Card -->
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="index.html" class="auth-brand-logo">
+          <img src="assets/images/logo.png" alt="ABHIVANTA Energy" class="auth-brand-logo-img">
+        </a>
+        <h2 class="auth-title">Client Portal</h2>
+        <p class="auth-subtitle">Sign in to your account or preview the sample portal</p>
+      </div>
+
+      <!-- Sample Portal Quick Access -->
+      <div class="auth-demo-banner">
+        <h4><i data-lucide="layout-dashboard"></i> Sample Monitoring Portal</h4>
+        <p>Preview our sample dashboard layout with simulated reference data to see how generation and reports are organized.</p>
+        <a href="dashboard.html" class="btn btn-primary w-full" id="demo-quick-btn">
+          <i data-lucide="arrow-right-circle"></i>
+          <span>Open Sample Portal</span>
+        </a>
+      </div>
+
+      <div class="auth-divider">
+        <span>Or Sign In With Account</span>
+      </div>
+
+      <!-- Standard Login Form -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <div class="input-icon-group">
+            <i data-lucide="mail"></i>
+            <input type="email" id="login-email" class="form-control" placeholder="name@company.com" required>
+          </div>
         </div>
-      </div>
 
-      <div class="flex items-center justify-between" style="margin-bottom: var(--space-5);">
-        <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#475569; cursor:pointer;">
-          <input type="checkbox" checked style="accent-color:var(--primary-500);">
-          <span>Remember session</span>
-        </label>
-        <a href="#" onclick="handleForgot(event)" style="font-size:12px; color:#059669; font-weight:600;">Forgot access key?</a>
-      </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="input-icon-group">
+            <i data-lucide="lock"></i>
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle-btn" id="toggle-pw-btn" aria-label="Toggle password visibility">
+              <i data-lucide="eye" id="eye-icon"></i>
+            </button>
+          </div>
+        </div>
 
-      <button type="submit" class="btn btn-primary w-full btn-lg">
-        <i data-lucide="log-in"></i>
-        <span>Authenticate &amp; Open Portal</span>
-      </button>
-    </form>
+        <div class="flex items-center justify-between" style="margin-bottom: var(--space-5);">
+          <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:#475569; cursor:pointer;">
+            <input type="checkbox" style="accent-color:#059669;">
+            <span>Remember me</span>
+          </label>
+          <a href="#" onclick="handleForgot(event)" style="font-size:12.5px; color:#059669; font-weight:600;">Need access?</a>
+        </div>
 
-    <div class="auth-footer-note">
-      <p>
-        <strong>Platform Note:</strong> Prospective clients can test live SCADA charts, alerts, and automated PDF/Excel reports in sandbox mode. Founder? <a href="leads.html" style="color:var(--primary-600); font-weight:700;">Open Leads CRM &rarr;</a>
-      </p>
-      <div style="margin-top:8px;">
-        <a href="index.html" style="color:var(--primary-600); font-weight:600;">&larr; Return to Public Landing Page</a>
+        <button type="submit" class="btn btn-primary w-full btn-lg">
+          <i data-lucide="log-in"></i>
+          <span>Sign In to Portal</span>
+        </button>
+      </form>
+
+      <div class="auth-footer-note">
+        <p style="margin-bottom:8px;">
+          Have a project question or want to discuss clean energy options?
+          <a href="index.html#contact" style="color:#059669; font-weight:700;">Contact Us &rarr;</a>
+        </p>
+        <div>
+          <a href="index.html" style="color:#475569; font-weight:600;">&larr; Return to Home</a>
+        </div>
       </div>
     </div>
   </div>
@@ -96,7 +139,6 @@
       AbhivantaStorage.initStore();
       AbhivantaUI.initIcons();
 
-      // Password Toggle
       const pwInput = document.getElementById('login-password');
       const toggleBtn = document.getElementById('toggle-pw-btn');
       const eyeIcon = document.getElementById('eye-icon');
@@ -113,24 +155,24 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      const email = document.getElementById('login-email').value;
+      const email = document.getElementById('login-email').value.trim();
       if (!email) {
-        AbhivantaUI.toast('Please enter a valid operator email', 'warning');
+        AbhivantaUI.toast('Please enter a valid email address', 'warning');
         return;
       }
-      AbhivantaUI.toast('Authentication verified. Loading plant dashboard...', 'success');
+      AbhivantaUI.toast('Opening sample monitoring portal...', 'success');
       setTimeout(() => {
         window.location.href = 'dashboard.html';
-      }, 700);
+      }, 600);
     }
 
     function handleForgot(e) {
       e.preventDefault();
       AbhivantaUI.modal({
-        title: 'Operator Credential Recovery',
+        title: 'Portal Access Support',
         bodyHtml: `
-          <p style="font-size:13px; color:#334155; line-height:1.5;">
-            Operator accounts must be provisioned by your site administrator. Use the SCADA sandbox for public exploration.
+          <p style="font-size:13px; color:#334155; line-height:1.6;">
+            Client login accounts are provided directly when setting up a portal workspace. To preview the dashboard layout right now, click <strong>Open Sample Portal</strong> or contact us.
           </p>
         `,
         footerButtons: [

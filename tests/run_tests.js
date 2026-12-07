@@ -100,9 +100,11 @@ async function runTests() {
         'Abhivanta Green Tower',
         'Abhivanta AI™',
         'NEURAL NET',
-        '250ms Average'
+        '250ms Average',
+        'leads.html',
+        'Open Leads CRM'
       ];
-      for (const page of ['index.html', 'about.html', 'services.html', 'guide.html', 'founder.html', 'presentation.html']) {
+      for (const page of ['index.html', 'about.html', 'services.html', 'guide.html', 'founder.html', 'presentation.html', 'login.html']) {
         const content = fs.readFileSync(path.join(ROOT_DIR, page), 'utf8');
         for (const pattern of forbiddenPatterns) {
           assert.ok(!content.includes(pattern), `${page} should not contain '${pattern}'`);
