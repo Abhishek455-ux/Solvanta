@@ -847,26 +847,26 @@
   align-items: center;
   justify-content: center;
   padding: 2.25rem 1.5rem;
-  background: #ecfdf5;
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
   border-right: 1px solid #e2e8f0;
   height: 100%;
 }
 
 .founder-portrait-frame {
-  width: 220px;
-  height: 270px;
-  border-radius: 16px;
+  width: 224px;
+  height: 280px;
+  border-radius: 18px;
   overflow: hidden;
-  border: 3px solid #ffffff;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-  background: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.14);
+  background: #f8fafc;
 }
 
 .founder-portrait-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 12%;
   display: block;
 }
 
@@ -877,8 +877,8 @@
   border-radius: var(--radius-lg);
   border: 1px solid #e2e8f0;
   text-align: center;
-  width: 220px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  width: 224px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 
 .founder-info-col {
@@ -895,12 +895,65 @@
   border-left: 3px solid #059669;
 }
 
-/* Inner Corporate Page Hero Banner (Light Crisp Header) */
+/* Inner Corporate Page Hero Banner (Light Crisp Header & Video Variant) */
 .page-hero-banner {
   padding: 120px 0 56px;
   background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
   border-bottom: 1px solid #e2e8f0;
   position: relative;
+  overflow: hidden;
+}
+
+.page-hero-banner.has-video {
+  background: #06140e;
+  border-bottom: 1px solid #0f291e;
+  color: #ffffff;
+  padding: 126px 0 68px;
+}
+
+.page-hero-banner.has-video .page-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.page-hero-banner.has-video .hero-pill {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+
+.page-hero-banner.has-video .page-hero-title {
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.page-hero-banner.has-video .page-hero-title .gradient-text {
+  background: linear-gradient(135deg, #34d399 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-hero-banner.has-video .page-hero-subtitle {
+  color: #cbd5e1;
+}
+
+.page-hero-banner.has-video .btn-outline {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.page-hero-banner.has-video .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #34d399;
+}
+
+.media-video-box {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+  background: #06140e;
 }
 
 .page-hero-content {
